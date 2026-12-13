@@ -1,0 +1,273 @@
+{
+  "username": "missing",
+  "full_name": "کاربر تردد ناقص",
+  "punches": [
+    {
+      "date": "2026-09-23",
+      "at": 484,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-09-23",
+      "at": 1029,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-09-26",
+      "at": 490,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-09-26",
+      "at": 1035,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-09-27",
+      "at": 479,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-09-27",
+      "at": 1024,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-09-28",
+      "at": 492,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-09-28",
+      "at": 1037,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-09-29",
+      "at": 493,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Manual"
+    },
+    {
+      "date": "2026-09-29",
+      "at": 1038,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Manual"
+    },
+    {
+      "date": "2026-09-30",
+      "at": 484,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-03",
+      "at": 485,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-03",
+      "at": 1030,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-04",
+      "at": 484,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-04",
+      "at": 1029,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-05",
+      "at": 495,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-05",
+      "at": 1040,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-06",
+      "at": 484,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Manual"
+    },
+    {
+      "date": "2026-10-06",
+      "at": 1029,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Manual"
+    },
+    {
+      "date": "2026-10-10",
+      "at": 1026,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-11",
+      "at": 480,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-11",
+      "at": 1025,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-12",
+      "at": 482,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-12",
+      "at": 1027,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-13",
+      "at": 485,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Manual"
+    },
+    {
+      "date": "2026-10-13",
+      "at": 1030,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Manual"
+    },
+    {
+      "date": "2026-10-14",
+      "at": 483,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-14",
+      "at": 1028,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-17",
+      "at": 484,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-17",
+      "at": 1029,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-18",
+      "at": 476,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-18",
+      "at": 1021,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-19",
+      "at": 484,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-19",
+      "at": 1029,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-20",
+      "at": 479,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Manual"
+    },
+    {
+      "date": "2026-10-20",
+      "at": 1024,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Manual"
+    },
+    {
+      "date": "2026-10-21",
+      "at": 489,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-21",
+      "at": 1034,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    }
+  ],
+  "leaves": []
+}

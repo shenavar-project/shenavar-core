@@ -1,0 +1,947 @@
+{
+ "format": "shenavar-elmosanat-es-captures/1",
+ "base": "https://eslic.example.com/api/",
+ "captured_on": "1405/08/23",
+ "note": "Real answers of the new system (es.example.com, build 20260817100848) for one employee account, read-only (GETs and the read POSTs the app itself sends). Each file is {route, method, query, body, status, response}. Personal values replaced: BusinessPartnerId and every id equal to it 100001, UserId 200001, personnel number/user name 1000, name نام نمونه, e-mail, IPs 10.0.0.1, card number 0000, coordinates null. Attendance times, periods and balances are real. Request archives are empty: nothing had been filed in the new system yet. Missions read 1405/09/07 (the same account, read-only): the kinds, the telework kind's rule, and the mission archive and detail with the user's own «دورکاری» of 1405/08/26 (name, personnel number, place and unit scrubbed).",
+ "captures": [
+  {
+   "route": "ApplicationSetting/CheckServicesVersion",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "ApplicationSetting.CheckServicesVersion.json"
+  },
+  {
+   "route": "ApplicationSetting/GetSettings",
+   "method": "GET",
+   "query": {
+    "languageType": 0
+   },
+   "body": null,
+   "status": 200,
+   "file": "ApplicationSetting.GetSettings.json"
+  },
+  {
+   "route": "Auth/GetAdditionalUserInfo",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "Auth.GetAdditionalUserInfo.json"
+  },
+  {
+   "route": "Auth/GetUserAccessLevel",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "Auth.GetUserAccessLevel.json"
+  },
+  {
+   "route": "CartableManagment/GetRequestCartable",
+   "method": "GET",
+   "query": {
+    "empId": "null",
+    "hasCartable": true
+   },
+   "body": null,
+   "status": 200,
+   "file": "CartableManagment.GetRequestCartable.json",
+   "note": "empId must be the literal string null; omitting it gets a 404."
+  },
+  {
+   "route": "DailyExtraWorkPermission/GetDailyExtraWorkPermissionType",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "DailyExtraWorkPermission.GetDailyExtraWorkPermissionType.json"
+  },
+  {
+   "route": "DailyExtraWorkPermission/GetExtraWorkLimits",
+   "method": "GET",
+   "query": {
+    "employeeId": 100001
+   },
+   "body": null,
+   "status": 200,
+   "file": "DailyExtraWorkPermission.GetExtraWorkLimits.json"
+  },
+  {
+   "route": "DailyExtraWorkPermission/GetExtraWorkRegisterationSheets",
+   "method": "POST",
+   "query": {
+    "beginDate": "1405/01/01",
+    "endDate": "1405/12/29",
+    "requestState": ""
+   },
+   "body": {},
+   "status": 200,
+   "file": "DailyExtraWorkPermission.GetExtraWorkRegisterationSheets.1405.json"
+  },
+  {
+   "route": "DailyFunctionality/GetDailyFunctionalityData",
+   "method": "GET",
+   "query": {
+    "periodId": 13,
+    "employeeId": 100001,
+    "SelectedEmployeeOfManagerId": 100001,
+    "IsReportHasExport": false
+   },
+   "body": null,
+   "status": 200,
+   "file": "DailyFunctionality.GetDailyFunctionalityData.p13.json"
+  },
+  {
+   "route": "DailyFunctionality/GetDailyFunctionalityData",
+   "method": "GET",
+   "query": {
+    "periodId": 14,
+    "employeeId": 100001,
+    "SelectedEmployeeOfManagerId": 100001,
+    "IsReportHasExport": false
+   },
+   "body": null,
+   "status": 200,
+   "file": "DailyFunctionality.GetDailyFunctionalityData.p14.json"
+  },
+  {
+   "route": "DailyFunctionality/GetDailyFunctionalityData",
+   "method": "GET",
+   "query": {
+    "periodId": 15,
+    "employeeId": 100001,
+    "SelectedEmployeeOfManagerId": 100001,
+    "IsReportHasExport": false
+   },
+   "body": null,
+   "status": 200,
+   "file": "DailyFunctionality.GetDailyFunctionalityData.p15.json"
+  },
+  {
+   "route": "DailyFunctionality/GetDailyFunctionalityData",
+   "method": "GET",
+   "query": {
+    "periodId": 16,
+    "employeeId": 100001,
+    "SelectedEmployeeOfManagerId": 100001,
+    "IsReportHasExport": false
+   },
+   "body": null,
+   "status": 200,
+   "file": "DailyFunctionality.GetDailyFunctionalityData.p16.json"
+  },
+  {
+   "route": "DailyFunctionality/GetDailyFunctionalityData",
+   "method": "GET",
+   "query": {
+    "periodId": 17,
+    "employeeId": 100001,
+    "SelectedEmployeeOfManagerId": 100001,
+    "IsReportHasExport": false
+   },
+   "body": null,
+   "status": 200,
+   "file": "DailyFunctionality.GetDailyFunctionalityData.p17.json"
+  },
+  {
+   "route": "DailyFunctionality/GetDailyFunctionalityData",
+   "method": "GET",
+   "query": {
+    "periodId": 18,
+    "employeeId": 100001,
+    "SelectedEmployeeOfManagerId": 100001,
+    "IsReportHasExport": false
+   },
+   "body": null,
+   "status": 200,
+   "file": "DailyFunctionality.GetDailyFunctionalityData.p18.json"
+  },
+  {
+   "route": "DailyFunctionality/GetDailyFunctionalityData",
+   "method": "GET",
+   "query": {
+    "periodId": 19,
+    "employeeId": 100001,
+    "SelectedEmployeeOfManagerId": 100001,
+    "IsReportHasExport": false
+   },
+   "body": null,
+   "status": 200,
+   "file": "DailyFunctionality.GetDailyFunctionalityData.p19.json"
+  },
+  {
+   "route": "DailyFunctionality/GetDailyFunctionalityData",
+   "method": "GET",
+   "query": {
+    "periodId": 20,
+    "employeeId": 100001,
+    "SelectedEmployeeOfManagerId": 100001,
+    "IsReportHasExport": false
+   },
+   "body": null,
+   "status": 200,
+   "file": "DailyFunctionality.GetDailyFunctionalityData.p20.json",
+   "note": "Period 8, not yet closed: 08/11, 08/13, 08/16, 08/18 have punches but UiShiftCalculation 0."
+  },
+  {
+   "route": "DailyFunctionality/GetDailyFunctionalityData",
+   "method": "GET",
+   "query": {
+    "periodId": 21,
+    "employeeId": 100001,
+    "SelectedEmployeeOfManagerId": 100001,
+    "IsReportHasExport": false
+   },
+   "body": null,
+   "status": 200,
+   "file": "DailyFunctionality.GetDailyFunctionalityData.p21.json",
+   "note": "Period 9 (current by date): 08/23 has an entry, not calculated."
+  },
+  {
+   "route": "EmployeeIo/GetEmployeeIoInRage",
+   "method": "GET",
+   "query": {
+    "employeeId": 100001,
+    "fromDate": "1405/08/17",
+    "toDate": "1405/08/23"
+   },
+   "body": null,
+   "status": 200,
+   "file": "EmployeeIo.GetEmployeeIoInRage.week.json"
+  },
+  {
+   "route": "EmployeePanelVacation/GetVacationRegisterationSheetsGridData",
+   "method": "GET",
+   "query": {
+    "beginDate": "1405/01/01",
+    "endDate": "1405/12/29",
+    "requestState": ""
+   },
+   "body": null,
+   "status": 200,
+   "file": "EmployeePanelVacation.GetVacationRegisterationSheetsGridData.1405.json"
+  },
+  {
+   "route": "EmployeePanelVacation/WebGetEmployeeRemainVacationTypeRepositoryByDateAndEmployeeId",
+   "method": "GET",
+   "query": {
+    "vacationTypeId": 10002,
+    "employeeId": 100001
+   },
+   "body": null,
+   "status": 200,
+   "file": "EmployeePanelVacation.WebGetEmployeeRemainVacationTypeRepositoryByDateAndEmployeeId.json"
+  },
+  {
+   "route": "EmployeePanelVacation/WebGetVacationGroupPeriodRuleForVacationRegistration",
+   "method": "GET",
+   "query": {
+    "vacationId": 10002
+   },
+   "body": null,
+   "status": 200,
+   "file": "EmployeePanelVacation.WebGetVacationGroupPeriodRuleForVacationRegistration.10002.json"
+  },
+  {
+   "route": "EmployeePanelVacation/WebGetVacationGroupPeriodRuleForVacationRegistration",
+   "method": "GET",
+   "query": {
+    "vacationId": 10003
+   },
+   "body": null,
+   "status": 200,
+   "file": "EmployeePanelVacation.WebGetVacationGroupPeriodRuleForVacationRegistration.10003.json"
+  },
+  {
+   "route": "EmployeePanelVacation/WebGetVacationGroupPeriodRuleForVacationRegistration",
+   "method": "GET",
+   "query": {
+    "vacationId": 10004
+   },
+   "body": null,
+   "status": 200,
+   "file": "EmployeePanelVacation.WebGetVacationGroupPeriodRuleForVacationRegistration.10004.json"
+  },
+  {
+   "route": "EmployeePanelVacation/WebGetVacationGroupPeriodRuleForVacationRegistration",
+   "method": "GET",
+   "query": {
+    "vacationId": 10005
+   },
+   "body": null,
+   "status": 200,
+   "file": "EmployeePanelVacation.WebGetVacationGroupPeriodRuleForVacationRegistration.10005.json"
+  },
+  {
+   "route": "EmployeePanelVacation/WebGetVacationListByEmployeeIdForVacationRegistration",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "EmployeePanelVacation.WebGetVacationListByEmployeeIdForVacationRegistration.json"
+  },
+  {
+   "route": "EmployeeRequests/GetEmployeeRequests",
+   "method": "POST",
+   "query": null,
+   "body": {
+    "employeeIds": [
+     100001
+    ],
+    "fromDate": "1405/01/01",
+    "toDate": "1405/12/29",
+    "requestType": null,
+    "requestState": null,
+    "missionTypeId": null
+   },
+   "status": 200,
+   "file": "EmployeeRequests.GetEmployeeRequests.1405.json",
+   "note": "No request filed in the new system yet: empty."
+  },
+  {
+   "route": "EmployeeSpecialWorkDeficitManagement/GetAllWorkingYearsForEmployee",
+   "method": "GET",
+   "query": {
+    "employeeId": 100001
+   },
+   "body": null,
+   "status": 200,
+   "file": "EmployeeSpecialWorkDeficitManagement.GetAllWorkingYearsForEmployee.json"
+  },
+  {
+   "route": "Evaluation/IsEvaluator",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "Evaluation.IsEvaluator.json"
+  },
+  {
+   "route": "General/GetRequestTypes",
+   "method": "GET",
+   "query": {
+    "withTelework": false,
+    "withSpecialExtrawork": false
+   },
+   "body": null,
+   "status": 200,
+   "file": "General.GetRequestTypes.json"
+  },
+  {
+   "route": "IoListManagement/GetUiRecordIoType",
+   "method": "GET",
+   "query": {
+    "onlyIo": true
+   },
+   "body": null,
+   "status": 200,
+   "file": "IoListManagement.GetUiRecordIoType.json"
+  },
+  {
+   "route": "IoSheetsArchive/GetIoSheetsArchiveGridData",
+   "method": "GET",
+   "query": {
+    "beginDate": "1405/01/01",
+    "endDate": "1405/12/29",
+    "requestState": ""
+   },
+   "body": null,
+   "status": 200,
+   "file": "IoSheetsArchive.GetIoSheetsArchiveGridData.1405.json"
+  },
+  {
+   "route": "MissionDetailArchive/GetMissionSheetsArchiveGridData",
+   "method": "GET",
+   "query": {
+    "beginDate": "1405/01/01",
+    "endDate": "1405/12/29",
+    "requestState": ""
+   },
+   "body": null,
+   "status": 200,
+   "file": "MissionDetailArchive.GetMissionSheetsArchiveGridData.1405.json"
+  },
+  {
+   "route": "MissionSheetsArchive/GetMissionSheetsArchiveGridData",
+   "method": "GET",
+   "query": {
+    "beginDate": "1405/01/01",
+    "endDate": "1405/12/29",
+    "requestState": ""
+   },
+   "body": null,
+   "status": 200,
+   "file": "MissionSheetsArchive.GetMissionSheetsArchiveGridData.1405.json"
+  },
+  {
+   "route": "NavbarNotification/GetAllNavbarNotificationData",
+   "method": "POST",
+   "query": null,
+   "body": {},
+   "status": 200,
+   "file": "NavbarNotification.GetAllNavbarNotificationData.json"
+  },
+  {
+   "route": "NavbarNotification/GetAllTodayBirthDateEmployeeList",
+   "method": "POST",
+   "query": null,
+   "body": {},
+   "status": 200,
+   "file": "NavbarNotification.GetAllTodayBirthDateEmployeeList.json"
+  },
+  {
+   "route": "NavbarNotification/GetAnnouncements",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "NavbarNotification.GetAnnouncements.json"
+  },
+  {
+   "route": "NavbarNotification/GetCalculationFaults",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "NavbarNotification.GetCalculationFaults.json"
+  },
+  {
+   "route": "NavbarNotification/GetCalendarDayDescription",
+   "method": "POST",
+   "query": null,
+   "body": {},
+   "status": 200,
+   "file": "NavbarNotification.GetCalendarDayDescription.json"
+  },
+  {
+   "route": "PeriodFunctionality/GetPeriodFunctionalityFullDetail",
+   "method": "GET",
+   "query": {
+    "periodId": 19,
+    "employeeId": 100001
+   },
+   "body": null,
+   "status": 200,
+   "file": "PeriodFunctionality.GetPeriodFunctionalityFullDetail.p19.json",
+   "note": "Period 7, closed: real totals."
+  },
+  {
+   "route": "PeriodFunctionality/GetPeriodFunctionalityFullDetail",
+   "method": "GET",
+   "query": {
+    "periodId": 20,
+    "employeeId": 100001
+   },
+   "body": null,
+   "status": 200,
+   "file": "PeriodFunctionality.GetPeriodFunctionalityFullDetail.p20.json",
+   "note": "Period 8, not closed on 08/23: all zero."
+  },
+  {
+   "route": "PeriodFunctionality/GetPeriodFunctionalityFullDetail",
+   "method": "GET",
+   "query": {
+    "periodId": 21,
+    "employeeId": 100001
+   },
+   "body": null,
+   "status": 200,
+   "file": "PeriodFunctionality.GetPeriodFunctionalityFullDetail.p21.json"
+  },
+  {
+   "route": "PeriodFunctionality/GetPeriodFunctionalityMission",
+   "method": "GET",
+   "query": {
+    "periodId": 19,
+    "employeeId": 100001,
+    "isReportHasExport": true
+   },
+   "body": null,
+   "status": 200,
+   "file": "PeriodFunctionality.GetPeriodFunctionalityMission.p19.json"
+  },
+  {
+   "route": "PeriodFunctionality/GetPeriodFunctionalityMission",
+   "method": "GET",
+   "query": {
+    "periodId": 20,
+    "employeeId": 100001,
+    "isReportHasExport": true
+   },
+   "body": null,
+   "status": 200,
+   "file": "PeriodFunctionality.GetPeriodFunctionalityMission.p20.json"
+  },
+  {
+   "route": "PeriodFunctionality/GetPeriodFunctionalityMission",
+   "method": "GET",
+   "query": {
+    "periodId": 21,
+    "employeeId": 100001,
+    "isReportHasExport": true
+   },
+   "body": null,
+   "status": 200,
+   "file": "PeriodFunctionality.GetPeriodFunctionalityMission.p21.json"
+  },
+  {
+   "route": "PeriodFunctionality/GetPeriodFunctionalitySimpleDetail",
+   "method": "GET",
+   "query": {
+    "periodId": 19,
+    "employeeId": 100001,
+    "showPCntDayAndWdCntAbs": false
+   },
+   "body": null,
+   "status": 200,
+   "file": "PeriodFunctionality.GetPeriodFunctionalitySimpleDetail.p19.json"
+  },
+  {
+   "route": "PeriodFunctionality/GetPeriodFunctionalitySimpleDetail",
+   "method": "GET",
+   "query": {
+    "periodId": 20,
+    "employeeId": 100001,
+    "showPCntDayAndWdCntAbs": false
+   },
+   "body": null,
+   "status": 200,
+   "file": "PeriodFunctionality.GetPeriodFunctionalitySimpleDetail.p20.json"
+  },
+  {
+   "route": "PeriodFunctionality/GetPeriodFunctionalitySimpleDetail",
+   "method": "GET",
+   "query": {
+    "periodId": 21,
+    "employeeId": 100001,
+    "showPCntDayAndWdCntAbs": false
+   },
+   "body": null,
+   "status": 200,
+   "file": "PeriodFunctionality.GetPeriodFunctionalitySimpleDetail.p21.json"
+  },
+  {
+   "route": "PeriodFunctionality/GetPeriodFunctionalityVacation",
+   "method": "GET",
+   "query": {
+    "periodId": 19,
+    "employeeId": 100001,
+    "isReportHasExport": true
+   },
+   "body": null,
+   "status": 200,
+   "file": "PeriodFunctionality.GetPeriodFunctionalityVacation.p19.json"
+  },
+  {
+   "route": "PeriodFunctionality/GetPeriodFunctionalityVacation",
+   "method": "GET",
+   "query": {
+    "periodId": 20,
+    "employeeId": 100001,
+    "isReportHasExport": true
+   },
+   "body": null,
+   "status": 200,
+   "file": "PeriodFunctionality.GetPeriodFunctionalityVacation.p20.json"
+  },
+  {
+   "route": "PeriodFunctionality/GetPeriodFunctionalityVacation",
+   "method": "GET",
+   "query": {
+    "periodId": 21,
+    "employeeId": 100001,
+    "isReportHasExport": true
+   },
+   "body": null,
+   "status": 200,
+   "file": "PeriodFunctionality.GetPeriodFunctionalityVacation.p21.json"
+  },
+  {
+   "route": "PeriodFunctionality/ShowFunctionalityData",
+   "method": "GET",
+   "query": {
+    "workingYearId": 1,
+    "periodId": 19,
+    "employeeId": 100001,
+    "vacationTypeId": 10002
+   },
+   "body": null,
+   "status": 200,
+   "file": "PeriodFunctionality.ShowFunctionalityData.p19.json"
+  },
+  {
+   "route": "PeriodFunctionality/ShowFunctionalityData",
+   "method": "GET",
+   "query": {
+    "workingYearId": 1,
+    "periodId": 20,
+    "employeeId": 100001,
+    "vacationTypeId": 10002
+   },
+   "body": null,
+   "status": 200,
+   "file": "PeriodFunctionality.ShowFunctionalityData.p20.json"
+  },
+  {
+   "route": "PeriodFunctionality/ShowFunctionalityData",
+   "method": "GET",
+   "query": {
+    "workingYearId": 1,
+    "periodId": 21,
+    "employeeId": 100001,
+    "vacationTypeId": 10002
+   },
+   "body": null,
+   "status": 200,
+   "file": "PeriodFunctionality.ShowFunctionalityData.p21.json"
+  },
+  {
+   "route": "PeriodicIo/GetPersonnelIoWorkDays",
+   "method": "GET",
+   "query": {
+    "periodId": 19,
+    "showShifts": false
+   },
+   "body": null,
+   "status": 200,
+   "file": "PeriodicIo.GetPersonnelIoWorkDays.p19.json"
+  },
+  {
+   "route": "PeriodicIo/GetPersonnelIoWorkDays",
+   "method": "GET",
+   "query": {
+    "periodId": 20,
+    "showShifts": false
+   },
+   "body": null,
+   "status": 200,
+   "file": "PeriodicIo.GetPersonnelIoWorkDays.p20.json"
+  },
+  {
+   "route": "PeriodicIo/GetPersonnelIoWorkDays",
+   "method": "GET",
+   "query": {
+    "periodId": 21,
+    "showShifts": false
+   },
+   "body": null,
+   "status": 200,
+   "file": "PeriodicIo.GetPersonnelIoWorkDays.p21.json"
+  },
+  {
+   "route": "RegisterIo/GetIoGroupPeriodRule",
+   "method": "GET",
+   "query": {
+    "date": "1405/08/23",
+    "SelectedEmployeeOfManagerId": 100001
+   },
+   "body": null,
+   "status": 200,
+   "file": "RegisterIo.GetIoGroupPeriodRule.json"
+  },
+  {
+   "route": "RegisterSmartRequest/GetSmartRequest",
+   "method": "GET",
+   "query": {
+    "selectedDate": "1405/08/19",
+    "selectedEmployeeId": ""
+   },
+   "body": null,
+   "status": 200,
+   "file": "RegisterSmartRequest.GetSmartRequest.1405-08-19.json"
+  },
+  {
+   "route": "RegisterSmartRequest/GetSmartRequest",
+   "method": "GET",
+   "query": {
+    "selectedDate": "1405/08/20",
+    "selectedEmployeeId": ""
+   },
+   "body": null,
+   "status": 200,
+   "file": "RegisterSmartRequest.GetSmartRequest.1405-08-20.json"
+  },
+  {
+   "route": "RegisterSmartRequest/GetSmartRequest",
+   "method": "GET",
+   "query": {
+    "selectedDate": "1405/08/22",
+    "selectedEmployeeId": ""
+   },
+   "body": null,
+   "status": 200,
+   "file": "RegisterSmartRequest.GetSmartRequest.1405-08-22.json"
+  },
+  {
+   "route": "RegisterSmartRequest/GetSmartRequest",
+   "method": "GET",
+   "query": {
+    "selectedDate": "1405/08/23",
+    "selectedEmployeeId": ""
+   },
+   "body": null,
+   "status": 200,
+   "file": "RegisterSmartRequest.GetSmartRequest.1405-08-23.json"
+  },
+  {
+   "route": "Report/GetAllStaticReports",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 403,
+   "file": "Report.GetAllStaticReports.json",
+   "note": "403 for an employee."
+  },
+  {
+   "route": "ShareData/GetAllVacationSpecies",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "ShareData.GetAllVacationSpecies.json"
+  },
+  {
+   "route": "ShareData/GetDailyExtraWorkPermissionTypes",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "ShareData.GetDailyExtraWorkPermissionTypes.json"
+  },
+  {
+   "route": "ShareData/GetPeriodListByWorkingYear",
+   "method": "GET",
+   "query": {
+    "workingYearId": 1
+   },
+   "body": null,
+   "status": 200,
+   "file": "ShareData.GetPeriodListByWorkingYear.json"
+  },
+  {
+   "route": "ShareData/GetVacationKind",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "ShareData.GetVacationKind.json"
+  },
+  {
+   "route": "ShareData/GetWorkingYear",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "ShareData.GetWorkingYear.json"
+  },
+  {
+   "route": "Shared/CheckIsRemainingLeaveUntilYearEndBaseOnPrecept",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "Shared.CheckIsRemainingLeaveUntilYearEndBaseOnPrecept.json"
+  },
+  {
+   "route": "Shared/GetCalculationInfo",
+   "method": "GET",
+   "query": {
+    "periodId": 19
+   },
+   "body": null,
+   "status": 200,
+   "file": "Shared.GetCalculationInfo.p19.json"
+  },
+  {
+   "route": "Shared/GetCalculationInfo",
+   "method": "GET",
+   "query": {
+    "periodId": 20
+   },
+   "body": null,
+   "status": 200,
+   "file": "Shared.GetCalculationInfo.p20.json"
+  },
+  {
+   "route": "Shared/GetCalculationInfo",
+   "method": "GET",
+   "query": {
+    "periodId": 21
+   },
+   "body": null,
+   "status": 200,
+   "file": "Shared.GetCalculationInfo.p21.json"
+  },
+  {
+   "route": "Shared/GetCurrentPeriod",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "Shared.GetCurrentPeriod.json",
+   "note": "Still period 8 (07/21-08/20) on 1405/08/23: the open calculation period, not the one today falls in."
+  },
+  {
+   "route": "Shared/GetEmployeeIoInRange",
+   "method": "GET",
+   "query": {
+    "fromDate": "1405/01/01",
+    "toDate": "1405/12/29"
+   },
+   "body": null,
+   "status": 200,
+   "file": "Shared.GetEmployeeIoInRange.1405.json",
+   "note": "A whole Jalali year in one call (365 days). Punches start 1405/03/02 in the new system."
+  },
+  {
+   "route": "Shared/GetIsPossibleSelectRequestReasonInExtraWorkRequest",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "Shared.GetIsPossibleSelectRequestReasonInExtraWorkRequest.json"
+  },
+  {
+   "route": "Shared/GetRemainVacationForChart",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "Shared.GetRemainVacationForChart.json"
+  },
+  {
+   "route": "Shared/GetRemainVacationInThreePeriods",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "Shared.GetRemainVacationInThreePeriods.json"
+  },
+  {
+   "route": "Shared/GetRequestStatuses",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "Shared.GetRequestStatuses.json"
+  },
+  {
+   "route": "Shared/GetShiftSwapRequestAbleAndIsShiftWorking",
+   "method": "GET",
+   "query": {
+    "employeeId": 100001,
+    "dateTime": "2026/11/14"
+   },
+   "body": null,
+   "status": 200,
+   "file": "Shared.GetShiftSwapRequestAbleAndIsShiftWorking.json"
+  },
+  {
+   "route": "Shared/WebGetIoRecordDictionary",
+   "method": "GET",
+   "query": {
+    "dateInText": "1405/08/20",
+    "endDateInText": "1405/08/23",
+    "employeeId": 100001
+   },
+   "body": null,
+   "status": 200,
+   "file": "Shared.WebGetIoRecordDictionary.json"
+  },
+  {
+   "route": "SmartAnnouncement/GetHappyBirthDayMessage",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "SmartAnnouncement.GetHappyBirthDayMessage.json"
+  },
+  {
+   "route": "TADashboard/GetUserProfile",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "TADashboard.GetUserProfile.json"
+  },
+  {
+   "route": "VacationRequests/WebGetRemainVacationByPaperAndDateAndEmployeeId",
+   "method": "GET",
+   "query": {
+    "vacationTypeId": 10002,
+    "businessPartnerId": 100001,
+    "beginDate": "1405/08/23"
+   },
+   "body": null,
+   "status": 200,
+   "file": "VacationRequests.WebGetRemainVacationByPaperAndDateAndEmployeeId.json"
+  },
+  {
+   "route": "WebConfig/GetWebConfig",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "WebConfig.GetWebConfig.json"
+  },
+  {
+   "route": "WorkCalendar/GetCalendarByEmpId",
+   "method": "GET",
+   "query": {
+    "id": 100001
+   },
+   "body": null,
+   "status": 200,
+   "file": "WorkCalendar.GetCalendarByEmpId.json"
+  },
+  {
+   "route": "WorkFlowAuto/GetWorkFlowTypes",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "WorkFlowAuto.GetWorkFlowTypes.json"
+  },
+  {
+   "route": "/config.json (es.example.com, no auth)",
+   "method": "GET",
+   "query": null,
+   "body": null,
+   "status": 200,
+   "file": "config.json"
+  },
+  {
+   "route": "RegisterMission/WebGetMissionListByEmployeeIdForMissionRegistration",
+   "method": "GET",
+   "query": {
+    "beginDate": "1405/09/07"
+   },
+   "body": null,
+   "status": 200,
+   "file": "RegisterMission.WebGetMissionListByEmployeeIdForMissionRegistration.json"
+  },
+  {
+   "route": "RegisterMission/WebGetMissionGroupPeriodRuleForMissionRegistration",
+   "method": "GET",
+   "query": {
+    "missionId": 10002,
+    "beginDate": "1405/09/07"
+   },
+   "body": null,
+   "status": 200,
+   "file": "RegisterMission.WebGetMissionGroupPeriodRuleForMissionRegistration.json"
+  },
+  {
+   "route": "MissionDetailArchive/GetMissionRegistrationDetail",
+   "method": "GET",
+   "query": {
+    "id": 4
+   },
+   "body": null,
+   "status": 200,
+   "file": "MissionDetailArchive.GetMissionRegistrationDetail.json"
+  }
+ ]
+}

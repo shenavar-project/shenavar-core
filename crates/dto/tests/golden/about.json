@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "app_version": "0.1.0",
+  "os": "linux",
+  "contact_email": "someone@example.com",
+  "contact_github": "https://github.com/someone",
+  "config_file": "/home/u/.config/shenavar/config.toml",
+  "data_file": "/home/u/.local/share/shenavar/shenavar.db",
+  "log_dir": "/home/u/.local/share/shenavar/logs"
+}

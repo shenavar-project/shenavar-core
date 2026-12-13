@@ -1,0 +1,15 @@
+{
+ "route": "DailyExtraWorkPermission/GetExtraWorkRegisterationSheets",
+ "method": "POST",
+ "query": {
+  "beginDate": "1405/01/01",
+  "endDate": "1405/12/29",
+  "requestState": ""
+ },
+ "body": {},
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": []
+ }
+}

@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "sheets": [
+    "Sheet1"
+  ],
+  "sheet": "Sheet1",
+  "columns": [
+    "Date",
+    "Time In",
+    "Time Out",
+    "Kind"
+  ],
+  "mapping": {
+    "date": 0,
+    "arrival": 1,
+    "departure": 2,
+    "kind": 3
+  },
+  "rows": [
+    {
+      "row": 2,
+      "date": "2026-10-06",
+      "jalali": {
+        "year": 1405,
+        "month": 7,
+        "day": 14
+      },
+      "arrival": 510,
+      "departure": 1095,
+      "remote": true,
+      "adds_remote": false,
+      "check": "ok",
+      "send": "ok",
+      "send_in": false,
+      "send_out": true,
+      "send_in_why": "pending_other",
+      "send_out_why": "ok",
+      "pending_in": 480,
+      "pending_out": null
+    },
+    {
+      "row": 3,
+      "date": "2026-10-06",
+      "jalali": {
+        "year": 1405,
+        "month": 7,
+        "day": 14
+      },
+      "arrival": 510,
+      "departure": 1095,
+      "remote": true,
+      "adds_remote": false,
+      "check": "duplicate",
+      "send": "ok",
+      "send_in": false,
+      "send_out": true,
+      "send_in_why": "pending_other",
+      "send_out_why": "ok",
+      "pending_in": 480,
+      "pending_out": null
+    }
+  ],
+  "total_rows": 1202,
+  "hidden": [
+    {
+      "check": "not_synced",
+      "send": "not_synced",
+      "count": 1200
+    }
+  ],
+  "approved_times": 3
+}

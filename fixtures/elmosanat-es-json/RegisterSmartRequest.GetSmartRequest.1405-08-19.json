@@ -1,0 +1,44 @@
+{
+ "route": "RegisterSmartRequest/GetSmartRequest",
+ "method": "GET",
+ "query": {
+  "selectedDate": "1405/08/19",
+  "selectedEmployeeId": ""
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": {
+   "IsPossibleSelectRequestReason": false,
+   "Suggestions": [
+    {
+     "Id": 0,
+     "BeginPoint": "",
+     "EndPoint": "1405/08/19",
+     "BeginTimePoint": "",
+     "EndTimePoint": "17:00",
+     "RangeType": 4,
+     "Duration": "1065498780",
+     "VacationModel": null,
+     "MissionModel": null,
+     "IoModel": null,
+     "ExtraWorkModel": null
+    },
+    {
+     "Id": 0,
+     "BeginPoint": "1405/08/19",
+     "EndPoint": "1405/08/19",
+     "BeginTimePoint": "08:00",
+     "EndTimePoint": "17:00",
+     "RangeType": 1,
+     "Duration": "540",
+     "VacationModel": null,
+     "MissionModel": null,
+     "IoModel": null,
+     "ExtraWorkModel": null
+    }
+   ]
+  }
+ }
+}

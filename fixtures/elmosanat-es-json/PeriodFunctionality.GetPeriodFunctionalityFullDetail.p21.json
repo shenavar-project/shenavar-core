@@ -1,0 +1,78 @@
+{
+ "route": "PeriodFunctionality/GetPeriodFunctionalityFullDetail",
+ "method": "GET",
+ "query": {
+  "periodId": 21,
+  "employeeId": 100001
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": {
+   "periodCalculation": {
+    "FFuncMinWithoutVacationMissionToHourAndMinute": "0:00",
+    "NwAmtTotalNightWorkToHourAndMinute": "0:00",
+    "PCntDay": 0,
+    "FCntDay": 0,
+    "FFuncMinToHourAndMinute": "0:00",
+    "PaidDaysCount": 0,
+    "WhAmtWorkFridayInHourAndMinutes": "0:00",
+    "WhCntWorkFriday": 0,
+    "WhAmtWorkHolidayInHourAndMinutes": "0:00",
+    "WhCntWorkHoliday": 0,
+    "PPresenceMinToHourAndMinute": "0:00",
+    "EwAmtAlwExtraWorkToHourAndMinute": "0:00",
+    "EwhAmtAlwExtraWorkToHourAndMinute": "0:00",
+    "EwAmtNalwExtraWorkToHourAndMinute": "0:00",
+    "EwhAmtNalwExtraWorkToHourAndMinute": "0:00",
+    "EwAmtNormalAlwExtraWorkToHourAndMinute": "0:00",
+    "EwmAmtAlwExtraWorkToHourAndMinute": "0:00",
+    "EwAmtNormalNalwExtraWorkToHourAndMinute": "0:00",
+    "EwmAmtNalwExtraWorkToHourAndMinute": "0:00",
+    "EwmhAmtAlwExtraWorkToHourAndMinute": "0:00",
+    "EwmhAmtNalwExtraWorkToHourAndMinute": "0:00",
+    "EwSpecialExtraWorkToHourAndMinute": "0:00",
+    "EwAmtExtraWorkToHourAndMinute": "0:00",
+    "WdAmtDelayToHourAndMinute": "0:00",
+    "WdCntDelay": 0,
+    "WdAmtHurryToHourAndMinute": "0:00",
+    "WdCntHurry": 0,
+    "WdAmtNalwExitToHourAndMinute": "0:00",
+    "WdCntNalwExit": 0,
+    "WdAmtAbsInHourAndMinute": "0:00",
+    "WdCntAbs": 0,
+    "WdSpecialWorkDeficitInHourAndMinutes": "0:00",
+    "WdAmtWorkDeficitToHourAndMinute": "0:00",
+    "MisAmtTotalMissionToHourAndMinute": "0:00",
+    "MisdCntMission": 0,
+    "MishAmtMissionToHourAndMinute": "0:00",
+    "MishCntMission": 0,
+    "AccruedHolidayInMinutesInHourAndMinutes": "0:00",
+    "AccruedHolidayInDay": 0,
+    "DeficitAccruedHolidayInMinutesInHourAndMinutes": "0:00",
+    "DeficitAccruedHolidayInDay": 0,
+    "VacAmtTotalVacationToHourAndMinute": "0:00",
+    "VacAmtTotalPaidVacationToHourAndMinute": "0:00",
+    "VacAmtTotalNotPaidVacationToHourAndMinute": "0:00",
+    "WdAmtAlwDelayToHourAndMinute": "0:00",
+    "WdCntAlwDelay": 0,
+    "WdAmtAlwHurryToHourAndMinute": "0:00",
+    "WdCntAlwHurry": 0,
+    "AbAmtLegalNalwExitToHourAndMinute": "0:00",
+    "AbCntLegalNalwExit": 0,
+    "GroupedByVacationIdVacationDetails": [],
+    "GroupedByMissionIdMissionDetails": [],
+    "ShiftCount": 0,
+    "MoreFunctionalityInHourAndMinutes": "0:00",
+    "LessFunctionalityInHourAndMinutes": "0:00"
+   },
+   "vacationTypes": [
+    {
+     "Id": 10002,
+     "Name": "مرخصی استحقاقی"
+    }
+   ]
+  }
+ }
+}

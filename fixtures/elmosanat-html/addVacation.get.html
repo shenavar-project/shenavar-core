@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>
+	سیستم حضور و غیاب تحت وب -راهگزین رایانه - دفتر شهید رحیمی
+</title>
+    <script src="../Scripts/jquery-1.9.1.min.js" type="text/javascript"></script>
+    <script src="../Scripts/Security/windows-1256.js" type="text/javascript"></script>
+    <script src="../Scripts/Security/sjcl.js" type="text/javascript"></script>
+    
+    <script src="../Scripts/Security/SecurityManager1.js" type="text/javascript"></script>
+
+
+    
+    <style type="text/css">
+        .index {
+            z-index: 100000;
+        }
+    </style>
+
+    <script type="text/javascript">
+        function ddlVacationList_OnSelectedIndexChanged(e) {
+            for (var i = 0; i < window.Page_Validators.length; i++) {
+                var validator = window.Page_Validators[i];
+                var hourlyValidatorIds = ["txtBeginTimeRegexValidator",
+                    "txtBeginTimeRequiredValidator",
+                    "txtEndTimeRegexValidator",
+                    "txtEndTimeRequiredValidator"];
+                var isDaily = e.options[e.options.selectedIndex].getAttribute("isdaily") == "0";
+                for (var j = 0; j < hourlyValidatorIds.length; j++) {                   
+                    if (hourlyValidatorIds[j] == validator.id) {
+                        window.ValidatorEnable(validator, isDaily);
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/css">
+        .style1 {
+            vertical-align: top;
+        }
+    </style>
+<link href="../App_Themes/eosMainThem/MainStyleSheet.css" type="text/css" rel="stylesheet"><link href="/WebResource.axd?SANITIZED" type="text/css" rel="stylesheet" class="Telerik_stylesheet"><link href="/WebResource.axd?SANITIZED" type="text/css" rel="stylesheet" class="Telerik_stylesheet"><link href="/WebResource.axd?SANITIZED" type="text/css" rel="stylesheet" class="Telerik_stylesheet"><link href="/WebResource.axd?SANITIZED" type="text/css" rel="stylesheet" class="Telerik_stylesheet"><link href="/WebResource.axd?SANITIZED" type="text/css" rel="stylesheet" class="Telerik_stylesheet"></head>
+<body align="center" style="background-color: #373a41; height: 100%">
+    <form name="aspnetForm" method="post" action="./addVacation.aspx" onsubmit="javascript:return WebForm_OnSubmit();" id="aspnetForm" autocomplete="off">
+<div>
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="">
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="">
+<input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value="">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="SANITIZED">
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?SANITIZED" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/WebResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+function WebForm_OnSubmit() {
+if (typeof(ValidatorOnSubmit) == "function" && ValidatorOnSubmit() == false) return false;
+return true;
+}
+//]]>
+</script>
+
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="SANITIZED">
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="">
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="SANITIZED">
+</div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ScriptManager1', 'aspnetForm', ['tctl00$ContentPlaceHolder1$UpdatePanel1','','tctl00$ContentPlaceHolder1$UpdatePanel2','','tctl00$UpdatePanel1','','tctl00$ContentPlaceHolder1$ctl00$ContentPlaceHolder1$pnlBeginTimePanel','','tctl00$ContentPlaceHolder1$ctl00$ContentPlaceHolder1$pnlEndTimePanel','','tctl00$ContentPlaceHolder1$ctl00$ContentPlaceHolder1$btnSubmitPanel','','tctl00$ContentPlaceHolder1$ctl00$ContentPlaceHolder1$btnIOPanel','','tctl00$ContentPlaceHolder1$ctl00$ContentPlaceHolder1$lblPreviwVacationPanel','','tctl00$ContentPlaceHolder1$ctl00$ContentPlaceHolder1$grdIODumpPanel','','tctl00$ContentPlaceHolder1$ctl00$ContentPlaceHolder1$lblErrorPanel','','tctl00$ContentPlaceHolder1$ctl00$ContentPlaceHolder1$workCalendarPanel','','tctl00$ContentPlaceHolder1$RadAjaxManager1SU',''], ['ctl00$ContentPlaceHolder1$ddlVacationList','','ctl00$ContentPlaceHolder1$txtbeginDate','','ctl00$ContentPlaceHolder1$btnSubmit','','ctl00$ContentPlaceHolder1$btnWorkCalendar',''], [], 90, 'ctl00');
+//]]>
+</script>
+
+        <div align="center">
+            <table width="1000px" cellpadding="0" cellspacing="0" align="center">
+                <tbody><tr>
+                    <td valign="top" class="mainTD">
+                        <img id="ctl00_Image1" src="../App_Themes/eosMainThem/image/h1.png" style="height:56px;width:795px;border-width:0px;">
+                        <table width="100%">
+                            <tbody><tr>
+                                <td class="RightTD">
+                                    <span id="ctl00_lblName" style="color:White;font-family:Tahoma;font-size:10pt;">کاربر نمونه</span>
+                                    با شماره پرسنلی:
+                                <span id="ctl00_lblPerno" style="color:White;font-family:Tahoma;font-size:10pt;">۹۹۹</span>
+                                </td>
+                                <td class="LeftTD">امروز: <span dir="ltr">
+                                    <span id="ctl00_lblDate" style="color:White;font-family:Tahoma;font-size:10pt;">۱۴۰۵/۰۷/۲۵</span>
+                                </span>
+                                </td>
+                            </tr>
+                        </tbody></table>
+                    </td>
+                    <td>
+                        <img id="ctl00_Image2" src="../App_Themes/eosMainThem/image/test.png" align="top" style="height:91px;width:205px;border-width:0px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="bgTD">
+                        <table width="100%" class="mainTable">
+                            <tbody><tr>
+                                <td width="790px" valign="top">
+                                    
+
+    <table width="100%">
+        <tbody><tr>
+            <td colspan="2" align="right">
+                <img id="ctl00_ContentPlaceHolder1_Image1" src="../App_Themes/eosMainThem/image/addVacation.png" style="height:34px;width:126px;border-width:0px;">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <div id="ctl00_ContentPlaceHolder1_pnlremainPeriod">
+	
+                        </div><table width="100%" cellpadding="3" cellspacing="4">
+                    
+                    <tbody><tr>
+                            <td class="RightTDltr">
+                                <span id="ctl00_ContentPlaceHolder1_lblremainUptoPeriod" style="color:White;font-family:Tahoma;font-size:10pt;">۱۱۸:۱۷</span>
+                            </td>
+                            <td class="LeftTD" style="width: 300px">مانده مرخصی تا پایان دوره قبل:
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="RightTDltr">
+                                <span id="ctl00_ContentPlaceHolder1_lblremainUptoYearbyPeriod" style="color:White;font-family:Tahoma;font-size:10pt;">۲۰۴:۵۷</span>
+                            </td>
+                            <td class="LeftTD" style="width: 300px">مانده مرخصی تا پایان سال :
+                            </td>
+                        </tr>
+                    
+
+                </tbody></table>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="CenterTD">
+                <div class="RightTD">
+                    <hr style="size: 1; width: 80%; color: Yellow">
+                </div>
+                <div id="ctl00_ContentPlaceHolder1_ctl00_ContentPlaceHolder1_lblErrorPanel">
+	<span id="ctl00_ContentPlaceHolder1_lblError" style="color:Yellow;font-family:Tahoma;font-size:10pt;"></span>
+</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="RightTD" dir="rtl">
+                <select name="ctl00$ContentPlaceHolder1$ddlVacationList" onchange="ddlVacationList_OnSelectedIndexChanged(this);setTimeout('__doPostBack(\'ctl00$ContentPlaceHolder1$ddlVacationList\',\'\')', 0)" id="ctl00_ContentPlaceHolder1_ddlVacationList" style="background-color:#FFFFCC;font-family:Tahoma;font-size:10pt;width:200px;">
+	<option selected="selected" value="0">انتخاب کنید</option>
+	<option value="2" isdaily="1">استحقاقي روزانه                                   </option>
+	<option value="1" isdaily="0">استحقاقي ساعتي                                    </option>
+	<option value="3" isdaily="1">استعلاجي                                          </option>
+	<option value="4" isdaily="1">استعلاجي خانم ها                                  </option>
+
+</select>
+            </td>
+            <td class="LeftTD" style="width: 150px">نوع مرخصی:
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <div id="ctl00_ContentPlaceHolder1_ctl00_ContentPlaceHolder1_pnlBeginTimePanel">
+
+</div>
+            </td>
+        </tr>
+        <tr>
+            <td align="right">
+                <span id="ctl00_ContentPlaceHolder1_RegularExpressionValidator2" style="color:Yellow;font-family:Tahoma;font-size:8pt;display:none;">.تاریخ را صحیح وارد نمایید</span>
+                <span id="ctl00_ContentPlaceHolder1_RequiredFieldValidator3" style="color:Red;font-family:Tahoma;font-size:8pt;display:none;">*</span>
+                <input name="ctl00$ContentPlaceHolder1$txtbeginDate" type="text" id="ctl00_ContentPlaceHolder1_txtbeginDate" style="background-color:White;border-color:#09949F;border-width:1px;border-style:Solid;font-family:Tahoma;font-size:10pt;width:100px;">
+                <input type="hidden" name="ctl00$ContentPlaceHolder1$MaskedEditExtender3_ClientState" id="ctl00_ContentPlaceHolder1_MaskedEditExtender3_ClientState">
+                
+                <div id="ctl00_ContentPlaceHolder1_pnlBeginDate">
+	
+                    <div id="ctl00_ContentPlaceHolder1_UpdatePanel1">
+		
+                            <div id="ctl00_ContentPlaceHolder1_beginDateCalander_MonthPopUpMenu" style="border-color:#8A99BA;z-index:99999;border-style:solid;border-width:1px;font-family:Tahoma;font-size:10px;background-color:White;visibility:hidden;position:absolute;">
+			<table>
+				<tbody><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','V9576')" style="cursor:pointer;">
+						فروردین
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','V9607')" style="cursor:pointer;">
+						اردیبهشت
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','V9638')" style="cursor:pointer;">
+						خرداد
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','V9669')" style="cursor:pointer;">
+						تیر
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','V9700')" style="cursor:pointer;">
+						مرداد
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','V9731')" style="cursor:pointer;">
+						شهریور
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','V9762')" style="cursor:pointer;">
+						مهر
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','V9792')" style="cursor:pointer;">
+						آبان
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','V9822')" style="cursor:pointer;">
+						آذر
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','V9852')" style="cursor:pointer;">
+						دی
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','V9882')" style="cursor:pointer;">
+						بهمن
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','V9912')" style="cursor:pointer;">
+						اسفند
+					</div></td>
+				</tr>
+			</tbody></table>
+		</div><div id="ctl00_ContentPlaceHolder1_beginDateCalander_YearPopUpMenu" style="border-color:#8A99BA;z-index:99999;border-style:solid;border-width:1px;font-family:Tahoma;font-size:10px;background-color:White;visibility:hidden;position:absolute;">
+
+		</div><table id="ctl00_ContentPlaceHolder1_beginDateCalander" cellspacing="1" cellpadding="1" dir="rtl" title="PersianCalendar" border="0" style="background-color:#66CCFF;border-color:White;border-width:1px;border-style:Solid;font-family:Tahoma;font-size:10pt;width:300px;">
+			<tbody><tr><td colspan="7" style="background-color:#373A41;"><table cellspacing="0" border="0" style="color:White;font-family:Tahoma;font-size:10pt;width:100%;border-collapse:collapse;">
+				<tbody><tr><td align="center" valign="middle" style="color:White;width:15%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','V9731')" style="color:White" title="Previous">&lt;</a></td><td align="center" style="width:70%;"><table>
+					<tbody><tr>
+						<td><div onclick="TogglePersianCalendarMonthPopUpMenu('ctl00_ContentPlaceHolder1_beginDateCalander_MonthPopUpMenu',this);" style="cursor:pointer;">
+							مهر
+						</div></td><td><div onclick="TogglePersianCalendarYearPopUpMenu('ctl00_ContentPlaceHolder1_beginDateCalander_YearPopUpMenu',this,1405,'ctl00$ContentPlaceHolder1$beginDateCalander');" style="cursor:pointer;">
+							۱۴۰۵
+						</div></td>
+					</tr>
+				</tbody></table></td><td align="right" valign="middle" style="color:White;width:15%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','V9792')" style="color:White" title="Next">&gt;</a></td></tr>
+			</tbody></table></td></tr><tr><th align="center" valign="middle" title="شنبه" abbr="شنبه" scope="col" style="color:White;background-color:#0A5A74;">ش</th><th align="center" valign="middle" title="یکشنبه" abbr="یکشنبه" scope="col" style="color:White;background-color:#0A5A74;">ی</th><th align="center" valign="middle" title="دوشنبه" abbr="دوشنبه" scope="col" style="color:White;background-color:#0A5A74;">د</th><th align="center" valign="middle" title="سه شنبه" abbr="سه شنبه" scope="col" style="color:White;background-color:#0A5A74;">س</th><th align="center" valign="middle" title="چهارشنبه" abbr="چهارشنبه" scope="col" style="color:White;background-color:#0A5A74;">چ</th><th align="center" valign="middle" title="پنجشنبه" abbr="پنجشنبه" scope="col" style="color:White;background-color:#0A5A74;">پ</th><th align="center" valign="middle" title="جمعه" abbr="جمعه" scope="col" style="color:White;background-color:#0A5A74;">ج</th></tr><tr><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9758')" style="color:#011F2A" title="۲۸ شهریور ۱۴۰۵">۲۸</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9759')" style="color:#011F2A" title="۲۹ شهریور ۱۴۰۵">۲۹</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9760')" style="color:#011F2A" title="۳۰ شهریور ۱۴۰۵">۳۰</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9761')" style="color:#011F2A" title="۳۱ شهریور ۱۴۰۵">۳۱</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9762')" style="color:White" title="۱ مهر ۱۴۰۵">۱</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9763')" style="color:White" title="۲ مهر ۱۴۰۵">۲</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9764')" style="color:White" title="۳ مهر ۱۴۰۵">۳</a></td></tr><tr><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9765')" style="color:White" title="۴ مهر ۱۴۰۵">۴</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9766')" style="color:White" title="۵ مهر ۱۴۰۵">۵</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9767')" style="color:White" title="۶ مهر ۱۴۰۵">۶</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9768')" style="color:White" title="۷ مهر ۱۴۰۵">۷</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9769')" style="color:White" title="۸ مهر ۱۴۰۵">۸</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9770')" style="color:White" title="۹ مهر ۱۴۰۵">۹</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9771')" style="color:White" title="۱۰ مهر ۱۴۰۵">۱۰</a></td></tr><tr><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9772')" style="color:White" title="۱۱ مهر ۱۴۰۵">۱۱</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9773')" style="color:White" title="۱۲ مهر ۱۴۰۵">۱۲</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9774')" style="color:White" title="۱۳ مهر ۱۴۰۵">۱۳</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9775')" style="color:White" title="۱۴ مهر ۱۴۰۵">۱۴</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9776')" style="color:White" title="۱۵ مهر ۱۴۰۵">۱۵</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9777')" style="color:White" title="۱۶ مهر ۱۴۰۵">۱۶</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9778')" style="color:White" title="۱۷ مهر ۱۴۰۵">۱۷</a></td></tr><tr><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9779')" style="color:White" title="۱۸ مهر ۱۴۰۵">۱۸</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9780')" style="color:White" title="۱۹ مهر ۱۴۰۵">۱۹</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9781')" style="color:White" title="۲۰ مهر ۱۴۰۵">۲۰</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9782')" style="color:White" title="۲۱ مهر ۱۴۰۵">۲۱</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9783')" style="color:White" title="۲۲ مهر ۱۴۰۵">۲۲</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9784')" style="color:White" title="۲۳ مهر ۱۴۰۵">۲۳</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9785')" style="color:White" title="۲۴ مهر ۱۴۰۵">۲۴</a></td></tr><tr><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9786')" style="color:White" title="۲۵ مهر ۱۴۰۵">۲۵</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9787')" style="color:White" title="۲۶ مهر ۱۴۰۵">۲۶</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9788')" style="color:White" title="۲۷ مهر ۱۴۰۵">۲۷</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9789')" style="color:White" title="۲۸ مهر ۱۴۰۵">۲۸</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9790')" style="color:White" title="۲۹ مهر ۱۴۰۵">۲۹</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9791')" style="color:White" title="۳۰ مهر ۱۴۰۵">۳۰</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9792')" style="color:#011F2A" title="۱ آبان ۱۴۰۵">۱</a></td></tr><tr><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9793')" style="color:#011F2A" title="۲ آبان ۱۴۰۵">۲</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9794')" style="color:#011F2A" title="۳ آبان ۱۴۰۵">۳</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9795')" style="color:#011F2A" title="۴ آبان ۱۴۰۵">۴</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9796')" style="color:#011F2A" title="۵ آبان ۱۴۰۵">۵</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9797')" style="color:#011F2A" title="۶ آبان ۱۴۰۵">۶</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9798')" style="color:#011F2A" title="۷ آبان ۱۴۰۵">۷</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$beginDateCalander','9799')" style="color:#011F2A" title="۸ آبان ۱۴۰۵">۸</a></td></tr>
+		</tbody></table>
+                        
+	</div>
+                
+</div>
+            </td>
+            <td class="LeftTD" style="width: 150px">از تاریخ:
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <div id="ctl00_ContentPlaceHolder1_ctl00_ContentPlaceHolder1_pnlEndTimePanel">
+
+</div>
+            </td>
+        </tr>
+        <tr>
+            <td align="right">
+                <span id="ctl00_ContentPlaceHolder1_RegularExpressionValidator4" style="color:Yellow;font-family:Tahoma;font-size:8pt;display:none;">.تاریخ را صحیح وارد نمایید</span>
+                <span id="ctl00_ContentPlaceHolder1_RequiredFieldValidator4" style="color:Red;font-family:Tahoma;font-size:8pt;display:none;">*</span>
+                <input name="ctl00$ContentPlaceHolder1$txtEndDate" type="text" id="ctl00_ContentPlaceHolder1_txtEndDate" style="background-color:White;border-color:#09949F;border-width:1px;border-style:Solid;font-family:Tahoma;font-size:10pt;width:100px;">
+                <input type="hidden" name="ctl00$ContentPlaceHolder1$MaskedEditExtender4_ClientState" id="ctl00_ContentPlaceHolder1_MaskedEditExtender4_ClientState">
+                
+                <div id="ctl00_ContentPlaceHolder1_pnlEndDate">
+	
+                    <div id="ctl00_ContentPlaceHolder1_UpdatePanel2">
+		
+                            <div id="ctl00_ContentPlaceHolder1_endDateCalander_MonthPopUpMenu" style="border-color:#8A99BA;z-index:99999;border-style:solid;border-width:1px;font-family:Tahoma;font-size:10px;background-color:White;visibility:hidden;position:absolute;">
+			<table>
+				<tbody><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','V9576')" style="cursor:pointer;">
+						فروردین
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','V9607')" style="cursor:pointer;">
+						اردیبهشت
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','V9638')" style="cursor:pointer;">
+						خرداد
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','V9669')" style="cursor:pointer;">
+						تیر
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','V9700')" style="cursor:pointer;">
+						مرداد
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','V9731')" style="cursor:pointer;">
+						شهریور
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','V9762')" style="cursor:pointer;">
+						مهر
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','V9792')" style="cursor:pointer;">
+						آبان
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','V9822')" style="cursor:pointer;">
+						آذر
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','V9852')" style="cursor:pointer;">
+						دی
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','V9882')" style="cursor:pointer;">
+						بهمن
+					</div></td>
+				</tr><tr>
+					<td><div onclick="__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','V9912')" style="cursor:pointer;">
+						اسفند
+					</div></td>
+				</tr>
+			</tbody></table>
+		</div><div id="ctl00_ContentPlaceHolder1_endDateCalander_YearPopUpMenu" style="border-color:#8A99BA;z-index:99999;border-style:solid;border-width:1px;font-family:Tahoma;font-size:10px;background-color:White;visibility:hidden;position:absolute;">
+
+		</div><table id="ctl00_ContentPlaceHolder1_endDateCalander" cellspacing="1" cellpadding="1" dir="rtl" title="PersianCalendar" border="0" style="background-color:#66CCFF;border-color:White;border-width:1px;border-style:Solid;font-family:Tahoma;font-size:10pt;width:300px;">
+			<tbody><tr><td colspan="7" style="background-color:#373A41;"><table cellspacing="0" border="0" style="color:White;font-family:Tahoma;font-size:10pt;width:100%;border-collapse:collapse;">
+				<tbody><tr><td align="center" valign="middle" style="color:White;width:15%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','V9731')" style="color:White" title="Previous">&lt;</a></td><td align="center" style="width:70%;"><table>
+					<tbody><tr>
+						<td><div onclick="TogglePersianCalendarMonthPopUpMenu('ctl00_ContentPlaceHolder1_endDateCalander_MonthPopUpMenu',this);" style="cursor:pointer;">
+							مهر
+						</div></td><td><div onclick="TogglePersianCalendarYearPopUpMenu('ctl00_ContentPlaceHolder1_endDateCalander_YearPopUpMenu',this,1405,'ctl00$ContentPlaceHolder1$endDateCalander');" style="cursor:pointer;">
+							۱۴۰۵
+						</div></td>
+					</tr>
+				</tbody></table></td><td align="right" valign="middle" style="color:White;width:15%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','V9792')" style="color:White" title="Next">&gt;</a></td></tr>
+			</tbody></table></td></tr><tr><th align="center" valign="middle" title="شنبه" abbr="شنبه" scope="col" style="color:White;background-color:#0A5A74;">ش</th><th align="center" valign="middle" title="یکشنبه" abbr="یکشنبه" scope="col" style="color:White;background-color:#0A5A74;">ی</th><th align="center" valign="middle" title="دوشنبه" abbr="دوشنبه" scope="col" style="color:White;background-color:#0A5A74;">د</th><th align="center" valign="middle" title="سه شنبه" abbr="سه شنبه" scope="col" style="color:White;background-color:#0A5A74;">س</th><th align="center" valign="middle" title="چهارشنبه" abbr="چهارشنبه" scope="col" style="color:White;background-color:#0A5A74;">چ</th><th align="center" valign="middle" title="پنجشنبه" abbr="پنجشنبه" scope="col" style="color:White;background-color:#0A5A74;">پ</th><th align="center" valign="middle" title="جمعه" abbr="جمعه" scope="col" style="color:White;background-color:#0A5A74;">ج</th></tr><tr><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9758')" style="color:#011F2A" title="۲۸ شهریور ۱۴۰۵">۲۸</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9759')" style="color:#011F2A" title="۲۹ شهریور ۱۴۰۵">۲۹</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9760')" style="color:#011F2A" title="۳۰ شهریور ۱۴۰۵">۳۰</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9761')" style="color:#011F2A" title="۳۱ شهریور ۱۴۰۵">۳۱</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9762')" style="color:White" title="۱ مهر ۱۴۰۵">۱</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9763')" style="color:White" title="۲ مهر ۱۴۰۵">۲</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9764')" style="color:White" title="۳ مهر ۱۴۰۵">۳</a></td></tr><tr><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9765')" style="color:White" title="۴ مهر ۱۴۰۵">۴</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9766')" style="color:White" title="۵ مهر ۱۴۰۵">۵</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9767')" style="color:White" title="۶ مهر ۱۴۰۵">۶</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9768')" style="color:White" title="۷ مهر ۱۴۰۵">۷</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9769')" style="color:White" title="۸ مهر ۱۴۰۵">۸</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9770')" style="color:White" title="۹ مهر ۱۴۰۵">۹</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9771')" style="color:White" title="۱۰ مهر ۱۴۰۵">۱۰</a></td></tr><tr><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9772')" style="color:White" title="۱۱ مهر ۱۴۰۵">۱۱</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9773')" style="color:White" title="۱۲ مهر ۱۴۰۵">۱۲</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9774')" style="color:White" title="۱۳ مهر ۱۴۰۵">۱۳</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9775')" style="color:White" title="۱۴ مهر ۱۴۰۵">۱۴</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9776')" style="color:White" title="۱۵ مهر ۱۴۰۵">۱۵</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9777')" style="color:White" title="۱۶ مهر ۱۴۰۵">۱۶</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9778')" style="color:White" title="۱۷ مهر ۱۴۰۵">۱۷</a></td></tr><tr><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9779')" style="color:White" title="۱۸ مهر ۱۴۰۵">۱۸</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9780')" style="color:White" title="۱۹ مهر ۱۴۰۵">۱۹</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9781')" style="color:White" title="۲۰ مهر ۱۴۰۵">۲۰</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9782')" style="color:White" title="۲۱ مهر ۱۴۰۵">۲۱</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9783')" style="color:White" title="۲۲ مهر ۱۴۰۵">۲۲</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9784')" style="color:White" title="۲۳ مهر ۱۴۰۵">۲۳</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9785')" style="color:White" title="۲۴ مهر ۱۴۰۵">۲۴</a></td></tr><tr><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9786')" style="color:White" title="۲۵ مهر ۱۴۰۵">۲۵</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9787')" style="color:White" title="۲۶ مهر ۱۴۰۵">۲۶</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9788')" style="color:White" title="۲۷ مهر ۱۴۰۵">۲۷</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9789')" style="color:White" title="۲۸ مهر ۱۴۰۵">۲۸</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9790')" style="color:White" title="۲۹ مهر ۱۴۰۵">۲۹</a></td><td align="center" valign="middle" style="color:White;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9791')" style="color:White" title="۳۰ مهر ۱۴۰۵">۳۰</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9792')" style="color:#011F2A" title="۱ آبان ۱۴۰۵">۱</a></td></tr><tr><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9793')" style="color:#011F2A" title="۲ آبان ۱۴۰۵">۲</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9794')" style="color:#011F2A" title="۳ آبان ۱۴۰۵">۳</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9795')" style="color:#011F2A" title="۴ آبان ۱۴۰۵">۴</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9796')" style="color:#011F2A" title="۵ آبان ۱۴۰۵">۵</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9797')" style="color:#011F2A" title="۶ آبان ۱۴۰۵">۶</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9798')" style="color:#011F2A" title="۷ آبان ۱۴۰۵">۷</a></td><td align="center" valign="middle" style="color:#011F2A;background-color:#011F2A;width:14%;"><a href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$endDateCalander','9799')" style="color:#011F2A" title="۸ آبان ۱۴۰۵">۸</a></td></tr>
+		</tbody></table>
+                        
+	</div>
+                
+</div>
+            </td>
+            <td class="LeftTD" style="width: 150px">تا تاریخ:
+            </td>
+        </tr>
+        <tr>
+            <td class="RightTD" dir="rtl">
+                <textarea name="ctl00$ContentPlaceHolder1$txtDescrption" rows="3" cols="20" id="ctl00_ContentPlaceHolder1_txtDescrption" style="background-color:White;border-color:#09949F;border-width:1px;border-style:Solid;font-family:Tahoma;font-size:10pt;width:540px;"></textarea>
+            </td>
+            <td class="LeftTD" style="width: 150px">توضیحات:
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="CenterTD">
+                <table>
+                    <tbody><tr>
+                        <td class="CenterTD">&nbsp;
+                        </td>
+                        <td class="CenterTD" style="width: 70px"></td>
+                        <td class="CenterTD">
+                            <div id="ctl00_ContentPlaceHolder1_ctl00_ContentPlaceHolder1_btnSubmitPanel">
+	<input type="button" name="ctl00$ContentPlaceHolder1$btnSubmit" value="ثبت مرخصی" id="ctl00_ContentPlaceHolder1_btnSubmit" disabled="disabled" style="width:100px;height:20px;font-size:8pt;font-family:Tahoma;color:White;border-width:1px;border-style:Dotted;border-color:#CCCCCC;background-color:#F7863A;">
+</div>
+                        </td>
+                        <td class="CenterTD">
+                            <div id="ctl00_ContentPlaceHolder1_ctl00_ContentPlaceHolder1_btnIOPanel">
+
+</div>
+                        </td>
+                        <td class="CenterTD">
+                            <input type="button" name="ctl00$ContentPlaceHolder1$btnWorkCalendar" value="تقویم کاری" onclick="javascript:__doPostBack('ctl00$ContentPlaceHolder1$btnWorkCalendar','')" id="ctl00_ContentPlaceHolder1_btnWorkCalendar" style="width:100px;height:20px;font-size:8pt;font-family:Tahoma;color:White;border-width:1px;border-style:Dotted;border-color:#CCCCCC;background-color:#F7863A;">
+                        </td>
+                    </tr>
+                </tbody></table>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="RightTD">
+                <div id="ctl00_ContentPlaceHolder1_ctl00_ContentPlaceHolder1_lblPreviwVacationPanel">
+	<span id="ctl00_ContentPlaceHolder1_lblPreviwVacation" style="color:White;font-family:Tahoma;font-size:10pt;"></span>
+</div>
+                <br>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <div id="ctl00_ContentPlaceHolder1_ctl00_ContentPlaceHolder1_grdIODumpPanel">
+	<div id="ctl00_ContentPlaceHolder1_grdIODump" class="RadGrid RadGrid_WebBlue" style="font-family:Tahoma;font-size:10pt;width:100%;">
+
+	<!-- 2009.2.826.35 --><input id="ctl00_ContentPlaceHolder1_grdIODump_ClientState" name="ctl00_ContentPlaceHolder1_grdIODump_ClientState" type="hidden">
+		</div>
+
+</div>
+            </td>
+        </tr>
+    </tbody></table>
+    <div id="ctl00_ContentPlaceHolder1_ctl00_ContentPlaceHolder1_workCalendarPanel">
+	
+<script type="text/javascript">
+    function GridCreated(sender, eventArgs) {
+        //gets the main table scrollArea HTLM element  
+        var scrollArea = document.getElementById(sender.get_element().id + "_GridData");
+        var row = sender.get_masterTableView().get_selectedItems()[0];
+
+        //if the position of the selected row is below the viewable grid area  
+        if (row) {
+            if ((row.get_element().offsetTop - scrollArea.scrollTop) + row.get_element().offsetHeight + 20 > scrollArea.offsetHeight) {
+                //scroll down to selected row  
+                scrollArea.scrollTop = scrollArea.scrollTop + ((row.get_element().offsetTop - scrollArea.scrollTop) + row.get_element().offsetHeight - scrollArea.offsetHeight) + row.get_element().offsetHeight;
+            }
+            //if the position of the the selected row is above the viewable grid area  
+            else if ((row.get_element().offsetTop - scrollArea.scrollTop) < 0) {
+                //scroll the selected row to the top  
+                scrollArea.scrollTop = row.get_element().offsetTop;
+            }
+        }
+    }
+</script>
+<p>
+    &nbsp;
+</p>
+
+
+</div>
+    <div id="ctl00_ContentPlaceHolder1_RadAjaxLoadingPanel1" class="RadAjax RadAjax_Default " style="display:none;width:184px;">
+	<div class="raDiv">
+		
+    
+	</div><div class="raColor raTransp">
+
+	</div>
+</div>
+    <div id="ctl00_ContentPlaceHolder1_RadAjaxManager1SU">
+	<span id="ctl00_ContentPlaceHolder1_RadAjaxManager1" style="display:none;"></span>
+</div>
+
+
+
+                                </td>
+                                <td width="210px" dir="rtl" valign="top" align="center">
+                                    <div id="ctl00_UpdatePanel1">
+	
+                                            <div id="ctl00_SiteMenu1_siteMenu" class="RadPanelBar RadPanelBar_Black " style="width:185px;">
+		<ul class="rpRootGroup">
+			<li class="rpItem rpFirst"><a href="default.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">پروفایل شخصی</span></span></a></li><li class="rpItem"><a href="#" class="rpLink rpExpandable rpExpanded" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">ورود و خروج </span></span></a><div class="rpSlide" style="display:block;">
+				<ul class="rpGroup rpLevel1 " style="display:block;">
+					<li class="rpItem rpFirst"><a href="eosIOInfo.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">ورود و خروج در بازه</span></span></a></li><li class="rpItem"><a href="eosIOInfoCurrent.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">ورود و خروج در دوره</span></span></a></li><li class="rpItem"><a href="mergeIOInDates.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">گزارش کامل ترددها در بازه</span></span></a></li><li class="rpItem rpLast"><a href="mergeIO.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">گزارش کامل تردد ها در دوره</span></span></a></li>
+				</ul>
+			</div></li><li class="rpItem"><a href="#" class="rpLink rpExpandable rpExpanded" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">کارکرد</span></span></a><div class="rpSlide" style="display:block;">
+				<ul class="rpGroup rpLevel1 " style="display:block;">
+					<li class="rpItem rpFirst"><a href="eosDayWork.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">مشاهده کارکرد روزانه</span></span></a></li><li class="rpItem rpLast"><a href="eosPeriodWork.aspx" class="rpLink rpSelected" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">مشاهده کارکرد دوره ای</span></span></a></li>
+				</ul>
+			</div></li><li class="rpItem"><a href="#" class="rpLink rpExpandable rpExpanded" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">درخواست های من</span></span></a><div class="rpSlide" style="display:block;">
+				<ul class="rpGroup rpLevel1 " style="display:block;">
+					<li class="rpItem rpFirst"><a href="addVacation.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">برگه درخواست مرخصی</span></span></a></li><li class="rpItem"><a href="addMission.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">برگه درخواست ماموریت</span></span></a></li><li class="rpItem"><a href="addIoInfo.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">برگه ورود و خروج</span></span></a></li><li class="rpItem"><a href="addExtraWorkRequest.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">برگه مجوز اضافه کار</span></span></a></li><li class="rpItem"><a href="vacationList.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">آرشیو برگه های مرخصی</span></span></a></li><li class="rpItem"><a href="missionList.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">آرشیو برگه های ماموریت</span></span></a></li><li class="rpItem"><a href="ioList.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">آرشیو برگه های ورود و خروج</span></span></a></li><li class="rpItem rpLast"><a href="extraWorkReqList.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">آرشیو مجوز های اضافه کار</span></span></a></li>
+				</ul>
+			</div></li><li class="rpItem"><a href="#" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">کارتابل شخصی</span></span></a></li><li class="rpItem"><a href="eosMoghayerat.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">گزارش مغایرت</span></span></a></li><li class="rpItem"><a href="changePass.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">تغییر رمز </span></span></a></li><li class="rpItem"><a href="eosChangeThem.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">تنظیمات</span></span></a></li><li class="rpItem"><a href="#" class="rpLink rpExpandable" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">پیامها</span></span></a><div class="rpSlide">
+				<ul class="rpGroup rpLevel1 ">
+					<li class="rpItem rpFirst rpLast"><a href="Inbox.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">پیامهای دریافتی</span></span></a></li>
+				</ul>
+			</div></li><li class="rpItem rpLast"><a href="../eosLogin.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">خروج</span></span></a></li>
+		</ul><input id="ctl00_SiteMenu1_siteMenu_ClientState" name="ctl00_SiteMenu1_siteMenu_ClientState" type="hidden">
+	</div>
+
+                                        
+</div>
+                                   
+                                    
+                                    <br>
+                                </td>
+                            </tr>
+                        </tbody></table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="CenterTD">
+                        
+<style type="text/css">
+.style1 {
+	text-align: center;
+	direction:rtl;
+}
+.style2 {
+	font-family: Tahoma;
+	font-size: xx-small;
+	color: #FFFF00;
+}
+</style>
+
+<p class="style1"><span lang="fa" class="style2">تمامی حقوق این سیستم متعلق به شرکت کامپیوتری 
+علم و صنعت می باشد.</span><span class="style2"> Elmosanat.Co</span></p>
+
+
+                    </td>
+                </tr>
+            </tbody></table>
+        </div>
+        <script type="text/javascript">
+            function _destroyTree2(element) {
+                if (element.nodeType === 1) {
+                    var childNodes = element.childNodes;
+                    for (var i = childNodes.length - 1; i >= 0; i--) {
+                        var node = childNodes[i];
+                        if (node.nodeType === 1) {
+                            if (node.dispose && typeof (node.dispose) === "function") {
+                                node.dispose();
+                            }
+                            else if (node.control && typeof (node.control.dispose) === "function") {
+                                node.control.dispose();
+                            }
+                            var behaviors = Sys.UI.Behavior.getBehaviors(node);
+                            for (var j = behaviors.length - 1; j >= 0; j--) {
+                                behaviors[j].dispose();
+                            }
+                            this._destroyTree(node);
+                        }
+                    }
+                }
+            }
+
+            Sys.WebForms.PageRequestManager.getInstance()._destroyTree = _destroyTree2;
+        </script>
+    
+<script type="text/javascript">
+//<![CDATA[
+var PersianCalendarClientResources =  new Array("/WebResource.axd?d=SANITIZED","/WebResource.axd?d=SANITIZED","/WebResource.axd?d=SANITIZED","/WebResource.axd?d=SANITIZED", "/WebResource.axd?d=SANITIZED","/WebResource.axd?d=SANITIZED","/WebResource.axd?d=SANITIZED","/WebResource.axd?d=SANITIZED");
+var Page_Validators =  new Array(document.getElementById("ctl00_ContentPlaceHolder1_RegularExpressionValidator2"), document.getElementById("ctl00_ContentPlaceHolder1_RequiredFieldValidator3"), document.getElementById("ctl00_ContentPlaceHolder1_RegularExpressionValidator4"), document.getElementById("ctl00_ContentPlaceHolder1_RequiredFieldValidator4"));
+//]]>
+</script>
+
+<script type="text/javascript">
+//<![CDATA[
+var ctl00_ContentPlaceHolder1_RegularExpressionValidator2 = document.all ? document.all["ctl00_ContentPlaceHolder1_RegularExpressionValidator2"] : document.getElementById("ctl00_ContentPlaceHolder1_RegularExpressionValidator2");
+ctl00_ContentPlaceHolder1_RegularExpressionValidator2.controltovalidate = "ctl00_ContentPlaceHolder1_txtbeginDate";
+ctl00_ContentPlaceHolder1_RegularExpressionValidator2.errormessage = ".تاریخ را صحیح وارد نمایید";
+ctl00_ContentPlaceHolder1_RegularExpressionValidator2.display = "Dynamic";
+ctl00_ContentPlaceHolder1_RegularExpressionValidator2.validationGroup = "dd";
+ctl00_ContentPlaceHolder1_RegularExpressionValidator2.evaluationfunction = "RegularExpressionValidatorEvaluateIsValid";
+ctl00_ContentPlaceHolder1_RegularExpressionValidator2.validationexpression = "\\d\\d\\d\\d[/](((0[1-6])[/](0[1-9]|[12][0-9]|3[01]))|((0[7-9]|1[012])[/](0[1-9]|[12][0-9]|3[0])))";
+var ctl00_ContentPlaceHolder1_RequiredFieldValidator3 = document.all ? document.all["ctl00_ContentPlaceHolder1_RequiredFieldValidator3"] : document.getElementById("ctl00_ContentPlaceHolder1_RequiredFieldValidator3");
+ctl00_ContentPlaceHolder1_RequiredFieldValidator3.controltovalidate = "ctl00_ContentPlaceHolder1_txtbeginDate";
+ctl00_ContentPlaceHolder1_RequiredFieldValidator3.errormessage = "*";
+ctl00_ContentPlaceHolder1_RequiredFieldValidator3.display = "Dynamic";
+ctl00_ContentPlaceHolder1_RequiredFieldValidator3.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+ctl00_ContentPlaceHolder1_RequiredFieldValidator3.initialvalue = "";
+var ctl00_ContentPlaceHolder1_RegularExpressionValidator4 = document.all ? document.all["ctl00_ContentPlaceHolder1_RegularExpressionValidator4"] : document.getElementById("ctl00_ContentPlaceHolder1_RegularExpressionValidator4");
+ctl00_ContentPlaceHolder1_RegularExpressionValidator4.controltovalidate = "ctl00_ContentPlaceHolder1_txtEndDate";
+ctl00_ContentPlaceHolder1_RegularExpressionValidator4.errormessage = ".تاریخ را صحیح وارد نمایید";
+ctl00_ContentPlaceHolder1_RegularExpressionValidator4.display = "Dynamic";
+ctl00_ContentPlaceHolder1_RegularExpressionValidator4.validationGroup = "dd";
+ctl00_ContentPlaceHolder1_RegularExpressionValidator4.evaluationfunction = "RegularExpressionValidatorEvaluateIsValid";
+ctl00_ContentPlaceHolder1_RegularExpressionValidator4.validationexpression = "\\d\\d\\d\\d[/](((0[1-6])[/](0[1-9]|[12][0-9]|3[01]))|((0[7-9]|1[012])[/](0[1-9]|[12][0-9]|3[0])))";
+var ctl00_ContentPlaceHolder1_RequiredFieldValidator4 = document.all ? document.all["ctl00_ContentPlaceHolder1_RequiredFieldValidator4"] : document.getElementById("ctl00_ContentPlaceHolder1_RequiredFieldValidator4");
+ctl00_ContentPlaceHolder1_RequiredFieldValidator4.controltovalidate = "ctl00_ContentPlaceHolder1_txtEndDate";
+ctl00_ContentPlaceHolder1_RequiredFieldValidator4.errormessage = "*";
+ctl00_ContentPlaceHolder1_RequiredFieldValidator4.display = "Dynamic";
+ctl00_ContentPlaceHolder1_RequiredFieldValidator4.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+ctl00_ContentPlaceHolder1_RequiredFieldValidator4.initialvalue = "";
+//]]>
+</script>
+
+
+<script type="text/javascript">
+//<![CDATA[
+
+var Page_ValidationActive = false;
+if (typeof(ValidatorOnLoad) == "function") {
+    ValidatorOnLoad();
+}
+
+function ValidatorOnSubmit() {
+    if (Page_ValidationActive) {
+        return ValidatorCommonOnSubmit();
+    }
+    else {
+        return true;
+    }
+}
+        
+document.getElementById('ctl00_ContentPlaceHolder1_RegularExpressionValidator2').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ctl00_ContentPlaceHolder1_RegularExpressionValidator2'));
+}
+
+document.getElementById('ctl00_ContentPlaceHolder1_RequiredFieldValidator3').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ctl00_ContentPlaceHolder1_RequiredFieldValidator3'));
+}
+Sys.Application.add_init(function() {
+    $create(AjaxControlToolkit.MaskedEditBehavior, {"AutoComplete":false,"ClientStateFieldID":"ctl00_ContentPlaceHolder1_MaskedEditExtender3_ClientState","CultureAMPMPlaceholder":"AM;PM","CultureCurrencySymbolPlaceholder":"$","CultureDateFormat":"MDY","CultureDatePlaceholder":"/","CultureDecimalPlaceholder":".","CultureName":"en-US","CultureThousandsPlaceholder":",","CultureTimePlaceholder":":","Mask":"9999/99/99","MaskType":1,"id":"ctl00_ContentPlaceHolder1_MaskedEditExtender3"}, null, null, $get("ctl00_ContentPlaceHolder1_txtbeginDate"));
+});
+Sys.Application.add_init(function() {
+    $create(AjaxControlToolkit.PopupControlBehavior, {"PopupControlID":"ctl00_ContentPlaceHolder1_pnlBeginDate","Position":3,"dynamicServicePath":"/eosWinkartWeb/addVacation.aspx","id":"ctl00_ContentPlaceHolder1_PopupControlExtender1"}, null, null, $get("ctl00_ContentPlaceHolder1_txtbeginDate"));
+});
+
+document.getElementById('ctl00_ContentPlaceHolder1_RegularExpressionValidator4').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ctl00_ContentPlaceHolder1_RegularExpressionValidator4'));
+}
+
+document.getElementById('ctl00_ContentPlaceHolder1_RequiredFieldValidator4').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ctl00_ContentPlaceHolder1_RequiredFieldValidator4'));
+}
+Sys.Application.add_init(function() {
+    $create(AjaxControlToolkit.MaskedEditBehavior, {"AutoComplete":false,"ClientStateFieldID":"ctl00_ContentPlaceHolder1_MaskedEditExtender4_ClientState","CultureAMPMPlaceholder":"AM;PM","CultureCurrencySymbolPlaceholder":"$","CultureDateFormat":"MDY","CultureDatePlaceholder":"/","CultureDecimalPlaceholder":".","CultureName":"en-US","CultureThousandsPlaceholder":",","CultureTimePlaceholder":":","Mask":"9999/99/99","MaskType":1,"id":"ctl00_ContentPlaceHolder1_MaskedEditExtender4"}, null, null, $get("ctl00_ContentPlaceHolder1_txtEndDate"));
+});
+Sys.Application.add_init(function() {
+    $create(AjaxControlToolkit.PopupControlBehavior, {"PopupControlID":"ctl00_ContentPlaceHolder1_pnlEndDate","Position":3,"dynamicServicePath":"/eosWinkartWeb/addVacation.aspx","id":"ctl00_ContentPlaceHolder1_PopupControlExtender2"}, null, null, $get("ctl00_ContentPlaceHolder1_txtEndDate"));
+});
+Sys.Application.add_init(function() {
+    $create(Telerik.Web.UI.RadGrid, {"ClientID":"ctl00_ContentPlaceHolder1_grdIODump","ClientSettings":{"AllowAutoScrollOnDragDrop":true,"ShouldCreateRows":true,"DataBinding":{},"Selecting":{},"Scrolling":{},"Resizing":{},"ClientMessages":{},"KeyboardNavigationSettings":{"AllowActiveRowCycle":false,"EnableKeyboardShortcuts":true,"FocusKey":89,"InitInsertKey":73,"RebindKey":82,"ExitEditInsertModeKey":27,"UpdateInsertItemKey":13,"DeleteActiveRow":127}},"Skin":"WebBlue","UniqueID":"ctl00$ContentPlaceHolder1$grdIODump","_activeRowIndex":"","_controlToFocus":"","_currentPageIndex":0,"_editIndexes":"[]","_embeddedSkin":true,"_gridTableViewsData":"[{\"ClientID\":null,\"UniqueID\":null,\"PageSize\":10,\"PageCount\":1,\"EditMode\":\"EditForms\",\"CurrentPageIndex\":0,\"VirtualItemCount\":0,\"AllowMultiColumnSorting\":false,\"IsItemInserted\":false,\"clientDataKeyNames\":[],\"_dataBindTemplates\":false,\"_selectedItemStyle\":\"\",\"_selectedItemStyleClass\":\"rgSelectedRow\",\"_columnsData\":[{\"UniqueName\":\"Io_Type\",\"Resizable\":true,\"Reorderable\":true,\"Groupable\":true,\"ColumnType\":\"GridBoundColumn\",\"Display\":true},{\"UniqueName\":\"ClockTime\",\"Resizable\":true,\"Reorderable\":true,\"Groupable\":true,\"ColumnType\":\"GridBoundColumn\",\"Display\":true},{\"UniqueName\":\"ClockDate\",\"Resizable\":true,\"Reorderable\":true,\"Groupable\":true,\"ColumnType\":\"GridBoundColumn\",\"Display\":true},{\"UniqueName\":\"dayName\",\"Resizable\":true,\"Reorderable\":true,\"Groupable\":true,\"ColumnType\":\"GridBoundColumn\",\"Display\":true}]}]","_masterClientID":null,"allowMultiRowSelection":false,"clientStateFieldID":"ctl00_ContentPlaceHolder1_grdIODump_ClientState"}, null, null, $get("ctl00_ContentPlaceHolder1_grdIODump"));
+});
+Sys.Application.add_init(function() {
+    $create(Telerik.Web.UI.RadAjaxLoadingPanel, {"initialDelayTime":2,"isSticky":false,"minDisplayTime":100,"skin":"Default","transparency":0,"uniqueID":"ctl00$ContentPlaceHolder1$RadAjaxLoadingPanel1","zIndex":90000}, null, null, $get("ctl00_ContentPlaceHolder1_RadAjaxLoadingPanel1"));
+});
+Sys.Application.add_init(function() {
+    $create(Telerik.Web.UI.RadAjaxManager, {"_updatePanels":"","ajaxSettings":[{InitControlID : "ctl00_ContentPlaceHolder1_ddlVacationList",UpdatedControls : [{ControlID:"ctl00_ContentPlaceHolder1_pnlBeginTime",PanelID:""},{ControlID:"ctl00_ContentPlaceHolder1_pnlEndTime",PanelID:""},{ControlID:"ctl00_ContentPlaceHolder1_btnSubmit",PanelID:""},{ControlID:"ctl00_ContentPlaceHolder1_btnIO",PanelID:""},{ControlID:"ctl00_ContentPlaceHolder1_lblPreviwVacation",PanelID:""}]},{InitControlID : "ctl00_ContentPlaceHolder1_txtbeginDate",UpdatedControls : [{ControlID:"ctl00_ContentPlaceHolder1_grdIODump",PanelID:"ctl00_ContentPlaceHolder1_RadAjaxLoadingPanel1"}]},{InitControlID : "ctl00_ContentPlaceHolder1_btnSubmit",UpdatedControls : [{ControlID:"ctl00_ContentPlaceHolder1_lblError",PanelID:""},{ControlID:"ctl00_ContentPlaceHolder1_btnSubmit",PanelID:""},{ControlID:"ctl00_ContentPlaceHolder1_lblPreviwVacation",PanelID:""}]},{InitControlID : "ctl00_ContentPlaceHolder1_btnIO",UpdatedControls : [{ControlID:"ctl00_ContentPlaceHolder1_grdIODump",PanelID:""}]},{InitControlID : "ctl00_ContentPlaceHolder1_btnWorkCalendar",UpdatedControls : [{ControlID:"ctl00_ContentPlaceHolder1_workCalendar",PanelID:""}]}],"clientEvents":{OnRequestStart:"",OnResponseEnd:""},"defaultLoadingPanelID":"ctl00_ContentPlaceHolder1_RadAjaxLoadingPanel1","enableAJAX":true,"enableHistory":false,"links":[],"styles":[],"uniqueID":"ctl00$ContentPlaceHolder1$RadAjaxManager1","updatePanelsRenderMode":0}, null, null, $get("ctl00_ContentPlaceHolder1_RadAjaxManager1"));
+});
+Sys.Application.add_init(function() {
+    $create(Telerik.Web.UI.RadPanelBar, {"_postBackReference":"WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(\u0027ctl00$SiteMenu1$siteMenu\u0027, \u0027arguments\u0027, true, \u0027\u0027, \u0027\u0027, false, true))","_skin":"Black","allowCollapseAllItems":true,"clientStateFieldID":"ctl00_SiteMenu1_siteMenu_ClientState","collapseAnimation":"{\"type\":14,\"duration\":450}","expandAnimation":"{\"type\":15,\"duration\":450}","expandMode":0,"itemData":[{"value":"1"},{"items":[{},{},{},{}],"expanded":true},{"items":[{},{"selected":true}],"expanded":true},{"items":[{},{},{},{},{},{},{},{}],"expanded":true},{},{},{},{},{"items":[{}]},{}],"persistStateInCookie":true}, null, null, $get("ctl00_SiteMenu1_siteMenu"));
+});
+//]]>
+</script>
+</form>
+
+
+
+</body></html>

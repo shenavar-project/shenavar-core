@@ -1,0 +1,7 @@
+# Text is checked out with LF on every OS: golden files (crates/dto/tests/golden) and the captured
+# pages in fixtures/ are compared byte for byte, and Windows' default CRLF checkout breaks that.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.icns binary
+*.woff2 binary

@@ -1,0 +1,22 @@
+{
+ "route": "EmployeeSpecialWorkDeficitManagement/GetAllWorkingYearsForEmployee",
+ "method": "GET",
+ "query": {
+  "employeeId": 100001
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": {
+   "WorkingYears": [
+    {
+     "Id": 1,
+     "Text": "1405 اصلی"
+    }
+   ],
+   "CurrentPeriodId": 20,
+   "CurrentWorkingYearId": 1
+  }
+ }
+}

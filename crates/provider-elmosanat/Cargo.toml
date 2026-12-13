@@ -1,0 +1,24 @@
+[package]
+name = "provider-elmosanat"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+domain.workspace = true
+provider.workspace = true
+async-trait.workspace = true
+reqwest = { workspace = true, features = ["form"] }
+webpki-root-certs.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+url.workspace = true
+tracing.workspace = true
+tokio.workspace = true
+scraper = "0.27"
+encoding_rs = "0.8"
+sha2 = "0.10"
+base64 = "0.22"
+
+[dev-dependencies]
+mock-elmosanat.workspace = true
+axum.workspace = true

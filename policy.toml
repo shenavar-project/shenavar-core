@@ -1,0 +1,49 @@
+# Attendance rules for Elm-o-Sanat (1405). Times are "HH:MM"; `required` and `daily_leave` are durations.
+# Changing an HR rule means editing this file, not shipping a new build: put a copy next to config.toml
+# and Shenavar reads that one instead. Every field is explained in docs/config.md.
+version = 1
+
+required = "9:00"
+work_days = ["saturday", "sunday", "monday", "tuesday", "wednesday"]
+telework_days = ["tuesday"]   # the default remote weekdays; Settings can choose others
+
+float_start = "08:00"   # floating entry 08:00–10:00
+core_start = "10:00"    # core hours: lateness and early exit count double (core_double)
+core_end = "16:00"
+float_end = "17:00"     # floating exit 16:00–17:00
+
+# Lateness after core_start and leaving before core_end count double (L and E come off the worked time
+# besides the time not present), as the system's 1405 rules do. false = only the time not present is missed.
+core_double = true
+
+# Passing the fixed hours doubles the fixed day's shortage (asked 1405/09/11): arriving after `core_start` or
+# leaving before `core_end` makes the whole shortage count twice, so in 10:03 and out 17:00 is 4:06 short,
+# not 2:06, and evening overtime only makes up a minute per minute. With it on, `L`/`E` aren't taken off on
+# top (the shortage itself doubles). On by default (asked 1405/09/12); Settings → قوانین turns it off.
+fixed_shortage_double = true
+
+# Evening hourly leave (last_out → float_end) counts as presence. Confirmed in the system (1404/05/13).
+evening_leave_enabled = true
+
+# Quota cost of one full-day leave. Confirmed 9:00 by the office capture (1405/07/25).
+# Sick leave (استعلاجی) costs no quota.
+daily_leave = "9:00"
+
+# A past work day with no punches and no leave costs the whole `required`, as the system charges it
+# (seen Mehr 1405). Only days already fetched from the system, never today. false = left out as Incomplete.
+no_punches_deficit = true
+
+# Presence counts only between these times (decided by the user, 1405/08/20): an entry before
+# 07:30 counts from 07:30, an exit after 20:00 counts until 20:00. "00:00" and "24:00" = no limit.
+# Through 1405/07/20 the system's own day results didn't apply it.
+count_from = "07:30"
+count_until = "20:00"
+
+# Leaving the office and coming back is punched (fingerprint, each time, lunch included; decided by the user
+# 1405/08/26 for both systems). A gap between two pairs of this length or less counts as presence; a longer one
+# is deducted in full, like any mid-day gap (no doubling). "0:00" = every gap is deducted.
+gap_free = "0:05"
+
+# Warned of (never refused) when a request goes past them; the system's approval decides.
+women_days_per_period = 1   # «استعلاجی خانم ها», per period (Settings → شروع دوره)
+sick_days_per_year = 3      # «استعلاجی», per Jalali year

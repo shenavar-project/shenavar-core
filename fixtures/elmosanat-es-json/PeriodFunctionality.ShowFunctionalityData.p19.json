@@ -1,0 +1,40 @@
+{
+ "route": "PeriodFunctionality/ShowFunctionalityData",
+ "method": "GET",
+ "query": {
+  "workingYearId": 1,
+  "periodId": 19,
+  "employeeId": 100001,
+  "vacationTypeId": 10002
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": {
+   "TotalVacationStockValue": 7280,
+   "TotalTakenVacationValue": 0,
+   "TotalVacationStockInHourAndMinute": "121:20",
+   "TotalTakenVacationInHourAndMinute": "0:00",
+   "FormattedTotalVacationStock": "121:20",
+   "FormattedTotalTakenVacation": "0:00",
+   "ChangeTracker": {
+    "$id": "1",
+    "State": 1,
+    "ObjectsRemovedFromCollectionProperties": {},
+    "OriginalValues": {},
+    "ExtendedProperties": {},
+    "ObjectsAddedToCollectionProperties": {}
+   },
+   "Id": 0,
+   "PersistOn": "0001-01-01T00:00:00",
+   "PersistBy": 0,
+   "Description": null,
+   "RegionId": 1,
+   "IsChecked": false,
+   "Error": null,
+   "EntityDisplayName": "Ets.Data.TimeAttendanceSystem.UiEntity.RichClient.UiEmployeeVacationTypeSummary",
+   "EntityPluralDisplayName": "Ets.Data.TimeAttendanceSystem.UiEntity.RichClient.UiEmployeeVacationTypeSummary"
+  }
+ }
+}

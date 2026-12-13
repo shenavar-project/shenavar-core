@@ -1,0 +1,27 @@
+[package]
+name = "mobile-ffi"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+# The core on the phone: AppCore behind a C ABI that takes and returns the desktop's DTO JSON
+# (the Tauri commands' names and arguments). The demo runs the mock in the same process, on
+# loopback. Built for Android (cdylib, `make mobile-core`) and iOS (staticlib, on a Mac).
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+app-core = { path = "../app-core" }
+domain.workspace = true
+dto.workspace = true
+store = { path = "../store" }
+secrets = { path = "../secrets" }
+mock-elmosanat.workspace = true
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile = "3"

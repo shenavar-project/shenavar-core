@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>
+	سیستم حضور و غیاب تحت وب -راهگزین رایانه - دفتر شهید رحیمی
+</title>
+    <script src="../Scripts/jquery-1.9.1.min.js" type="text/javascript"></script>
+    <script src="../Scripts/Security/windows-1256.js" type="text/javascript"></script>
+    <script src="../Scripts/Security/sjcl.js" type="text/javascript"></script>
+    
+    <script src="../Scripts/Security/SecurityManager1.js" type="text/javascript"></script>
+
+
+    
+
+    <style type="text/css">
+        .style1 {
+            vertical-align: top;
+        }
+    </style>
+<link href="../App_Themes/eosMainThem/MainStyleSheet.css" type="text/css" rel="stylesheet"><link href="/WebResource.axd?SANITIZED" type="text/css" rel="stylesheet" class="Telerik_stylesheet"><link href="/WebResource.axd?SANITIZED" type="text/css" rel="stylesheet" class="Telerik_stylesheet"><link href="/WebResource.axd?SANITIZED" type="text/css" rel="stylesheet" class="Telerik_stylesheet"><link href="/WebResource.axd?SANITIZED" type="text/css" rel="stylesheet" class="Telerik_stylesheet"><link href="/WebResource.axd?SANITIZED" type="text/css" rel="stylesheet" class="Telerik_stylesheet"></head>
+<body align="center" style="background-color: #373a41; height: 100%">
+    <form name="aspnetForm" method="post" action="./default.aspx" onsubmit="javascript:return WebForm_OnSubmit();" id="aspnetForm" autocomplete="off">
+<div>
+<input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value="">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="">
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="SANITIZED">
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?SANITIZED" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/WebResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/WebResource.axd?SANITIZED" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+function WebForm_OnSubmit() {
+if (typeof(ValidatorOnSubmit) == "function" && ValidatorOnSubmit() == false) return false;
+return true;
+}
+//]]>
+</script>
+
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="SANITIZED">
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="">
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="SANITIZED">
+</div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ScriptManager1', 'aspnetForm', ['tctl00$ContentPlaceHolder1$UpdatePanel1','','tctl00$UpdatePanel1','','tctl00$ContentPlaceHolder1$ctl00$ContentPlaceHolder1$lblErrorPanel','','tctl00$ContentPlaceHolder1$ctl00$ContentPlaceHolder1$grdIODumpPanel','','tctl00$ContentPlaceHolder1$ctl00$ContentPlaceHolder1$workCalendarPanel','','tctl00$ContentPlaceHolder1$RadAjaxManager1SU',''], ['ctl00$ContentPlaceHolder1$btnSubmit','','ctl00$ContentPlaceHolder1$btnIOIndo','','ctl00$ContentPlaceHolder1$btnWorkCalendar',''], [], 90, 'ctl00');
+//]]>
+</script>
+
+        <div align="center">
+            <table width="1000px" cellpadding="0" cellspacing="0" align="center">
+                <tbody><tr>
+                    <td valign="top" class="mainTD">
+                        <img id="ctl00_Image1" src="../App_Themes/eosMainThem/image/h1.png" style="height:56px;width:795px;border-width:0px;">
+                        <table width="100%">
+                            <tbody><tr>
+                                <td class="RightTD">
+                                    <span id="ctl00_lblName" style="color:White;font-family:Tahoma;font-size:10pt;">کاربر نمونه</span>
+                                    با شماره پرسنلی:
+                                <span id="ctl00_lblPerno" style="color:White;font-family:Tahoma;font-size:10pt;">۹۹۹</span>
+                                </td>
+                                <td class="LeftTD">امروز: <span dir="ltr">
+                                    <span id="ctl00_lblDate" style="color:White;font-family:Tahoma;font-size:10pt;">۱۴۰۵/۰۷/۲۵</span>
+                                </span>
+                                </td>
+                            </tr>
+                        </tbody></table>
+                    </td>
+                    <td>
+                        <img id="ctl00_Image2" src="../App_Themes/eosMainThem/image/test.png" align="top" style="height:91px;width:205px;border-width:0px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="bgTD">
+                        <table width="100%" class="mainTable">
+                            <tbody><tr>
+                                <td width="790px" valign="top">
+                                    
+<table cellpadding="3" cellspacing="4" width="100%">
+    <tbody><tr>
+        <td colspan="6">
+        </td>
+    </tr>
+    <tr>
+        <td colspan="6" class="YellowRightTD">
+            مشخصات فردی&nbsp;
+            <hr>
+        </td>
+    </tr>
+    <tr>
+        <td class="CenterTD" width="180px">
+            <img id="ctl00_ContentPlaceHolder1_imgPersonImage" src="../eosWinkartWebFiles/man.png">
+        </td>
+        <td width="150px">
+        </td>
+        <td width="180px">
+        </td>
+        <td class="RightTD" width="180PX" colspan="2">
+            کاربر نمونه
+        </td>
+        <td class="LeftTD" width="150px">
+            نام و نام خانوادگی:
+        </td>
+    </tr>
+    <tr>
+        <td width="150px">
+        </td>
+        <td class="RightTDltr">
+            ۱۳۷۰/۰۸/۰۵
+        </td>
+        <td width="150px" class="LeftTD">
+            تاریخ تولد:
+        </td>
+        <td class="RightTD" width="150px">
+            ۹۹۹
+        </td>
+        <td class="LeftTD">
+            شماره پرسنلی:
+        </td>
+    </tr>
+    <tr>
+        <td width="150px">
+        </td>
+        <td class="RightTD">
+        </td>
+        <td width="150px" class="LeftTD">
+            کد ملی:
+        </td>
+        <td class="RightTD">
+        </td>
+        <td class="LeftTD">
+            شماره شناسنامه:
+        </td>
+    </tr>
+    <tr>
+        <td width="150px">
+        </td>
+        <td class="RightTD">
+        </td>
+        <td width="150px" class="LeftTD">
+            نام پدر:
+        </td>
+        <td class="RightTD">
+        </td>
+        <td class="LeftTD">
+            محل تولد:
+        </td>
+    </tr>
+    <tr>
+        <td width="150px">
+        </td>
+        <td class="RightTD">
+            &nbsp;
+        </td>
+        <td width="150px" class="LeftTD">
+            &nbsp;
+        </td>
+        <td class="RightTD">
+        </td>
+        <td class="LeftTD">
+            وضعیت تاهل:
+        </td>
+    </tr>
+    <tr>
+        <td>
+        </td>
+        <td width="150px" class="RightTD">
+            Other
+        </td>
+        <td class="LeftTD">
+            قسمت:
+        </td>
+        <td class="RightTD">
+            عمومي
+        </td>
+        <td class="LeftTD">
+            گروه کاری:
+        </td>
+    </tr>
+    <tr>
+        <td class="RightTD" colspan="4">
+            &nbsp;
+        </td>
+        <td class="LeftTD">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
+        <td colspan="6" class="RightTD">
+            <hr>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="6" class="RightTD">
+            سالروز تولدهمکار نمونه مبارک باد <br>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="6" class="RightTD">
+        </td>
+    </tr>
+    <tr>
+        <td colspan="6" class="RightTD">
+        </td>
+    </tr>
+    <tr>
+    </tr>
+    <tr>
+        <td colspan="6" class="RightTD">
+        </td>
+    </tr>
+</tbody></table>
+                                </td>
+                                <td width="210px" dir="rtl" valign="top" align="center">
+                                    <div id="ctl00_UpdatePanel1">
+	
+                                            <div id="ctl00_SiteMenu1_siteMenu" class="RadPanelBar RadPanelBar_Black " style="width:185px;">
+		<ul class="rpRootGroup">
+			<li class="rpItem rpFirst"><a href="default.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">پروفایل شخصی</span></span></a></li><li class="rpItem"><a href="#" class="rpLink rpExpandable rpExpanded" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">ورود و خروج </span></span></a><div class="rpSlide" style="display:block;">
+				<ul class="rpGroup rpLevel1 " style="display:block;">
+					<li class="rpItem rpFirst"><a href="eosIOInfo.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">ورود و خروج در بازه</span></span></a></li><li class="rpItem"><a href="eosIOInfoCurrent.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">ورود و خروج در دوره</span></span></a></li><li class="rpItem"><a href="mergeIOInDates.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">گزارش کامل ترددها در بازه</span></span></a></li><li class="rpItem rpLast"><a href="mergeIO.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">گزارش کامل تردد ها در دوره</span></span></a></li>
+				</ul>
+			</div></li><li class="rpItem"><a href="#" class="rpLink rpExpandable rpExpanded" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">کارکرد</span></span></a><div class="rpSlide" style="display:block;">
+				<ul class="rpGroup rpLevel1 " style="display:block;">
+					<li class="rpItem rpFirst"><a href="eosDayWork.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">مشاهده کارکرد روزانه</span></span></a></li><li class="rpItem rpLast"><a href="eosPeriodWork.aspx" class="rpLink rpSelected" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">مشاهده کارکرد دوره ای</span></span></a></li>
+				</ul>
+			</div></li><li class="rpItem"><a href="#" class="rpLink rpExpandable rpExpanded" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">درخواست های من</span></span></a><div class="rpSlide" style="display:block;">
+				<ul class="rpGroup rpLevel1 " style="display:block;">
+					<li class="rpItem rpFirst"><a href="addVacation.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">برگه درخواست مرخصی</span></span></a></li><li class="rpItem"><a href="addMission.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">برگه درخواست ماموریت</span></span></a></li><li class="rpItem"><a href="addIoInfo.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">برگه ورود و خروج</span></span></a></li><li class="rpItem"><a href="addExtraWorkRequest.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">برگه مجوز اضافه کار</span></span></a></li><li class="rpItem"><a href="vacationList.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">آرشیو برگه های مرخصی</span></span></a></li><li class="rpItem"><a href="missionList.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">آرشیو برگه های ماموریت</span></span></a></li><li class="rpItem"><a href="ioList.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">آرشیو برگه های ورود و خروج</span></span></a></li><li class="rpItem rpLast"><a href="extraWorkReqList.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">آرشیو مجوز های اضافه کار</span></span></a></li>
+				</ul>
+			</div></li><li class="rpItem"><a href="#" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">کارتابل شخصی</span></span></a></li><li class="rpItem"><a href="eosMoghayerat.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">گزارش مغایرت</span></span></a></li><li class="rpItem"><a href="changePass.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">تغییر رمز </span></span></a></li><li class="rpItem"><a href="eosChangeThem.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">تنظیمات</span></span></a></li><li class="rpItem"><a href="#" class="rpLink rpExpandable" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">پیامها</span></span></a><div class="rpSlide">
+				<ul class="rpGroup rpLevel1 ">
+					<li class="rpItem rpFirst rpLast"><a href="Inbox.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">پیامهای دریافتی</span></span></a></li>
+				</ul>
+			</div></li><li class="rpItem rpLast"><a href="../eosLogin.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">خروج</span></span></a></li>
+		</ul><input id="ctl00_SiteMenu1_siteMenu_ClientState" name="ctl00_SiteMenu1_siteMenu_ClientState" type="hidden">
+	</div>
+
+                                        
+</div>
+                                   
+                                    
+                                    <br>
+                                </td>
+                            </tr>
+                        </tbody></table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="CenterTD">
+                        
+<style type="text/css">
+.style1 {
+	text-align: center;
+	direction:rtl;
+}
+.style2 {
+	font-family: Tahoma;
+	font-size: xx-small;
+	color: #FFFF00;
+}
+</style>
+
+<p class="style1"><span lang="fa" class="style2">تمامی حقوق این سیستم متعلق به شرکت کامپیوتری 
+علم و صنعت می باشد.</span><span class="style2"> Elmosanat.Co</span></p>
+
+
+                    </td>
+                </tr>
+            </tbody></table>
+        </div>
+</form>
+</body></html>

@@ -1,0 +1,18 @@
+[
+  {
+    "state": "future"
+  },
+  {
+    "state": "in_progress"
+  },
+  {
+    "state": "off"
+  },
+  {
+    "state": "daily_leave"
+  },
+  {
+    "state": "incomplete",
+    "reason": "no_punches"
+  }
+]

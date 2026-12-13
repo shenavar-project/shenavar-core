@@ -1,0 +1,86 @@
+{
+ "route": "ShareData/GetPeriodListByWorkingYear",
+ "method": "GET",
+ "query": {
+  "workingYearId": 1
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": [
+   {
+    "Id": 13,
+    "Name": "دوره 1",
+    "StartDateText": "1405/01/01",
+    "StopDateText": "1405/01/20"
+   },
+   {
+    "Id": 14,
+    "Name": "دوره  2",
+    "StartDateText": "1405/01/21",
+    "StopDateText": "1405/02/20"
+   },
+   {
+    "Id": 15,
+    "Name": "دوره  3",
+    "StartDateText": "1405/02/21",
+    "StopDateText": "1405/03/20"
+   },
+   {
+    "Id": 16,
+    "Name": "دوره  4",
+    "StartDateText": "1405/03/21",
+    "StopDateText": "1405/04/20"
+   },
+   {
+    "Id": 17,
+    "Name": "دوره  5",
+    "StartDateText": "1405/04/21",
+    "StopDateText": "1405/05/20"
+   },
+   {
+    "Id": 18,
+    "Name": "دوره  6",
+    "StartDateText": "1405/05/21",
+    "StopDateText": "1405/06/20"
+   },
+   {
+    "Id": 19,
+    "Name": "دوره  7",
+    "StartDateText": "1405/06/21",
+    "StopDateText": "1405/07/20"
+   },
+   {
+    "Id": 20,
+    "Name": "دوره  8",
+    "StartDateText": "1405/07/21",
+    "StopDateText": "1405/08/20"
+   },
+   {
+    "Id": 21,
+    "Name": "دوره  9",
+    "StartDateText": "1405/08/21",
+    "StopDateText": "1405/09/20"
+   },
+   {
+    "Id": 22,
+    "Name": "دوره  10",
+    "StartDateText": "1405/09/21",
+    "StopDateText": "1405/10/20"
+   },
+   {
+    "Id": 23,
+    "Name": "دوره  11",
+    "StartDateText": "1405/10/21",
+    "StopDateText": "1405/11/20"
+   },
+   {
+    "Id": 24,
+    "Name": "دوره  12",
+    "StartDateText": "1405/11/21",
+    "StopDateText": "1405/12/29"
+   }
+  ]
+ }
+}

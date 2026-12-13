@@ -1,0 +1,21 @@
+{
+ "note": "For contrast (1405/08/27): the body of the «درخواست ها» dialog (chunk 4292), sent twice by Claude with the user's agreement for exactly one request. The server answered 417 both times and filed nothing (archive 0 rows before and after). The first try had IOsourceId null and empty RequestReason/Description; the second omitted them like the form does. Do not use this body: the «+» of «تردد و کارکرد» (RegisterIo.AddIo.json) is the one that works. {E} is the employee's BusinessPartnerId (a number here).",
+ "route": "RegisterIo/AddIo",
+ "method": "POST",
+ "query": null,
+ "body": {
+  "OrgDateTimeInText": "1405/08/24 08:00",
+  "FinalDateTimeInText": "1405/08/24 08:00",
+  "OrgRecordIOType": 1,
+  "FinalRecordIOType": 1,
+  "RegionId": 0,
+  "BusinessPartnerId": "{E}",
+  "EmployeeIds": null,
+  "RequestDate": null
+ },
+ "status": 417,
+ "response": {
+  "Message": "بروز خطای کنترل نشده در سرور",
+  "Data": null
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "route": "NavbarNotification/GetAllTodayBirthDateEmployeeList",
+ "method": "POST",
+ "query": null,
+ "body": {},
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": []
+ }
+}

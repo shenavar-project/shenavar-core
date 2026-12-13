@@ -1,0 +1,52 @@
+{
+ "note": "One day of the «تردد و کارکرد» grid's answer (PeriodicIo/GetPersonnelIoWorkDays?periodId=<period 9: 1405/08/21–09/20>&showShifts=false, 30 days) read by the page right after the user filed the entry in RegisterIo.AddIo.json (1405/08/27). The pending request shows only in IoRequestFlags / IoRequestFlagsWithId (Description is «kind - HH:MM - state», AcceptanceState 0 = ثبت اولیه) and in HasThereAnyRequestsNotCompleted; the punch cells Io1..Io24 stay null because it is not a punch yet. Shared/GetEmployeeIoInRange (the dashboard's route, what provider-es reads) showed no flag for this day at the same time. Id is a number in the real answer, replaced here. punch_cell_example is how a filled cell looks on a day with a device punch (Io1 of 1405/08/23; IoRecordId and the device name replaced).",
+ "route": "PeriodicIo/GetPersonnelIoWorkDays",
+ "method": "GET",
+ "query": {
+  "periodId": "<period id>",
+  "showShifts": false
+ },
+ "day": {
+  "LocalizedDayInText": "1405/08/24",
+  "LocalizedDayOfWeek": "یکشنبه",
+  "DailyExteraWorkPermissionRequestFlags": [],
+  "DailyExteraWorkPermissionRequestFlagsWithId": [],
+  "IoRequestFlags": ["ورود - 08:00 - ثبت اولیه"],
+  "IoRequestFlagsWithId": [
+   {"Id": 1, "Description": "ورود - 08:00 - ثبت اولیه", "AcceptanceState": 0}
+  ],
+  "MissionRequestFlags": [],
+  "MissionRequestFlagsWithId": [],
+  "ShiftSwapRequestFlags": null,
+  "ShiftSwapRequestFlagsWithId": null,
+  "StandbyPermissionRequestFlags": [],
+  "StandbyPermissionRequestFlagsWithId": [],
+  "VacationRequestFlags": [],
+  "VacationRequestFlagsWithId": [],
+  "HasConfirmedMission": false,
+  "WorkgroupNameInText": null,
+  "WorkgroupId": null,
+  "HasConfirmedVacation": false,
+  "ShiftNameInText": null,
+  "HasConfirmedExtraWorkRequest": false,
+  "HasConfirmedStandby": false,
+  "HasShiftsConflictWithIo": false,
+  "HasAnyIoWithoutShift": false,
+  "HasThereAnyRequestsNotCompleted": true,
+  "HasThereAnyShiftSwap": false,
+  "IsShiftWorker": false,
+  "IsHoliday": false,
+  "Io1": null, "Io2": null, "Io3": null, "Io4": null, "Io5": null, "Io6": null, "Io7": null, "Io8": null,
+  "Io9": null, "Io10": null, "Io11": null, "Io12": null, "Io13": null, "Io14": null, "Io15": null, "Io16": null,
+  "Io17": null, "Io18": null, "Io19": null, "Io20": null, "Io21": null, "Io22": null, "Io23": null, "Io24": null
+ },
+ "punch_cell_example": {
+  "IoRecordId": 1,
+  "ioType": 1,
+  "UiIoSourceType": 0,
+  "TimeInText": "08:02",
+  "IsFromGps": false,
+  "IoSourceName": "<device>"
+ },
+ "MaxIoCount_of_the_period": 3
+}

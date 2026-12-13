@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "range": {
+    "start": "2026-09-23",
+    "end": "2026-10-22"
+  },
+  "issues": [
+    {
+      "date": "2026-10-04",
+      "jalali": {
+        "year": 1405,
+        "month": 7,
+        "day": 12
+      },
+      "kind": "unpaired_punch",
+      "first_in": 490,
+      "last_out": null,
+      "leave_start": null,
+      "leave_end": null
+    },
+    {
+      "date": "2026-10-04",
+      "jalali": {
+        "year": 1405,
+        "month": 7,
+        "day": 12
+      },
+      "kind": "remote_not_entered",
+      "first_in": 510,
+      "last_out": 1095,
+      "leave_start": 900,
+      "leave_end": 1020
+    }
+  ],
+  "policy": {
+    "required": 540,
+    "float_start": 480,
+    "core_start": 600,
+    "core_end": 960,
+    "float_end": 1020,
+    "evening_leave_enabled": true,
+    "daily_leave": 540,
+    "no_punches_deficit": true,
+    "count_from": 450,
+    "count_until": 1200,
+    "women_days_per_period": 1,
+    "sick_days_per_year": 3,
+    "core_double": true,
+    "gap_free": 5
+  }
+}

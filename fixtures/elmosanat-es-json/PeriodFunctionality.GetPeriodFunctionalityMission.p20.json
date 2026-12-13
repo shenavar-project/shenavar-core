@@ -1,0 +1,20 @@
+{
+ "route": "PeriodFunctionality/GetPeriodFunctionalityMission",
+ "method": "GET",
+ "query": {
+  "periodId": 20,
+  "employeeId": 100001,
+  "isReportHasExport": true
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": {
+   "data": {
+    "MissionRegistrations": null
+   },
+   "isReportHasExport": true
+  }
+ }
+}

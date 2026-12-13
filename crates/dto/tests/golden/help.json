@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "policy": {
+    "required": 540,
+    "float_start": 480,
+    "core_start": 600,
+    "core_end": 960,
+    "float_end": 1020,
+    "evening_leave_enabled": true,
+    "daily_leave": 540,
+    "no_punches_deficit": true,
+    "count_from": 450,
+    "count_until": 1200,
+    "women_days_per_period": 1,
+    "sick_days_per_year": 3,
+    "core_double": true,
+    "gap_free": 5
+  },
+  "remote_weekdays": [
+    "tuesday"
+  ],
+  "examples": [
+    {
+      "punches": [
+        {
+          "at": 480,
+          "kind": "in",
+          "status": "approved",
+          "source": "device"
+        },
+        {
+          "at": 900,
+          "kind": "out",
+          "status": "approved",
+          "source": "device"
+        }
+      ],
+      "leave": {
+        "type": "hourly",
+        "start": 900,
+        "end": 1020
+      },
+      "state": {
+        "state": "complete",
+        "breakdown": {
+          "presence": 420,
+          "leave": 120,
+          "late": 0,
+          "early": 0,
+          "worked": 540,
+          "result": 0,
+          "outside": 0,
+          "bridged": 4,
+          "doubled": 0,
+          "deficit": 0
+        }
+      }
+    }
+  ]
+}

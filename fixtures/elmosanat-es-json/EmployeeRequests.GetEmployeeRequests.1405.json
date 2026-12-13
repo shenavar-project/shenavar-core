@@ -1,0 +1,23 @@
+{
+ "route": "EmployeeRequests/GetEmployeeRequests",
+ "method": "POST",
+ "query": null,
+ "body": {
+  "employeeIds": [
+   100001
+  ],
+  "fromDate": "1405/01/01",
+  "toDate": "1405/12/29",
+  "requestType": null,
+  "requestState": null,
+  "missionTypeId": null
+ },
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": {
+   "events": [],
+   "summary": []
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "periods": [
+    {
+      "month": {
+        "year": 1405,
+        "month": 7,
+        "day": 1
+      },
+      "range": {
+        "start": "2026-09-23",
+        "end": "2026-10-22"
+      },
+      "before": 540,
+      "after": -30
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-10-04",
+      "state": {
+        "state": "complete",
+        "breakdown": {
+          "presence": 420,
+          "leave": 120,
+          "late": 0,
+          "early": 0,
+          "worked": 540,
+          "result": 0,
+          "outside": 0,
+          "bridged": 4,
+          "doubled": 0,
+          "deficit": 0
+        }
+      }
+    }
+  ],
+  "checks": [
+    "ok",
+    "approved"
+  ]
+}

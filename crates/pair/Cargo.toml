@@ -1,0 +1,28 @@
+[package]
+name = "pair"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+# Signing a phone in from the desktop with a QR code: the desktop shows a one-time offer (its LAN
+# addresses, a port and a 256-bit key; never the password), the phone connects, proves the key with
+# a sealed hello, and gets the credentials back sealed with it. Both ends are here, so they are
+# tested together; `app-core` drives them, the Tauri app shows the QR, `mobile-ffi` joins.
+[dependencies]
+chacha20poly1305 = "0.10"
+getrandom = "0.3"
+base64 = "0.22"
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["io-util"] }
+url.workspace = true
+qrcode = { version = "0.14", default-features = false }
+local-ip-address = "0.6"
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["io-util", "macros", "rt-multi-thread"] }
+# The QR read back from the rendered SVG, as a camera would see it.
+resvg = { version = "0.45", default-features = false }
+rqrr = "0.10"
+image = { version = "0.25", default-features = false, features = ["png"] }

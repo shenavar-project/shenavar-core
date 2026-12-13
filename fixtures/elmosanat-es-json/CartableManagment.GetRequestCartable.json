@@ -1,0 +1,40 @@
+{
+ "route": "CartableManagment/GetRequestCartable",
+ "method": "GET",
+ "query": {
+  "empId": "null",
+  "hasCartable": true
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": {
+   "RequestCartable": null,
+   "UiRequestCartableCount": {
+    "VacationRegistrationRequestsCount": 0,
+    "MissionRegistrationRequestsCount": 0,
+    "MissionRegistrationTeleWorkingRequestsCount": 0,
+    "IORecordRequestsCount": 0,
+    "CheckInRecordRequestsCount": 0,
+    "PendingDetailMissionRegistration": 0,
+    "MissionDetailRegistrationRequestsCount": 0,
+    "DailyExtraWorkPermissionRequestsCount": 0,
+    "StandbyPermissionRequestsCount": 0,
+    "AlternateVacationCount": 0,
+    "ShiftSwapCount": 0,
+    "ShiftRelocationCount": 0,
+    "WorkgroupRelocationCount": 0,
+    "ShiftSwapPendingCount": 0,
+    "CustomFunctionalityDetailRequestCount": 0,
+    "SpecialExtraWorkRequestCount": 0,
+    "ReportRegistrationRequestsCount": 0,
+    "DocumentRegistrationCount": 0
+   },
+   "RequestCartables": null,
+   "UiLoginResult": null,
+   "CalculationFaults": null,
+   "SumOfRequestCartableCount": 0
+  }
+ }
+}

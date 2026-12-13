@@ -1,0 +1,26 @@
+{
+ "note": "The punch-request archive read right after the request in RegisterIo.AddIo.json (1405/08/27, same whole-year query as the 1405 capture, which was empty). One row: state 0 «ثبت اولیه» is a pending request (the day's punches stayed empty: it is not a punch yet). Id is a number in the real answer, replaced here. LocalizedPersistOnDateInText is «HH:MM , date » with a trailing space (the time the request was filed).",
+ "route": "IoSheetsArchive/GetIoSheetsArchiveGridData",
+ "method": "GET",
+ "query": {
+  "beginDate": "1405/01/01",
+  "endDate": "1405/12/29",
+  "requestState": ""
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": [
+   {
+    "Id": 1,
+    "LocalizedFinalDateInText": "1405/08/24",
+    "FinalTimeInText": "08:00",
+    "AcceptanceState": 0,
+    "LocalizedFinalRecordIOTypeInText": "ورود",
+    "LocalizedPersistOnDateInText": "09:47 , 1405/08/27 ",
+    "LocalizedAcceptanceStateInText": "ثبت اولیه"
+   }
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+[package]
+name = "mock-elmosanat"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+domain.workspace = true
+provider.workspace = true
+provider-elmosanat.workspace = true
+provider-es.workspace = true
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+fastrand.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true
+url.workspace = true
+base64 = "0.22"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+reqwest.workspace = true

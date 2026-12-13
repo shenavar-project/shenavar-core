@@ -1,0 +1,20 @@
+{
+ "route": "NavbarNotification/GetAllNavbarNotificationData",
+ "method": "POST",
+ "query": null,
+ "body": {},
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": {
+   "calculationFaults": [],
+   "announcementsdata": [],
+   "webConfigdata": {
+    "Id": 1,
+    "BirthdayNotification": true,
+    "EventNotification": true
+   },
+   "notificationCount": 0
+  }
+ }
+}

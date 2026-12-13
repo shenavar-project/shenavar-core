@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>
+	.:سیستم کنترل کارکرد تحت وب - شرکت کامپیوتری علم صنعت:.
+</title>
+    <script src="../Scripts/jquery-1.9.1.min.js" type="text/javascript"></script>
+    <script src="../Scripts/Security/windows-1256.js" type="text/javascript"></script>
+    <script src="../Scripts/Security/sjcl.js" type="text/javascript"></script>
+    
+    <script src="../Scripts/Security/SecurityManager1.js" type="text/javascript"></script>
+
+
+    
+
+    <style type="text/css">
+        .style1 {
+            vertical-align: top;
+        }
+    </style>
+<link href="../App_Themes/eosMainThem/MainStyleSheet.css" type="text/css" rel="stylesheet"><link href="/WebResource.axd?SANITIZED" type="text/css" rel="stylesheet" class="Telerik_stylesheet"><link href="/WebResource.axd?SANITIZED" type="text/css" rel="stylesheet" class="Telerik_stylesheet"><link href="/WebResource.axd?SANITIZED" type="text/css" rel="stylesheet" class="Telerik_stylesheet"><link href="/WebResource.axd?SANITIZED" type="text/css" rel="stylesheet" class="Telerik_stylesheet"></head>
+<body align="center" style="background-color: #373a41; height: 100%">
+    <form name="aspnetForm" method="post" action="./eosPeriodWork.aspx" id="aspnetForm" autocomplete="off">
+<div>
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="">
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="">
+<input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value="">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="SANITIZED">
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?SANITIZED" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<script src="/ScriptResource.axd?SANITIZED" type="text/javascript"></script>
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="SANITIZED">
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="">
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="SANITIZED">
+</div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ScriptManager1', 'aspnetForm', ['tctl00$UpdatePanel1','','tctl00$ContentPlaceHolder1$ctl00$ContentPlaceHolder1$ddlPeriodPanel','','tctl00$ContentPlaceHolder1$ctl00$ContentPlaceHolder1$btnShowPeriodWorkPanel','','tctl00$ContentPlaceHolder1$ctl00$ContentPlaceHolder1$pnlPeriodWorkPanel','','tctl00$ContentPlaceHolder1$ctl00$ContentPlaceHolder1$lblErrorPanel','','tctl00$ContentPlaceHolder1$RadAjaxManager1SU',''], ['ctl00$ContentPlaceHolder1$ddlYears','','ctl00$ContentPlaceHolder1$btnShowPeriodWork',''], [], 90, 'ctl00');
+//]]>
+</script>
+
+        <div align="center">
+            <table width="1000px" cellpadding="0" cellspacing="0" align="center">
+                <tbody><tr>
+                    <td valign="top" class="mainTD">
+                        <img id="ctl00_Image1" src="../App_Themes/eosMainThem/image/h1.png" style="height:56px;width:795px;border-width:0px;">
+                        <table width="100%">
+                            <tbody><tr>
+                                <td class="RightTD">
+                                    <span id="ctl00_lblName" style="color:White;font-family:Tahoma;font-size:10pt;">کاربر نمونه</span>
+                                    با شماره پرسنلی:
+                                <span id="ctl00_lblPerno" style="color:White;font-family:Tahoma;font-size:10pt;">۹۹۹</span>
+                                </td>
+                                <td class="LeftTD">امروز: <span dir="ltr">
+                                    <span id="ctl00_lblDate" style="color:White;font-family:Tahoma;font-size:10pt;">۱۴۰۵/۰۷/۲۵</span>
+                                </span>
+                                </td>
+                            </tr>
+                        </tbody></table>
+                    </td>
+                    <td>
+                        <img id="ctl00_Image2" src="../App_Themes/eosMainThem/image/test.png" align="top" style="height:91px;width:205px;border-width:0px;">
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="bgTD">
+                        <table width="100%" class="mainTable">
+                            <tbody><tr>
+                                <td width="790px" valign="top">
+                                    
+    <table width="100%">
+        <tbody><tr>
+            <td colspan="4" class="CenterTD">
+                <div id="ctl00_ContentPlaceHolder1_ctl00_ContentPlaceHolder1_lblErrorPanel">
+	<span id="ctl00_ContentPlaceHolder1_lblError" style="color:Yellow;font-family:Tahoma;font-size:10pt;"></span>
+</div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="4" class="RightTD">
+                مشاهده کارکرد دوره ای :: لطفا سال و دوره مورد نظر خود را انتخاب کنید
+            </td>
+        </tr>
+        <tr>
+            <td class="RightTD">
+                <div id="ctl00_ContentPlaceHolder1_ctl00_ContentPlaceHolder1_ddlPeriodPanel">
+	<select name="ctl00$ContentPlaceHolder1$ddlPeriod" id="ctl00_ContentPlaceHolder1_ddlPeriod" style="color:Black;background-color:#FFFFCC;font-family:Tahoma;font-size:8pt;width:100px;">
+		<option value="1">1</option>
+		<option value="2">2</option>
+		<option value="3">3</option>
+		<option value="4">4</option>
+		<option value="5">5</option>
+		<option value="6">6</option>
+		<option selected="selected" value="7">7</option>
+		<option value="10">10</option>
+		<option value="11">11</option>
+		<option value="12">12</option>
+
+	</select>
+</div>
+            </td>
+            <td class="LeftTD">
+                انتخاب دوره:
+            </td>
+            <td class="RightTD">
+                <select name="ctl00$ContentPlaceHolder1$ddlYears" onchange="javascript:setTimeout('__doPostBack(\'ctl00$ContentPlaceHolder1$ddlYears\',\'\')', 0)" id="ctl00_ContentPlaceHolder1_ddlYears" style="color:Black;background-color:#FFFFCC;font-family:Tahoma;font-size:8pt;width:100px;">
+	<option value="1401">1401</option>
+	<option value="1402">1402</option>
+	<option value="1403">1403</option>
+	<option value="1404">1404</option>
+	<option selected="selected" value="1405">1405</option>
+	<option value="1406">1406</option>
+
+</select>
+            </td>
+            <td class="LeftTD">
+                انتخاب سال:
+            </td>
+        </tr>
+        <tr>
+            <td class="RightTD">
+                <div id="ctl00_ContentPlaceHolder1_ctl00_ContentPlaceHolder1_btnShowPeriodWorkPanel">
+	<input type="button" name="ctl00$ContentPlaceHolder1$btnShowPeriodWork" value="نمایش کارکرد" onclick="javascript:__doPostBack('ctl00$ContentPlaceHolder1$btnShowPeriodWork','')" id="ctl00_ContentPlaceHolder1_btnShowPeriodWork" style="width:100px;height:20px;font-size:8pt;font-family:Tahoma;color:White;border-width:1px;border-style:Dotted;border-color:#CCCCCC;background-color:#F7863A;">
+</div>
+            </td>
+            <td class="LeftTD">
+                &nbsp;
+            </td>
+            <td class="RightTD">
+                &nbsp;
+            </td>
+            <td class="LeftTD">
+                &nbsp;
+            </td>
+        </tr>
+        <tr>
+            <td colspan="4">
+                <div id="ctl00_ContentPlaceHolder1_ctl00_ContentPlaceHolder1_pnlPeriodWorkPanel">
+	<div id="ctl00_ContentPlaceHolder1_pnlPeriodWork">
+		
+                    <hr style="size: 1; color: Yellow; width: 90%">
+                    <table width="100%" border="0">
+                        <tbody><tr>
+                            <td class="RightTD">
+                                <span id="ctl00_ContentPlaceHolder1_lblKasreKar">۰۴:۴۶</span>
+                            </td>
+                            <td class="LeftTD">
+                                کسر کار:
+                            </td>
+                            <td class="RightTD">
+                                <span id="ctl00_ContentPlaceHolder1_lblEzafekariMozaj">۱۱:۵۳</span>
+                            </td>
+                            <td class="LeftTD">
+                                اضافه کار مجاز:
+                            </td>
+                            <td class="RightTD">
+                                <span id="ctl00_ContentPlaceHolder1_lblSaatKarkard">۱۹۶:۴۱</span>
+                            </td>
+                            <td class="LeftTD">
+                                ساعت کارکرد:
+                            </td>
+                            <td class="RightTD">
+                                <span id="ctl00_ContentPlaceHolder1_lblRozKarKard">۲۳</span>
+                            </td>
+                            <td class="LeftTD">
+                                روز کارکرد:
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="RightTD">
+                            </td>
+                            <td class="LeftTD">
+                            </td>
+                            <td class="RightTD">
+                                <span id="ctl00_ContentPlaceHolder1_lblMamoriat">۰۰:۰۰</span>
+                            </td>
+                            <td class="LeftTD">
+                                ماموریت:
+                            </td>
+                            <td class="RightTD">
+                                <span id="ctl00_ContentPlaceHolder1_lblMorakhasiBedoneHoghogh">۰۰:۰۰</span>
+                            </td>
+                            <td class="LeftTD">
+                                مرخصی بدون حقوق:
+                            </td>
+                            <td class="RightTD">
+                                <span id="ctl00_ContentPlaceHolder1_lblMorakhasiEstehghaghi">۰۵:۳۳</span>
+                            </td>
+                            <td class="LeftTD">
+                                مرخصی استفاده شده:
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <table border="0" width="100%">
+                        <tbody><tr>
+                            <td class="LeftTD">
+                                <input type="button" name="ctl00$ContentPlaceHolder1$btnMahWorkDetail" value="مشاهده جزئیات" onclick="javascript:__doPostBack('ctl00$ContentPlaceHolder1$btnMahWorkDetail','')" id="ctl00_ContentPlaceHolder1_btnMahWorkDetail" style="width:100px;height:20px;font-size:8pt;font-family:Tahoma;color:White;border-width:1px;border-style:Dotted;border-color:#CCCCCC;background-color:#F7863A;">
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <hr style="size: 1; color: Yellow; width: 90%">
+                    <br>
+                
+	</div>
+</div>
+            </td>
+        </tr>
+    </tbody></table>
+    <div id="ctl00_ContentPlaceHolder1_RadAjaxLoadingPanel1" class="RadAjax RadAjax_Default " style="display:none;width:184px;">
+	<div class="raDiv">
+		
+    
+	</div><div class="raColor raTransp">
+
+	</div>
+</div>
+    <!-- 2009.2.826.35 --><div id="ctl00_ContentPlaceHolder1_RadAjaxManager1SU">
+	<span id="ctl00_ContentPlaceHolder1_RadAjaxManager1" style="display:none;"></span>
+</div>
+
+                                </td>
+                                <td width="210px" dir="rtl" valign="top" align="center">
+                                    <div id="ctl00_UpdatePanel1">
+	
+                                            <div id="ctl00_SiteMenu1_siteMenu" class="RadPanelBar RadPanelBar_Black " style="width:185px;">
+		<ul class="rpRootGroup">
+			<li class="rpItem rpFirst"><a href="default.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">پروفایل شخصی</span></span></a></li><li class="rpItem"><a href="#" class="rpLink rpExpandable rpExpanded" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">ورود و خروج </span></span></a><div class="rpSlide" style="display:block;">
+				<ul class="rpGroup rpLevel1 " style="display:block;">
+					<li class="rpItem rpFirst"><a href="eosIOInfo.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">ورود و خروج در بازه</span></span></a></li><li class="rpItem"><a href="eosIOInfoCurrent.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">ورود و خروج در دوره</span></span></a></li><li class="rpItem"><a href="mergeIOInDates.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">گزارش کامل ترددها در بازه</span></span></a></li><li class="rpItem rpLast"><a href="mergeIO.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">گزارش کامل تردد ها در دوره</span></span></a></li>
+				</ul>
+			</div></li><li class="rpItem"><a href="#" class="rpLink rpExpandable rpExpanded" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">کارکرد</span></span></a><div class="rpSlide" style="display:block;">
+				<ul class="rpGroup rpLevel1 " style="display:block;">
+					<li class="rpItem rpFirst"><a href="eosDayWork.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">مشاهده کارکرد روزانه</span></span></a></li><li class="rpItem rpLast"><a href="eosPeriodWork.aspx" class="rpLink rpSelected" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">مشاهده کارکرد دوره ای</span></span></a></li>
+				</ul>
+			</div></li><li class="rpItem"><a href="#" class="rpLink rpExpandable rpExpanded" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">درخواست های من</span></span></a><div class="rpSlide" style="display:block;">
+				<ul class="rpGroup rpLevel1 " style="display:block;">
+					<li class="rpItem rpFirst"><a href="addVacation.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">برگه درخواست مرخصی</span></span></a></li><li class="rpItem"><a href="addMission.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">برگه درخواست ماموریت</span></span></a></li><li class="rpItem"><a href="addIoInfo.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">برگه ورود و خروج</span></span></a></li><li class="rpItem"><a href="addExtraWorkRequest.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">برگه مجوز اضافه کار</span></span></a></li><li class="rpItem"><a href="vacationList.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">آرشیو برگه های مرخصی</span></span></a></li><li class="rpItem"><a href="missionList.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">آرشیو برگه های ماموریت</span></span></a></li><li class="rpItem"><a href="ioList.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">آرشیو برگه های ورود و خروج</span></span></a></li><li class="rpItem rpLast"><a href="extraWorkReqList.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">آرشیو مجوز های اضافه کار</span></span></a></li>
+				</ul>
+			</div></li><li class="rpItem"><a href="#" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">کارتابل شخصی</span></span></a></li><li class="rpItem"><a href="eosMoghayerat.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">گزارش مغایرت</span></span></a></li><li class="rpItem"><a href="changePass.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">تغییر رمز </span></span></a></li><li class="rpItem"><a href="eosChangeThem.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">تنظیمات</span></span></a></li><li class="rpItem"><a href="#" class="rpLink rpExpandable" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">پیامها</span></span></a><div class="rpSlide">
+				<ul class="rpGroup rpLevel1 ">
+					<li class="rpItem rpFirst rpLast"><a href="Inbox.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">پیامهای دریافتی</span></span></a></li>
+				</ul>
+			</div></li><li class="rpItem rpLast"><a href="../eosLogin.aspx" class="rpLink" style="font-family:Tahoma;font-size:10pt;"><span class="rpOut"><span class="rpText">خروج</span></span></a></li>
+		</ul><input id="ctl00_SiteMenu1_siteMenu_ClientState" name="ctl00_SiteMenu1_siteMenu_ClientState" type="hidden">
+	</div>
+
+                                        
+</div>
+                                   
+                                    
+                                    <br>
+                                </td>
+                            </tr>
+                        </tbody></table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="CenterTD">
+                        
+<style type="text/css">
+.style1 {
+	text-align: center;
+	direction:rtl;
+}
+.style2 {
+	font-family: Tahoma;
+	font-size: xx-small;
+	color: #FFFF00;
+}
+</style>
+
+<p class="style1"><span lang="fa" class="style2">تمامی حقوق این سیستم متعلق به شرکت کامپیوتری 
+علم و صنعت می باشد.</span><span class="style2"> Elmosanat.Co</span></p>
+
+
+                    </td>
+                </tr>
+            </tbody></table>
+        </div>
+        <script type="text/javascript">
+            function _destroyTree2(element) {
+                if (element.nodeType === 1) {
+                    var childNodes = element.childNodes;
+                    for (var i = childNodes.length - 1; i >= 0; i--) {
+                        var node = childNodes[i];
+                        if (node.nodeType === 1) {
+                            if (node.dispose && typeof (node.dispose) === "function") {
+                                node.dispose();
+                            }
+                            else if (node.control && typeof (node.control.dispose) === "function") {
+                                node.control.dispose();
+                            }
+                            var behaviors = Sys.UI.Behavior.getBehaviors(node);
+                            for (var j = behaviors.length - 1; j >= 0; j--) {
+                                behaviors[j].dispose();
+                            }
+                            this._destroyTree(node);
+                        }
+                    }
+                }
+            }
+
+            Sys.WebForms.PageRequestManager.getInstance()._destroyTree = _destroyTree2;
+        </script>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+Sys.Application.add_init(function() {
+    $create(Telerik.Web.UI.RadAjaxLoadingPanel, {"initialDelayTime":2,"isSticky":false,"minDisplayTime":100,"skin":"Default","transparency":0,"uniqueID":"ctl00$ContentPlaceHolder1$RadAjaxLoadingPanel1","zIndex":90000}, null, null, $get("ctl00_ContentPlaceHolder1_RadAjaxLoadingPanel1"));
+});
+Sys.Application.add_init(function() {
+    $create(Telerik.Web.UI.RadAjaxManager, {"_updatePanels":"","ajaxSettings":[{InitControlID : "ctl00_ContentPlaceHolder1_ddlYears",UpdatedControls : [{ControlID:"ctl00_ContentPlaceHolder1_ddlPeriod",PanelID:""},{ControlID:"ctl00_ContentPlaceHolder1_btnShowPeriodWork",PanelID:""},{ControlID:"ctl00_ContentPlaceHolder1_pnlPeriodWork",PanelID:""}]},{InitControlID : "ctl00_ContentPlaceHolder1_btnShowPeriodWork",UpdatedControls : [{ControlID:"ctl00_ContentPlaceHolder1_lblError",PanelID:""},{ControlID:"ctl00_ContentPlaceHolder1_pnlPeriodWork",PanelID:"ctl00_ContentPlaceHolder1_RadAjaxLoadingPanel1"}]}],"clientEvents":{OnRequestStart:"",OnResponseEnd:""},"defaultLoadingPanelID":"ctl00_ContentPlaceHolder1_RadAjaxLoadingPanel1","enableAJAX":true,"enableHistory":true,"links":[],"styles":[],"uniqueID":"ctl00$ContentPlaceHolder1$RadAjaxManager1","updatePanelsRenderMode":0}, null, null, $get("ctl00_ContentPlaceHolder1_RadAjaxManager1"));
+});
+Sys.Application.add_init(function() {
+    $create(Telerik.Web.UI.RadPanelBar, {"_postBackReference":"__doPostBack(\u0027ctl00$SiteMenu1$siteMenu\u0027,\u0027arguments\u0027)","_skin":"Black","allowCollapseAllItems":true,"clientStateFieldID":"ctl00_SiteMenu1_siteMenu_ClientState","collapseAnimation":"{\"type\":14,\"duration\":450}","expandAnimation":"{\"type\":15,\"duration\":450}","expandMode":0,"itemData":[{"value":"1"},{"items":[{},{},{},{}],"expanded":true},{"items":[{},{"selected":true}],"expanded":true},{"items":[{},{},{},{},{},{},{},{}],"expanded":true},{},{},{},{},{"items":[{}]},{}],"persistStateInCookie":true}, null, null, $get("ctl00_SiteMenu1_siteMenu"));
+});
+//]]>
+</script>
+</form>
+
+
+
+</body></html>

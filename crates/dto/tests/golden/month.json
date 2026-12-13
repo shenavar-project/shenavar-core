@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "range": {
+    "start": "2026-09-23",
+    "end": "2026-10-22"
+  },
+  "month": {
+    "year": 1405,
+    "month": 7,
+    "day": 1
+  },
+  "today": "2026-10-11",
+  "days": [
+    {
+      "date": "2026-10-11",
+      "jalali": {
+        "year": 1405,
+        "month": 7,
+        "day": 19
+      },
+      "weekday": "sunday",
+      "kind": "work",
+      "state": {
+        "state": "complete",
+        "breakdown": {
+          "presence": 420,
+          "leave": 120,
+          "late": 0,
+          "early": 0,
+          "worked": 540,
+          "result": 0,
+          "outside": 0,
+          "bridged": 4,
+          "doubled": 0,
+          "deficit": 0
+        }
+      },
+      "is_today": false,
+      "provisional": true,
+      "issues": [
+        "pending_request"
+      ],
+      "noted": false,
+      "first_in": 485,
+      "last_out": null,
+      "holiday": null
+    }
+  ],
+  "totals": {
+    "balance": 225,
+    "leave_used": 300,
+    "counted_days": 12,
+    "incomplete_days": 1,
+    "deficit_days": 4,
+    "overtime_days": 3,
+    "gross_deficit": 300,
+    "gross_overtime": 75,
+    "core_penalty": 20
+  },
+  "catch_up": {
+    "days_left": 9,
+    "per_day": 25,
+    "reachable": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+ "route": "PeriodFunctionality/GetPeriodFunctionalitySimpleDetail",
+ "method": "GET",
+ "query": {
+  "periodId": 19,
+  "employeeId": 100001,
+  "showPCntDayAndWdCntAbs": false
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": {
+   "PaidDaysCount": 13,
+   "FTotalFunctionalityCntDay": 5,
+   "FFuncMinToHourAndMinute": "39:28",
+   "EwAmtExtraWorkToHourAndMinute": "4:30",
+   "WdAmtWorkDeficitToHourAndMinute": "167:32",
+   "VacAmtTotalVacationToHourAndMinute": "0:00",
+   "VacAmtTotalNotPaidVacationToHourAndMinute": "0:00",
+   "MisAmtTotalMissionToHourAndMinute": "0:00",
+   "VacAmtTotalPaidVacationToHourAndMinute": "0:00",
+   "TotalPresenceMinToHourAndMinute": "43:58",
+   "EwAmtAlwExtraWorkToHourAndMinute": "3:03",
+   "EwSpecialExtraWorkToHourAndMinute": "0:00",
+   "PCntDay": 5,
+   "WdCntAbs": 18,
+   "showPCntDayAndWdCntAbs": false
+  }
+ }
+}

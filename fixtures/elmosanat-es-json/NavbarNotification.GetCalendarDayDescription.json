@@ -1,0 +1,13 @@
+{
+ "route": "NavbarNotification/GetCalendarDayDescription",
+ "method": "POST",
+ "query": null,
+ "body": {},
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": [
+   ""
+  ]
+ }
+}

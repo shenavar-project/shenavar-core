@@ -1,0 +1,18 @@
+{
+ "route": "RegisterIo/GetIoGroupPeriodRule",
+ "method": "GET",
+ "query": {
+  "date": "1405/08/23",
+  "SelectedEmployeeOfManagerId": 100001
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": {
+   "IsCoordinateRequiredByMobile": false,
+   "IsRequestable": true,
+   "SendEmail": false
+  }
+ }
+}

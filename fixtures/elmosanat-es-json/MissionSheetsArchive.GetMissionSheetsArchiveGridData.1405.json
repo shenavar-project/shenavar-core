@@ -1,0 +1,33 @@
+{
+ "route": "MissionSheetsArchive/GetMissionSheetsArchiveGridData",
+ "method": "GET",
+ "query": {
+  "beginDate": "1405/01/01",
+  "endDate": "1405/12/29",
+  "requestState": ""
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": [
+   {
+    "Id": 4,
+    "MissionRegisterationId": 4,
+    "LocalizedBeginDateInText": "08:00 - 1405/08/26",
+    "LocalizedEndDateInText": "17:00 - 1405/08/26",
+    "BeginTimeInText": "08:00",
+    "EndTimeInText": "17:00",
+    "LocalizedAcceptanceStateInText": "ثبت اولیه",
+    "LocalizedRequestDateInText": "14:30 , 1405/09/07 ",
+    "Name": "دورکاری",
+    "TimeInText": "08:00 - 17:00",
+    "MissionTypeHourly": true,
+    "MissionType": 0,
+    "AcceptanceState": 0,
+    "Editable": true,
+    "DurationInText": "9:00"
+   }
+  ]
+ }
+}

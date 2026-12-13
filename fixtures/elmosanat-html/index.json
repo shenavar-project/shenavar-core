@@ -1,0 +1,230 @@
+{
+ "format": "shenavar-elmosanat-captures/1",
+ "base": "https://eos.example.com/eosWinkartWeb/",
+ "captured_on": "1405/07/25",
+ "note": "Sanitized: viewstate, name, personnel number, resource query strings. Real attendance times kept.",
+ "captures": [
+  {
+   "page": "../eosLogin.aspx",
+   "method": "GET",
+   "file": "eosLogin.get.html"
+  },
+  {
+   "page": "default.aspx",
+   "method": "GET",
+   "file": "default.get.html",
+   "note": "Seen 1405/07/29. Real chrome and profile table layout; every value is made up (name, birth date, personnel number, the colleague in the birthday line)."
+  },
+  {
+   "page": "mergeIOInDates.aspx",
+   "method": "GET",
+   "file": "mergeIOInDates.get.html"
+  },
+  {
+   "page": "mergeIOInDates.aspx",
+   "method": "POST",
+   "event_target": "ctl00$ContentPlaceHolder1$btnSubmit",
+   "inputs": {
+    "txtbeginDate": "1405/07/01",
+    "txtEndDate": "1405/07/25"
+   },
+   "file": "mergeIOInDates.post.html"
+  },
+  {
+   "page": "eosIOInfo.aspx",
+   "method": "GET",
+   "file": "eosIOInfo.get.html"
+  },
+  {
+   "page": "eosIOInfo.aspx",
+   "method": "POST",
+   "event_target": "ctl00$ContentPlaceHolder1$btnSubmit",
+   "inputs": {
+    "txtbeginDate": "1405/07/01",
+    "txtEndDate": "1405/07/25"
+   },
+   "file": "eosIOInfo.post.html"
+  },
+  {
+   "page": "eosIOInfoCurrent.aspx",
+   "method": "GET",
+   "file": "eosIOInfoCurrent.get.html"
+  },
+  {
+   "page": "eosIOInfoCurrent.aspx",
+   "method": "POST",
+   "event_target": "ctl00$ContentPlaceHolder1$btnSubmit",
+   "inputs": {},
+   "file": "eosIOInfoCurrent.post.html"
+  },
+  {
+   "page": "mergeIO.aspx",
+   "method": "GET",
+   "file": "mergeIO.get.html"
+  },
+  {
+   "page": "mergeIO.aspx",
+   "method": "POST",
+   "event_target": "ctl00$ContentPlaceHolder1$btnSubmit",
+   "inputs": {},
+   "file": "mergeIO.post.html"
+  },
+  {
+   "page": "eosDayWork.aspx",
+   "method": "GET",
+   "file": "eosDayWork.get.html"
+  },
+  {
+   "page": "eosDayWork.aspx",
+   "method": "POST",
+   "event_target": "ctl00$ContentPlaceHolder1$btnSubmit",
+   "inputs": {
+    "txtbeginDate": "1405/07/01",
+    "txtEndDate": "1405/07/25"
+   },
+   "file": "eosDayWork.post.html"
+  },
+  {
+   "page": "eosPeriodWork.aspx",
+   "method": "GET",
+   "file": "eosPeriodWork.get.html"
+  },
+  {
+   "page": "eosPeriodWork.aspx",
+   "method": "POST",
+   "event_target": "ctl00$ContentPlaceHolder1$btnShowPeriodWork",
+   "inputs": {
+    "ddlPeriod": "7",
+    "ddlYears": "1405"
+   },
+   "file": "eosPeriodWork.post.html"
+  },
+  {
+   "page": "eosMoghayerat.aspx",
+   "method": "GET",
+   "file": "eosMoghayerat.get.html"
+  },
+  {
+   "page": "eosMoghayerat.aspx",
+   "method": "POST",
+   "event_target": "ctl00$ContentPlaceHolder1$btnSubmit",
+   "inputs": {
+    "txtbeginDate": "1405/07/01",
+    "txtEndDate": "1405/07/25"
+   },
+   "file": "eosMoghayerat.post.html"
+  },
+  {
+   "page": "vacationList.aspx",
+   "method": "GET",
+   "file": "vacationList.get.html"
+  },
+  {
+   "page": "vacationList.aspx",
+   "method": "POST",
+   "event_target": "ctl00$ContentPlaceHolder1$btnSearchRequest",
+   "inputs": {
+    "ddlSerachKind": "5"
+   },
+   "file": "vacationList.post.html"
+  },
+  {
+   "page": "ioList.aspx",
+   "method": "GET",
+   "file": "ioList.get.html"
+  },
+  {
+   "page": "ioList.aspx",
+   "method": "POST",
+   "event_target": "ctl00$ContentPlaceHolder1$btnSearchRequest",
+   "inputs": {
+    "ddlSerachKind": "5"
+   },
+   "file": "ioList.post.html"
+  },
+  {
+   "page": "missionList.aspx",
+   "method": "GET",
+   "file": "missionList.get.html"
+  },
+  {
+   "page": "missionList.aspx",
+   "method": "POST",
+   "event_target": "ctl00$ContentPlaceHolder1$btnSearchRequest",
+   "inputs": {
+    "ddlSerachKind": "5"
+   },
+   "file": "missionList.post.html"
+  },
+  {
+   "page": "extraWorkReqList.aspx",
+   "method": "GET",
+   "file": "extraWorkReqList.get.html"
+  },
+  {
+   "page": "extraWorkReqList.aspx",
+   "method": "POST",
+   "event_target": "ctl00$ContentPlaceHolder1$btnSearchRequest",
+   "inputs": {
+    "ddlSerachKind": "5"
+   },
+   "file": "extraWorkReqList.post.html"
+  },
+  {
+   "page": "addVacation.aspx",
+   "method": "GET",
+   "file": "addVacation.get.html"
+  },
+  {
+   "page": "addMission.aspx",
+   "method": "GET",
+   "file": "addMission.get.html"
+  },
+  {
+   "page": "addIoInfo.aspx",
+   "method": "GET",
+   "file": "addIoInfo.get.html"
+  },
+  {
+   "page": "addExtraWorkRequest.aspx",
+   "method": "GET",
+   "file": "addExtraWorkRequest.get.html"
+  },
+  {
+   "page": "addVacation.aspx",
+   "method": "POST",
+   "event_target": "ctl00$ContentPlaceHolder1$btnWorkCalendar",
+   "inputs": {},
+   "file": "addVacation.work-calendar.post.html"
+  },
+  {
+   "page": "mergeIOInDates.aspx",
+   "method": "POST",
+   "event_target": "ctl00$ContentPlaceHolder1$btnSubmit",
+   "inputs": {
+    "txtbeginDate": "1404/01/01",
+    "txtEndDate": "1405/07/25"
+   },
+   "file": "mergeIOInDates.1404-1405.post.html"
+  },
+  {
+   "page": "eosDayWork.aspx",
+   "method": "POST",
+   "event_target": "ctl00$ContentPlaceHolder1$btnSubmit",
+   "inputs": {
+    "txtbeginDate": "1404/01/01",
+    "txtEndDate": "1405/07/25"
+   },
+   "file": "eosDayWork.1404-1405.post.html"
+  },
+  {
+   "page": "addVacation.aspx",
+   "method": "POST",
+   "event_target": "ctl00$ContentPlaceHolder1$ddlVacationList",
+   "inputs": {
+    "ddlVacationList": "1"
+   },
+   "file": "addVacation.hourly.post.html"
+  }
+ ]
+}

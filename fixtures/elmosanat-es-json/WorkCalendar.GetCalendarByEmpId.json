@@ -1,0 +1,41 @@
+{
+ "route": "WorkCalendar/GetCalendarByEmpId",
+ "method": "GET",
+ "query": {
+  "id": 100001
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": {
+   "Id": 2,
+   "SpecialCalendar": {
+    "$id": "1",
+    "Name": "تقویم خاص 1",
+    "CalendarType": 0,
+    "ChangeTracker": {
+     "$id": "2",
+     "State": 1,
+     "ObjectsRemovedFromCollectionProperties": {},
+     "OriginalValues": {},
+     "ExtendedProperties": {},
+     "ObjectsAddedToCollectionProperties": {}
+    },
+    "Id": 1,
+    "PersistOn": "2026-02-23T03:30:45.4894843",
+    "PersistBy": 1,
+    "Description": null,
+    "RegionId": 0,
+    "IsChecked": false,
+    "Error": null,
+    "EntityDisplayName": "Ets.Data.TimeAttendanceSystem.SpecialCalendar",
+    "EntityPluralDisplayName": "Ets.Data.TimeAttendanceSystem.SpecialCalendar"
+   },
+   "WorkingYearId": 1,
+   "Name": "عمومی",
+   "IsBasic": false,
+   "HasOverlappedShifts": false
+  }
+ }
+}

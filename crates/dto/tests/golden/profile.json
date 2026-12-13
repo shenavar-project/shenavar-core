@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "loaded": true,
+  "full_name": "کاربر نمونه",
+  "personnel_no": "999",
+  "birth_date": {
+    "year": 1370,
+    "month": 8,
+    "day": 5
+  },
+  "part": "Other",
+  "work_group": "عمومی",
+  "days_to_birthday": 6,
+  "turns": 35,
+  "birthdays_today": [
+    "همکار نمونه"
+  ],
+  "upcoming_birthdays": [
+    {
+      "name": "همکار دیگر",
+      "date": "2026-10-18",
+      "jalali": {
+        "year": 1405,
+        "month": 7,
+        "day": 26
+      },
+      "days": 7
+    }
+  ],
+  "job_title": "کارشناس",
+  "org_chart": "فناوری اطلاعات",
+  "phone": null,
+  "email": "user@example.com",
+  "occasions_today": [
+    "روز نمونه"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "times.xlsx",
+  "bytes": [
+    80,
+    75,
+    3,
+    4
+  ],
+  "token": 3,
+  "sheets": [
+    "Sheet1",
+    "ترددها"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+ "route": "EmployeePanelVacation/WebGetVacationGroupPeriodRuleForVacationRegistration",
+ "method": "GET",
+ "query": {
+  "vacationId": 10003
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": {
+   "Id": 10003,
+   "IsAlternateJobPositionRequired": false,
+   "IsAttachmentable": false,
+   "IsRequestable": true,
+   "VacationActivation": true,
+   "SendEmail": false,
+   "CanAlternateJobPositionRequired": false
+  }
+ }
+}

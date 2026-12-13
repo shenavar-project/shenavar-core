@@ -1,0 +1,12 @@
+[package]
+name = "rules"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+domain.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+toml.workspace = true
+proptest.workspace = true

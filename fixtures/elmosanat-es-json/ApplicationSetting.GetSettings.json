@@ -1,0 +1,49 @@
+{
+ "route": "ApplicationSetting/GetSettings",
+ "method": "GET",
+ "query": {
+  "languageType": 0
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": {
+   "DefaultCulture": 0,
+   "ItemPerPage": 100,
+   "LanguageType": 0,
+   "AttachmentDocumentFileSizeKB": 500,
+   "MaxIncomingWebSocketMessageSizeKB": 10240,
+   "IsPossibleSelectRequestReason": false,
+   "VisitorRemoteUrl": null,
+   "NamadIranRemoteUrl": "",
+   "ShowRecruitmentOrder": false,
+   "ClaimSystemTypeEmployeeTypeIds": null,
+   "ShowOtherExtraWorkValueForCartable": false,
+   "ShowSumExtraWorkValue": false,
+   "DirectChartAlternateVacations": false,
+   "ShowDaysOfReadyAndAbsenceCount": false,
+   "ShowWorkdayWithTimeLine": true,
+   "IsShowFirstAndLastIoEvent": false,
+   "LoginTryCount": 5,
+   "LoginTryCountForCapcha": 2,
+   "ApplicationLoginType": 0,
+   "ChekinImageExpirationRange": 20000,
+   "IsValidIpForIo": true,
+   "EnableOfflineMode": false,
+   "HasOTP": false,
+   "MaxIncomingSession": 1,
+   "FavoriteLinks": null,
+   "PersonelAttachmentDocumentFileSizeKB": 500,
+   "LogOutByClosingTab": false,
+   "SaveIo": false,
+   "RequestIo": false,
+   "Checkin": false,
+   "HasMissionCostDetail": false,
+   "DisplayEmployeeYearsSeparately": false,
+   "mapProviderUrl": "https://tile.elmosanat.com",
+   "IsForceToLogOut": true,
+   "ActiveBiometricLogin": false
+  }
+ }
+}

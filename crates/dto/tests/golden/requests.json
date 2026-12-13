@@ -1,0 +1,48 @@
+[
+  {
+    "type": "manual_punch",
+    "date": "2026-10-18",
+    "at": 510,
+    "kind": "in",
+    "note": "دورکاری"
+  },
+  {
+    "type": "hourly_leave",
+    "date": "2026-10-18",
+    "start": 900,
+    "end": 1020,
+    "note": ""
+  },
+  {
+    "type": "daily_leave",
+    "date": "2026-10-18",
+    "until": "2026-10-19",
+    "note": ""
+  },
+  {
+    "type": "sick_leave",
+    "date": "2026-10-18",
+    "until": null,
+    "note": ""
+  },
+  {
+    "type": "women_leave",
+    "date": "2026-10-18",
+    "until": null,
+    "note": ""
+  },
+  {
+    "type": "overtime_permit",
+    "date": "2026-10-18",
+    "start": 1020,
+    "end": 1200,
+    "note": ""
+  },
+  {
+    "type": "mission",
+    "date": "2026-10-18",
+    "start": 480,
+    "end": 1020,
+    "note": ""
+  }
+]

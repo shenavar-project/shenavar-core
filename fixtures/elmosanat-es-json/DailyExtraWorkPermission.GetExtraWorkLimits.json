@@ -1,0 +1,16 @@
+{
+ "route": "DailyExtraWorkPermission/GetExtraWorkLimits",
+ "method": "GET",
+ "query": {
+  "employeeId": 100001
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": {
+   "MaxAccumulatedOvertimeForEmployees": "0:00",
+   "sumByHourAndMinFormat": "0:00"
+  }
+ }
+}

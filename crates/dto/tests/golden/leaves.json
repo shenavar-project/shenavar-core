@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "range": {
+    "start": "2026-09-23",
+    "end": "2026-10-22"
+  },
+  "leaves": [
+    {
+      "id": "1234",
+      "date": "2026-10-11",
+      "jalali": {
+        "year": 1405,
+        "month": 7,
+        "day": 19
+      },
+      "kind": {
+        "type": "hourly",
+        "start": 900,
+        "end": 1020
+      },
+      "status": "pending"
+    }
+  ],
+  "used": 120,
+  "balance": {
+    "to_end_of_last_period": 7097,
+    "to_end_of_year": 12297
+  },
+  "overtime": [
+    {
+      "id": "412",
+      "date": "2026-10-14",
+      "jalali": {
+        "year": 1405,
+        "month": 7,
+        "day": 22
+      },
+      "start": 1020,
+      "end": 1200,
+      "status": "pending"
+    }
+  ],
+  "punch_requests": [
+    {
+      "date": "2026-10-06",
+      "jalali": {
+        "year": 1405,
+        "month": 7,
+        "day": 14
+      },
+      "at": 510,
+      "kind": "in",
+      "status": "approved",
+      "unlisted": false
+    }
+  ],
+  "missions": [
+    {
+      "date": "2026-10-06",
+      "jalali": {
+        "year": 1405,
+        "month": 7,
+        "day": 14
+      },
+      "start": 480,
+      "end": 1020,
+      "status": "pending"
+    }
+  ],
+  "daily_leave": 540,
+  "limits": {
+    "period": {
+      "start": "2026-09-23",
+      "end": "2026-10-22"
+    },
+    "women_used": 0,
+    "women_allowed": 1,
+    "year": {
+      "start": "2026-03-21",
+      "end": "2027-03-20"
+    },
+    "sick_used": 1,
+    "sick_allowed": 3,
+    "year_known": true
+  }
+}

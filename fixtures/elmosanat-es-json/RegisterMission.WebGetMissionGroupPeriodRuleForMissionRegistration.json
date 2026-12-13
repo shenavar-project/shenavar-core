@@ -1,0 +1,51 @@
+{
+ "route": "RegisterMission/WebGetMissionGroupPeriodRuleForMissionRegistration",
+ "method": "GET",
+ "query": {
+  "missionId": 10002,
+  "beginDate": "1405/09/07"
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": {
+   "IsAttachmentable": false,
+   "IsRequestable": true,
+   "MissionActivation": true,
+   "IsMissionOriginRequired": false,
+   "IsDistanceOfSourceRequired": false,
+   "IsHideRequestReason": false,
+   "IsHideDescription": false,
+   "IsHideMissionSubject": false,
+   "IsHideMissionLocation": false,
+   "IsHideMissionDetaile": false,
+   "IsNeedAdditionalInformation": false,
+   "AllowRequestForNextMonth": false,
+   "MissionLocationTypeRequired": false,
+   "IsHideMissionReport": false,
+   "SendEmail": false,
+   "AddMissionWithoutDetail": false,
+   "AddMissionCost": false,
+   "MissionDetailRequirementAfterMissionEndDate": false,
+   "MissionDetailNeedConfirm": false,
+   "MissionDifficultyRequirement": false,
+   "DetailsDayByDayRequirement": false,
+   "MissionDetailWithMissionInWeb": false,
+   "DontAllowRequestInWeekday": 0,
+   "HasDocumentsAttachmentPossibility": false,
+   "HasDestinationTransportType": false,
+   "HasDayShiftTypeForMissionTime": false,
+   "HasInitialMissionCostForRequest": false,
+   "ValidFromRangeTimeFirst": null,
+   "ValidToRangeTimeFirst": null,
+   "ValidFromRangeTimeSecond": null,
+   "ValidToRangeTimeSecond": null,
+   "MissionCustomDescription": null,
+   "NotControlledDateRangeForOtherPersonnel": false,
+   "NotDisplayedMissionDetailInCartable": false,
+   "NotDisplayedMissionCostDetailsInCartable": false,
+   "NotDisplayedMissionCostInCartable": false
+  }
+ }
+}

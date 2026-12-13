@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "app_version": "0.1.0",
+  "base_url": "http://127.0.0.1:8787",
+  "username": "punctual",
+  "full_name": "کاربر نمونه",
+  "logged_in": true,
+  "last_sync": 1760000000,
+  "last_error": null,
+  "today": "2026-10-11",
+  "now": 852,
+  "notifications": true,
+  "notify_before_minutes": 15,
+  "notify_sync_failure": false,
+  "notify_birthdays": true,
+  "notify_sound": true,
+  "notify_decisions": true,
+  "sound_volume": 70,
+  "sound": "coin",
+  "custom_sound_name": null,
+  "poll_minutes": 15,
+  "period_start_day": 21,
+  "period": {
+    "year": 1405,
+    "month": 7,
+    "day": 1
+  },
+  "remote_weekdays": [
+    "tuesday"
+  ],
+  "remote_dates": [
+    "2026-10-10"
+  ],
+  "notify_remote": true,
+  "accept_invalid_certs": false,
+  "system": "elmo",
+  "can_submit": true,
+  "can_withdraw": true,
+  "can_modify": true,
+  "leave_types": [
+    {
+      "kind": "hourly",
+      "name": "ساعتی"
+    },
+    {
+      "kind": "daily",
+      "name": "استحقاقی روزانه"
+    }
+  ],
+  "leave_types_listed": true,
+  "can_overtime": true,
+  "request_reason": "ثبت دستی تردد",
+  "close_other_session": true,
+  "quick_entry": 480,
+  "quick_exit": 1020,
+  "birthday_days_before": 7,
+  "notify_own_birthday": true,
+  "policy": {
+    "required": 540,
+    "float_start": 480,
+    "core_start": 600,
+    "core_end": 960,
+    "float_end": 1020,
+    "evening_leave_enabled": true,
+    "daily_leave": 540,
+    "no_punches_deficit": true,
+    "count_from": 450,
+    "count_until": 1200,
+    "women_days_per_period": 1,
+    "sick_days_per_year": 3,
+    "core_double": true,
+    "gap_free": 5
+  },
+  "women_day": true,
+  "notify_women_day": true,
+  "women_day_remind_days": 3,
+  "utc_offset_minutes": 210,
+  "tour_seen": "0.4.0",
+  "birthday_popup": true,
+  "can_mission": true,
+  "remote_as_mission": false
+}

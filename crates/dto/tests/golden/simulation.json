@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "arrival": 620,
+  "departure": 1020,
+  "state": {
+    "state": "complete",
+    "breakdown": {
+      "presence": 420,
+      "leave": 120,
+      "late": 0,
+      "early": 0,
+      "worked": 540,
+      "result": 0,
+      "outside": 0,
+      "bridged": 4,
+      "doubled": 0,
+      "deficit": 0
+    }
+  },
+  "earliest_exit": 1180,
+  "balance_before": 225,
+  "balance_after": 385,
+  "catch_up_after": {
+    "days_left": 8,
+    "per_day": 49,
+    "reachable": true
+  },
+  "policy": {
+    "required": 540,
+    "float_start": 480,
+    "core_start": 600,
+    "core_end": 960,
+    "float_end": 1020,
+    "evening_leave_enabled": true,
+    "daily_leave": 540,
+    "no_punches_deficit": true,
+    "count_from": 450,
+    "count_until": 1200,
+    "women_days_per_period": 1,
+    "sick_days_per_year": 3,
+    "core_double": true,
+    "gap_free": 5
+  }
+}

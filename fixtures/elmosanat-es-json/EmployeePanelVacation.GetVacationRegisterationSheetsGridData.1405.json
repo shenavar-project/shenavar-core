@@ -1,0 +1,15 @@
+{
+ "route": "EmployeePanelVacation/GetVacationRegisterationSheetsGridData",
+ "method": "GET",
+ "query": {
+  "beginDate": "1405/01/01",
+  "endDate": "1405/12/29",
+  "requestState": ""
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": []
+ }
+}

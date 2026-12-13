@@ -1,0 +1,95 @@
+{
+ "route": "Shared/WebGetIoRecordDictionary",
+ "method": "GET",
+ "query": {
+  "dateInText": "1405/08/20",
+  "endDateInText": "1405/08/23",
+  "employeeId": 100001
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": {
+   "IoRecordDictionary": {
+    "1405/08/18": {
+     "Date": "2026-11-09T00:00:00",
+     "DayOfWeek": "دوشنبه",
+     "Count": 2,
+     "WebIoRecords": [
+      {
+       "Id": 25703,
+       "RecordIOType": 1,
+       "TimeInText": "10:04"
+      },
+      {
+       "Id": 26287,
+       "RecordIOType": 2,
+       "TimeInText": "14:21"
+      }
+     ]
+    },
+    "1405/08/19": {
+     "Date": "2026-11-10T00:00:00",
+     "DayOfWeek": "سه شنبه",
+     "Count": 0,
+     "WebIoRecords": []
+    },
+    "1405/08/20": {
+     "Date": "2026-11-11T00:00:00",
+     "DayOfWeek": "چهارشنبه",
+     "Count": 2,
+     "WebIoRecords": [
+      {
+       "Id": 26708,
+       "RecordIOType": 1,
+       "TimeInText": "09:18"
+      },
+      {
+       "Id": 26881,
+       "RecordIOType": 2,
+       "TimeInText": "19:09"
+      }
+     ]
+    },
+    "1405/08/21": {
+     "Date": "2026-11-12T00:00:00",
+     "DayOfWeek": "پنجشنبه",
+     "Count": 0,
+     "WebIoRecords": []
+    },
+    "1405/08/22": {
+     "Date": "2026-11-13T00:00:00",
+     "DayOfWeek": "جمعه",
+     "Count": 0,
+     "WebIoRecords": []
+    },
+    "1405/08/23": {
+     "Date": "2026-11-14T00:00:00",
+     "DayOfWeek": "شنبه",
+     "Count": 1,
+     "WebIoRecords": [
+      {
+       "Id": 26934,
+       "RecordIOType": 1,
+       "TimeInText": "07:51"
+      }
+     ]
+    },
+    "1405/08/24": {
+     "Date": "2026-11-15T00:00:00",
+     "DayOfWeek": "یکشنبه",
+     "Count": 0,
+     "WebIoRecords": []
+    },
+    "1405/08/25": {
+     "Date": "2026-11-16T00:00:00",
+     "DayOfWeek": "دوشنبه",
+     "Count": 0,
+     "WebIoRecords": []
+    }
+   },
+   "MaxIoCount": 2
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "at_login": true,
+  "hidden": false,
+  "tray": true,
+  "close_to_tray": true,
+  "own_title_bar": false
+}

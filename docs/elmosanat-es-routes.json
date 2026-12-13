@@ -1,0 +1,6074 @@
+{
+ "source": "es.example.com build 20260817100848 (JS bundles), base https://eslic.example.com/api/",
+ "note": "method is inferred from the calling code; ? = not inferred. query lists the query strings the code builds (… = a value).",
+ "routes": {
+  "AboutSystem/GetVersions": {
+   "method": "GET",
+   "query": []
+  },
+  "AccessLevelDefinition/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "AccessLevelDefinition/GetAccessLevelDetailsByAccessLevelId": {
+   "method": "GET",
+   "query": [
+    "accessLevelId=…"
+   ]
+  },
+  "AccessLevelDefinition/GetAllAccessLevels": {
+   "method": "GET",
+   "query": []
+  },
+  "AccessLevelDefinition/GetAllAccessLevelsForTreeView": {
+   "method": "GET",
+   "query": [
+    "applicationModuleType=…"
+   ]
+  },
+  "AccessLevelDefinition/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "AccessLevelDefinition/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "AccessLevelForGroup/DropAccessLevelForGroup": {
+   "method": "POST",
+   "query": []
+  },
+  "AccessLevelForGroup/GetAllAccessLevels": {
+   "method": "GET",
+   "query": []
+  },
+  "AccessLevelForGroup/GetAllEmployeeByAccessLevelId": {
+   "method": "GET",
+   "query": [
+    "accessLevelId=…"
+   ]
+  },
+  "AccessLevelForGroup/SaveAccessLevelForGroup": {
+   "method": "POST",
+   "query": []
+  },
+  "ActivityScope/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "ActivityScope/GetActivityScopesById": {
+   "method": "POST",
+   "query": []
+  },
+  "ActivityScope/GetAllActivityScopeData": {
+   "method": "GET",
+   "query": []
+  },
+  "ActivityScope/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "ActivityScope/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "AdjustWorkDayShift/SaveAdjustWorkDayShift": {
+   "method": "POST",
+   "query": []
+  },
+  "AdjustmentVacationTypeValueManagement/AddAdjustmentVacationTypeValue": {
+   "method": "POST",
+   "query": []
+  },
+  "AdjustmentVacationTypeValueManagement/GetAllAdjustmentVacationTypeValueData": {
+   "method": "POST",
+   "query": []
+  },
+  "AdjustmentVacationTypeValueManagement/GetCurrentRemainValues": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&vacationTypeId=…&date=…"
+   ]
+  },
+  "AdjustmentVacationTypeValueManagement/GroupDelete": {
+   "method": "POST",
+   "query": []
+  },
+  "AdjustmentVacationTypeValueManagement/ModifyAdjustmentVacationTypeValue": {
+   "method": "POST",
+   "query": []
+  },
+  "Ai/AnalizeKowledgeBase": {
+   "method": "POST",
+   "query": []
+  },
+  "Ai/AskQuestion": {
+   "method": "POST",
+   "query": []
+  },
+  "Ai/ClearChatHistory": {
+   "method": "POST",
+   "query": []
+  },
+  "Ai/ClearKowledgeBase": {
+   "method": "POST",
+   "query": []
+  },
+  "Ai/GetFavoriteQuestions": {
+   "method": "POST",
+   "query": []
+  },
+  "Ai/GetSampleQuestions": {
+   "method": "POST",
+   "query": []
+  },
+  "Ai/InitializeAiSession": {
+   "method": "POST",
+   "query": []
+  },
+  "Ai/KowledgeBaseChat": {
+   "method": "POST",
+   "query": []
+  },
+  "Ai/SyncKowledgeBase": {
+   "method": "POST",
+   "query": []
+  },
+  "AlternateVacationCartable/DoOperationAlternateVacationCartable": {
+   "method": "POST",
+   "query": []
+  },
+  "AlternateVacationCartable/GetAlternateVacationCartableGridData": {
+   "method": "GET",
+   "query": []
+  },
+  "Announcement/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "Announcement/GetAllAnnouncements": {
+   "method": "GET",
+   "query": []
+  },
+  "Announcement/GetAnnouncement/{x}": {
+   "method": "GET",
+   "query": []
+  },
+  "Announcement/GetFilteredMessageArchive": {
+   "method": "POST",
+   "query": []
+  },
+  "Announcement/GetSmsSetting": {
+   "method": "GET",
+   "query": []
+  },
+  "Announcement/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "Announcement/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "Announcement/SendSms": {
+   "method": "POST",
+   "query": []
+  },
+  "Announcement/UpdateSmsSetting": {
+   "method": "POST",
+   "query": []
+  },
+  "ApplicationSetting/AddBirthDateSettings": {
+   "method": "POST",
+   "query": []
+  },
+  "ApplicationSetting/AddSettings": {
+   "method": "POST",
+   "query": []
+  },
+  "ApplicationSetting/CheckServicesVersion": {
+   "method": "GET",
+   "query": []
+  },
+  "ApplicationSetting/GetAllSettings": {
+   "method": "GET",
+   "query": []
+  },
+  "ApplicationSetting/GetResturanWebUrl": {
+   "method": "GET",
+   "query": []
+  },
+  "ApplicationSetting/GetSettings": {
+   "method": "GET",
+   "query": [
+    "languageType="
+   ]
+  },
+  "ApplicationSetting/GetVisitorSettings": {
+   "method": "GET",
+   "query": []
+  },
+  "ApplicationSetting/GetVisitorWebUrl": {
+   "method": "GET",
+   "query": []
+  },
+  "ApplicationSetting/ResetAllSetting": {
+   "method": "GET",
+   "query": []
+  },
+  "Area/Table": {
+   "method": "?",
+   "query": []
+  },
+  "AssignmentFormulaRule/AddRule": {
+   "method": "POST",
+   "query": []
+  },
+  "AssignmentFormulaRule/DeleteRules": {
+   "method": "POST",
+   "query": []
+  },
+  "AssignmentFormulaRule/GetAllFormulaGroupPeriodByType": {
+   "method": "GET",
+   "query": [
+    "ruleType=…&periodId=…&workGroupId=…&bpId=…"
+   ]
+  },
+  "AssignmentFormulaRule/GetAllFormulaList": {
+   "method": "GET",
+   "query": []
+  },
+  "AssignmentFormulaRule/ModifyRule": {
+   "method": "POST",
+   "query": []
+  },
+  "AssignmentFormulaRule/RemoveRule": {
+   "method": "POST",
+   "query": []
+  },
+  "AttendanceControl/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "AttendanceControl/AddRule": {
+   "method": "POST",
+   "query": []
+  },
+  "AttendanceControl/GetAllAttendanceControl": {
+   "method": "GET",
+   "query": []
+  },
+  "AttendanceControl/GetAttendanceControlRule": {
+   "method": "GET",
+   "query": [
+    "attendanceControlId=…&businessPartnerId=…&periodId=…&workGroupId=…"
+   ]
+  },
+  "AttendanceControl/GetAttendanceControlUseCases": {
+   "method": "GET",
+   "query": [
+    "attendanceControlId=…"
+   ]
+  },
+  "AttendanceControl/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "AttendanceControl/ModifyRule": {
+   "method": "POST",
+   "query": []
+  },
+  "AttendanceControl/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "AttendanceControl/RemoveRule": {
+   "method": "POST",
+   "query": []
+  },
+  "AttendanceControlManagement/AddRecord": {
+   "method": "POST",
+   "query": []
+  },
+  "AttendanceControlManagement/AttendanceControlSmartAssistant": {
+   "method": "POST",
+   "query": []
+  },
+  "AttendanceControlManagement/GetAttendanceControlRecordById": {
+   "method": "POST",
+   "query": []
+  },
+  "AttendanceControlManagement/GetIO": {
+   "method": "POST",
+   "query": []
+  },
+  "AttendanceControlManagement/ModifyRecord": {
+   "method": "POST",
+   "query": []
+  },
+  "AttendanceControlManagement/RemoveRecord": {
+   "method": "POST",
+   "query": []
+  },
+  "AttendanceStatusOfEmployees/GetAttendanceStatusOfEmployees": {
+   "method": "GET",
+   "query": []
+  },
+  "Auth/CheckIsValidToBioLogin": {
+   "method": "GET",
+   "query": [
+    "username=…"
+   ]
+  },
+  "Auth/GenerateChallenge": {
+   "method": "GET",
+   "query": []
+  },
+  "Auth/GetAdditionalUserInfo": {
+   "method": "GET",
+   "query": []
+  },
+  "Auth/GetCapchaImage": {
+   "method": "POST",
+   "query": []
+  },
+  "Auth/GetLockInfo": {
+   "method": "GET",
+   "query": []
+  },
+  "Auth/GetUserAccessLevel": {
+   "method": "GET",
+   "query": []
+  },
+  "Auth/GetUserInfo": {
+   "method": "GET",
+   "query": []
+  },
+  "Auth/HasCapcha": {
+   "method": "POST",
+   "query": []
+  },
+  "Auth/LogOut": {
+   "method": "POST",
+   "query": []
+  },
+  "Auth/Login": {
+   "method": "POST",
+   "query": []
+  },
+  "Auth/LoginByBiometric": {
+   "method": "POST",
+   "query": []
+  },
+  "Auth/LoginOTP": {
+   "method": "POST",
+   "query": []
+  },
+  "Auth/RegistrationBiometric": {
+   "method": "POST",
+   "query": []
+  },
+  "Auth/ReloginWithToken": {
+   "method": "POST",
+   "query": []
+  },
+  "Auth/SetCurrentRegion": {
+   "method": "POST",
+   "query": [
+    "newRegion=…"
+   ]
+  },
+  "Authority/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "Authority/GetAllAuthorityData": {
+   "method": "GET",
+   "query": []
+  },
+  "Authority/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "Authority/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "BankAccountTypes/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "BankAccountTypes/GetAllBankAccountTypesData": {
+   "method": "GET",
+   "query": []
+  },
+  "BankAccountTypes/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "BankAccountTypes/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "Banks/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "Banks/GetAllBankData": {
+   "method": "GET",
+   "query": []
+  },
+  "Banks/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "Banks/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "Bridge/GetPollRecords": {
+   "method": "?",
+   "query": [
+    "lastLogId=…"
+   ]
+  },
+  "BusinessPartners/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "BusinessPartners/GetBusinessPartnerById": {
+   "method": "GET",
+   "query": [
+    "businessPartnerId=…"
+   ]
+  },
+  "BusinessPartners/GetBusinessPartners": {
+   "method": "POST",
+   "query": []
+  },
+  "BusinessPartners/GetDropDownData": {
+   "method": "GET",
+   "query": []
+  },
+  "BusinessPartners/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "BusinessPartners/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "BusinessPartnersDependencyRelation/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "BusinessPartnersDependencyRelation/GetBusinessPartnerDocumentsByBusinessPartnerId": {
+   "method": "GET",
+   "query": [
+    "businessPartnerId=…"
+   ]
+  },
+  "BusinessPartnersDependencyRelation/GetDropDownData": {
+   "method": "GET",
+   "query": []
+  },
+  "BusinessPartnersDependencyRelation/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "BusinessPartnersDependencyRelation/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "Camera/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "Camera/ChangeDetectionCamera": {
+   "method": "POST",
+   "query": []
+  },
+  "Camera/ChangeFrameSize": {
+   "method": "POST",
+   "query": []
+  },
+  "Camera/CheckStream": {
+   "method": "?",
+   "query": [
+    "guid=…&cameraId=…&imageHeight=…"
+   ]
+  },
+  "Camera/GetActiveCameras": {
+   "method": "GET",
+   "query": []
+  },
+  "Camera/GetAllCamera": {
+   "method": "GET",
+   "query": []
+  },
+  "Camera/GetDetectionCamera": {
+   "method": "GET",
+   "query": []
+  },
+  "Camera/GetEvents": {
+   "method": "?",
+   "query": [
+    "date=…&guid=…&cameraId=…&LastId=…&EventsCount=…&isUnknown=…"
+   ]
+  },
+  "Camera/GetEventsByPaging": {
+   "method": "POST",
+   "query": []
+  },
+  "Camera/GetFrameImage": {
+   "method": "GET",
+   "query": [
+    "frameId=…"
+   ]
+  },
+  "Camera/GetUnknownEventsByPaging": {
+   "method": "POST",
+   "query": []
+  },
+  "Camera/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "Camera/ModifyEvent": {
+   "method": "POST",
+   "query": []
+  },
+  "Camera/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "CarryItem/LookupCarryItems": {
+   "method": "?",
+   "query": [
+    "searchText=…"
+   ]
+  },
+  "CartableManagment/GetRequestCartable": {
+   "method": "GET",
+   "query": [
+    "empId=…&hasCartable=…"
+   ]
+  },
+  "Cermony/AddCermony": {
+   "method": "POST",
+   "query": []
+  },
+  "Cermony/GetAllCermony": {
+   "method": "GET",
+   "query": []
+  },
+  "Cermony/GetAllParticipant": {
+   "method": "POST",
+   "query": []
+  },
+  "Cermony/GetAllParticipantView": {
+   "method": "POST",
+   "query": []
+  },
+  "Cermony/ModifyCermony": {
+   "method": "POST",
+   "query": []
+  },
+  "Cermony/RemoveCermony": {
+   "method": "POST",
+   "query": []
+  },
+  "CermonyType/AddCermonyType": {
+   "method": "POST",
+   "query": []
+  },
+  "CermonyType/GetCermonyTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "CermonyType/ModifyCermonyType": {
+   "method": "POST",
+   "query": []
+  },
+  "CermonyType/RemoveCermonyType": {
+   "method": "POST",
+   "query": []
+  },
+  "CheckInRecord/AddCheckInRecordPermissionOffline": {
+   "method": "?",
+   "query": []
+  },
+  "CheckInRecord/AddCheckInRecordPermissionOnline": {
+   "method": "POST",
+   "query": []
+  },
+  "CheckInRecord/GetCheckInRecordById": {
+   "method": "GET",
+   "query": [
+    "id=…"
+   ]
+  },
+  "CheckInRecord/GetCheckInRecordsInPeriodByDate": {
+   "method": "GET",
+   "query": [
+    "date=…&employeeId=…"
+   ]
+  },
+  "CheckInRecord/WebGetCheckInRecordsByDateAndAcceptanceState": {
+   "method": "GET",
+   "query": [
+    "beginDate=…&endDate=…&requestState=…&businessPartnerId=…"
+   ]
+  },
+  "CheckInRequests/GetRegisteredCheckInSheetsArchiveGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…&oldEmployee=…"
+   ]
+  },
+  "CheckInRule/AddRule": {
+   "method": "POST",
+   "query": []
+  },
+  "CheckInRule/GetAllCheckInRules": {
+   "method": "GET",
+   "query": []
+  },
+  "CheckInRule/GetRule": {
+   "method": "GET",
+   "query": [
+    "ruleType=…&periodId=…&workGroupId=…&bpId=…"
+   ]
+  },
+  "CheckInRule/ModifyRule": {
+   "method": "POST",
+   "query": []
+  },
+  "CheckInRule/RemoveRule": {
+   "method": "POST",
+   "query": []
+  },
+  "CheckinManagement/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "CheckinManagement/GetAllCheckinRecordData": {
+   "method": "POST",
+   "query": []
+  },
+  "CheckinManagement/GroupDelete": {
+   "method": "POST",
+   "query": []
+  },
+  "CheckinManagement/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "CheckinManagement/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "City/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "City/Edit": {
+   "method": "POST",
+   "query": []
+  },
+  "City/GetCityById/{x}": {
+   "method": "GET",
+   "query": []
+  },
+  "City/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "City/TreeCityData": {
+   "method": "GET",
+   "query": []
+  },
+  "ConfirmedMissions/GetAllConfirmedMissions": {
+   "method": "POST",
+   "query": [
+    "beginDate=…&endDate=…"
+   ]
+  },
+  "ConfirmedRequests/GetConfirmedCheckInSheetsGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…"
+   ]
+  },
+  "ConfirmedRequests/GetConfirmedCustomFunctionalityDetailSheetsGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…"
+   ]
+  },
+  "ConfirmedRequests/GetConfirmedDailyExtraworkPermissionSheetsGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…"
+   ]
+  },
+  "ConfirmedRequests/GetConfirmedDocumentSheetsGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…"
+   ]
+  },
+  "ConfirmedRequests/GetConfirmedIoSheetsGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…"
+   ]
+  },
+  "ConfirmedRequests/GetConfirmedMissionDetailSheetsGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…"
+   ]
+  },
+  "ConfirmedRequests/GetConfirmedMissionSheetsGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…"
+   ]
+  },
+  "ConfirmedRequests/GetConfirmedReportSheetsGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…"
+   ]
+  },
+  "ConfirmedRequests/GetConfirmedShiftRelocationSheetsGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…"
+   ]
+  },
+  "ConfirmedRequests/GetConfirmedShiftSwapSheetsGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…"
+   ]
+  },
+  "ConfirmedRequests/GetConfirmedStandbyPermissionSheetsGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…"
+   ]
+  },
+  "ConfirmedRequests/GetConfirmedVacationSheetsGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…"
+   ]
+  },
+  "ConfirmedRequests/GetConfirmedWorkGroupRelocationSheetsGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…"
+   ]
+  },
+  "ConfirmedRequests/RefuseRequestCartable": {
+   "method": "?",
+   "query": []
+  },
+  "CostCenter/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "CostCenter/GetAllCostCenterData": {
+   "method": "GET",
+   "query": []
+  },
+  "CostCenter/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "CostCenter/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "CustomFunctionalityDetail/GetCustomFunctionalityDetailData": {
+   "method": "GET",
+   "query": []
+  },
+  "CustomFunctionalityDetail/GetRuleByvariableNumber": {
+   "method": "GET",
+   "query": [
+    "variableNumber=…"
+   ]
+  },
+  "CustomFunctionalityDetail/SaveCustomFunctionalityDetail": {
+   "method": "POST",
+   "query": []
+  },
+  "CustomFunctionalityDetailRegistration/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "CustomFunctionalityDetailRegistration/GetAllCustomFunctionalityDetailInBasicInformation": {
+   "method": "GET",
+   "query": [
+    "withAllItem="
+   ]
+  },
+  "CustomFunctionalityDetailRegistration/GetAllCustomFunctionalityDetailRegistrationData": {
+   "method": "?",
+   "query": []
+  },
+  "CustomFunctionalityDetailRegistration/GetAllEmployeeIdsAndFullNameByPaging": {
+   "method": "GET",
+   "query": [
+    "searchString=…&selectedId=…",
+    "searchString=…&selectedId=…&all=…"
+   ]
+  },
+  "CustomFunctionalityDetailRegistration/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "CustomFunctionalityDetailRegistration/RemoveById": {
+   "method": "POST",
+   "query": []
+  },
+  "CustomFunctionalityDetailRegistration/RemoveByIds": {
+   "method": "POST",
+   "query": []
+  },
+  "CustomFunctionalityDetailRule/AddRule": {
+   "method": "POST",
+   "query": []
+  },
+  "CustomFunctionalityDetailRule/GetAllRuleByvariableNumber": {
+   "method": "GET",
+   "query": [
+    "variableNumber=…"
+   ]
+  },
+  "CustomFunctionalityDetailRule/GetCustomFunctionalityDetailsList": {
+   "method": "GET",
+   "query": []
+  },
+  "CustomFunctionalityDetailRule/GetRule": {
+   "method": "GET",
+   "query": [
+    "ruleType=…&variableNumber=…&periodId=…&workGroupId=…&bpId=…"
+   ]
+  },
+  "CustomFunctionalityDetailRule/ModifyRule": {
+   "method": "POST",
+   "query": []
+  },
+  "CustomFunctionalityDetailRule/RemoveRule": {
+   "method": "POST",
+   "query": []
+  },
+  "CustomFunctionalityDetailSheetsArchive/GetCustomFunctionalityDetailDetails": {
+   "method": "GET",
+   "query": [
+    "id=…"
+   ]
+  },
+  "CustomFunctionalityDetailSheetsArchive/GetCustomFunctionalityDetailSheetsArchive": {
+   "method": "GET",
+   "query": [
+    "beginDate=…&endDate=…&requestState=…"
+   ]
+  },
+  "CustomFunctionalityRequests/GetAllCustomRegistrationInPeriodByEmployee": {
+   "method": "GET",
+   "query": [
+    "customRegistrationId=…&date=…&employeeId=…"
+   ]
+  },
+  "CustomFunctionalityRequests/GetRegisteredCustomFunctionalitySheetsArchiveGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…&oldEmployee=…"
+   ]
+  },
+  "DailyCalculation/CancelCalculation": {
+   "method": "POST",
+   "query": [
+    "calculationRequestId=…"
+   ]
+  },
+  "DailyCalculation/DailyCalculate": {
+   "method": "POST",
+   "query": []
+  },
+  "DailyCalculation/GetAllYearsWithAnyPeriods": {
+   "method": "GET",
+   "query": [
+    "startDate=…&stopDate=…"
+   ]
+  },
+  "DailyCalculation/GetCalculationQueue": {
+   "method": "GET",
+   "query": [
+    "calculationReqId=…"
+   ]
+  },
+  "DailyCalculation/GetCalculationStepInfo": {
+   "method": "GET",
+   "query": [
+    "calculationRequestId=…"
+   ]
+  },
+  "DailyCalculation/GetDailyCalcByEmployeeIdWithCalculationLog": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&fromDate=…&toDate=…&workingYear=…"
+   ]
+  },
+  "DailyCalculationDetailShow/GetDailyCalculationDetailShowData": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&periodId=…"
+   ]
+  },
+  "DailyCalculationDetailShow/GetDayCalucationDetail": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&periodId=…&dateTime=…"
+   ]
+  },
+  "DailyCalculationDetailShow/SaveCustomFunctionalityDetails": {
+   "method": "POST",
+   "query": []
+  },
+  "DailyCalculationShow/GetDailyCalculationShowData": {
+   "method": "GET",
+   "query": [
+    "employeeId=\\n      …&periodId=…"
+   ]
+  },
+  "DailyExtraWorkPermission/AddExtraWork": {
+   "method": "POST",
+   "query": []
+  },
+  "DailyExtraWorkPermission/GetDailyExtraWorkPermissionType": {
+   "method": "GET",
+   "query": []
+  },
+  "DailyExtraWorkPermission/GetExtraWorkLimits": {
+   "method": "GET",
+   "query": [
+    "employeeId=…"
+   ]
+  },
+  "DailyExtraWorkPermission/GetExtraWorkRegisterationSheets": {
+   "method": "POST",
+   "query": [
+    "beginDate=…&endDate=…&requestState=…"
+   ]
+  },
+  "DailyExtraWorkPermission/GetExtraWorkSheetDetails/{x}": {
+   "method": "GET",
+   "query": []
+  },
+  "DailyExtraWorkPermission/ModifyExtraWork": {
+   "method": "POST",
+   "query": []
+  },
+  "DailyExtraWorkPermission/RemoveExtraWorkRegisterationSheet": {
+   "method": "POST",
+   "query": []
+  },
+  "DailyExtraWorkPermissionManagement/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "DailyExtraWorkPermissionManagement/GetAllDailyExtraWorkPermissionData": {
+   "method": "POST",
+   "query": []
+  },
+  "DailyExtraWorkPermissionManagement/GetAllExtraWorkPermissionRequestReasons": {
+   "method": "GET",
+   "query": []
+  },
+  "DailyExtraWorkPermissionManagement/GetAllExtraWorks": {
+   "method": "GET",
+   "query": [
+    "haveWithouValue="
+   ]
+  },
+  "DailyExtraWorkPermissionManagement/GetAllExtraWorksWithAllItem": {
+   "method": "GET",
+   "query": []
+  },
+  "DailyExtraWorkPermissionManagement/GroupDelete": {
+   "method": "POST",
+   "query": []
+  },
+  "DailyExtraWorkPermissionManagement/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "DailyExtraworkPermissionRequests/GetAllExtraWorkRegistrationInPeriodByEmployee": {
+   "method": "GET",
+   "query": [
+    "extraWorkRegistrationId=…&date=…&employeeId=…"
+   ]
+  },
+  "DailyExtraworkPermissionRequests/GetRegisteredDailyExtraworkPermissionSheetsArchiveGridData": {
+   "method": "?",
+   "query": [
+    "managerEmployeeId=…&oldEmployee=…&ShowOthereExtraWorkValueForCatable=…&ShowSumExtraWorkValue=…"
+   ]
+  },
+  "DailyFunctionality/GetAssignedBoundedWork": {
+   "method": "GET",
+   "query": [
+    "periodId=…&employeeId=…"
+   ]
+  },
+  "DailyFunctionality/GetDailyFunctionalityData": {
+   "method": "GET",
+   "query": [
+    "periodId=…&employeeId=…",
+    "periodId=…&employeeId=…&SelectedEmployeeOfManagerId=…&IsReportHasExport=…"
+   ]
+  },
+  "Dashboard/GetDashboardTop10s": {
+   "method": "POST",
+   "query": []
+  },
+  "Dashboard/GetDashboardTotalFunctionalityPeriodicComparative": {
+   "method": "?",
+   "query": []
+  },
+  "Dashboard/GetDashboardTotalFunctionalityReportPeriodic": {
+   "method": "?",
+   "query": []
+  },
+  "Dashboard/GetDashboardTotalFunctionalityReportYearly": {
+   "method": "?",
+   "query": []
+  },
+  "Dashboard/GetDashboardTotalFunctionalityYearlyComparative": {
+   "method": "?",
+   "query": []
+  },
+  "DayShiftType/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "DayShiftType/GetAllDayShiftTypeData": {
+   "method": "GET",
+   "query": []
+  },
+  "DayShiftType/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "DayShiftType/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "Denominations/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "Denominations/GetAllDenominationsByReligion": {
+   "method": "GET",
+   "query": [
+    "religionId=…"
+   ]
+  },
+  "Denominations/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "Denominations/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "DependencyRelationships/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "DependencyRelationships/GetAllDependencyRelationshipsData": {
+   "method": "GET",
+   "query": []
+  },
+  "DependencyRelationships/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "DependencyRelationships/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "Disabilities/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "Disabilities/GetAllDisabilitiesData": {
+   "method": "GET",
+   "query": []
+  },
+  "Disabilities/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "Disabilities/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "Document/GetDocumentRegisterationDetail": {
+   "method": "GET",
+   "query": [
+    "id=…"
+   ]
+  },
+  "Document/GetDocumentRegisterationSheetsGridData": {
+   "method": "GET",
+   "query": [
+    "beginDate=…&endDate=…&requestState=…"
+   ]
+  },
+  "Document/RegisterDocument": {
+   "method": "POST",
+   "query": []
+  },
+  "Document/RemoveDocumentRegisterationSheetGridData": {
+   "method": "POST",
+   "query": []
+  },
+  "DocumentRequests/DownloadDocument": {
+   "method": "GET",
+   "query": [
+    "id=…"
+   ]
+  },
+  "DocumentRequests/GetRegisteredDocumentSheetsArchiveGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…&oldEmployee=…"
+   ]
+  },
+  "DocumentType/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "DocumentType/GetAllDocumentTypeData": {
+   "method": "GET",
+   "query": []
+  },
+  "DocumentType/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "DocumentType/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "Door/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "Door/GetAll": {
+   "method": "?",
+   "query": []
+  },
+  "Door/GetDoorsUnderGuardControl": {
+   "method": "?",
+   "query": []
+  },
+  "Door/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "Door/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "DucumentRule/GetDucumentRule": {
+   "method": "GET",
+   "query": []
+  },
+  "DucumentRule/SaveDucumentRule": {
+   "method": "POST",
+   "query": []
+  },
+  "Duty/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "Duty/GetAllDutyData": {
+   "method": "GET",
+   "query": []
+  },
+  "Duty/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "Duty/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "EducationalDegrees/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "EducationalDegrees/GetAllEducationalDegreesData": {
+   "method": "GET",
+   "query": []
+  },
+  "EducationalDegrees/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "EducationalDegrees/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "EducationalFields/AddChild": {
+   "method": "POST",
+   "query": []
+  },
+  "EducationalFields/AddParentOperation": {
+   "method": "POST",
+   "query": []
+  },
+  "EducationalFields/GetAllChildData": {
+   "method": "?",
+   "query": [
+    "educationalFieldId=…"
+   ]
+  },
+  "EducationalFields/GetAllParentData": {
+   "method": "GET",
+   "query": []
+  },
+  "EducationalFields/ModifyChild": {
+   "method": "POST",
+   "query": []
+  },
+  "EducationalFields/ModifyParentOperation": {
+   "method": "POST",
+   "query": []
+  },
+  "EducationalFields/RemoveChild": {
+   "method": "POST",
+   "query": []
+  },
+  "EducationalFields/RemoveParentOperation": {
+   "method": "POST",
+   "query": []
+  },
+  "EducationalInstitute/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "EducationalInstitute/GetEducationalInstituteData": {
+   "method": "GET",
+   "query": []
+  },
+  "EducationalInstitute/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "EducationalInstitute/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "EducationalPlaces/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "EducationalPlaces/GetAllEducationalPlaces": {
+   "method": "GET",
+   "query": []
+  },
+  "EducationalPlaces/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "EducationalPlaces/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "EducationalPlaces/TreeListEducationalPlacesData": {
+   "method": "GET",
+   "query": []
+  },
+  "Email/GetBodyByTemplateRequestType": {
+   "method": "GET",
+   "query": [
+    "templateRequestType=…"
+   ]
+  },
+  "Email/GetTemplateRequestType": {
+   "method": "GET",
+   "query": []
+  },
+  "Email/GetVariableList": {
+   "method": "GET",
+   "query": [
+    "templateRequestType=…"
+   ]
+  },
+  "Email/GetWebConfig": {
+   "method": "GET",
+   "query": []
+  },
+  "Email/PersistEmailRequestTemplate": {
+   "method": "POST",
+   "query": [
+    "templateRequestType=…&body=…"
+   ]
+  },
+  "Email/RemoveEmailRequestTemplate": {
+   "method": "POST",
+   "query": [
+    "templateRequestType=…"
+   ]
+  },
+  "Email/SaveWebConfig": {
+   "method": "POST",
+   "query": []
+  },
+  "Employee/GetEmployee": {
+   "method": "?",
+   "query": [
+    "EmployeeId=…"
+   ]
+  },
+  "EmployeeAttachmentManager/GetAllEmployeeIdsAndFullNameByPaging": {
+   "method": "GET",
+   "query": []
+  },
+  "EmployeeAttachmentManager/GetAttachmentContentFile": {
+   "method": "?",
+   "query": [
+    "Id="
+   ]
+  },
+  "EmployeeBankAccountManagement/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeBankAccountManagement/GetAllBankAccountTypesANdBanks": {
+   "method": "GET",
+   "query": []
+  },
+  "EmployeeBankAccountManagement/GetBankAccountByBusinessPartnerId": {
+   "method": "GET",
+   "query": [
+    "businessPartnerId=…"
+   ]
+  },
+  "EmployeeBankAccountManagement/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeBankAccountManagement/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeDashboard/GetEmployeeDashboardCardData": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeDashboard/GetEmployeeGroupedByGender": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeDashboard/GetEmployeeListGroupedByOrgChart": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeDashboard/GetEmployeeWorkHistory": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeDashboard/GetEmploymentHistory": {
+   "method": "POST",
+   "query": [
+    "sortField=…"
+   ]
+  },
+  "EmployeeDashboard/GetEmploymentTypeDashboardByOrgId": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeDashboard/GetUnAssignedJobPositions": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeEducationalCoursesManagement/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeEducationalCoursesManagement/GetAllEducationalInstitudes": {
+   "method": "GET",
+   "query": []
+  },
+  "EmployeeEducationalCoursesManagement/GetEducationalCourseByBusinessPartnerId": {
+   "method": "GET",
+   "query": [
+    "businessPartnerId=…"
+   ]
+  },
+  "EmployeeEducationalCoursesManagement/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeEducationalCoursesManagement/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeEducationalFilesManagment/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeEducationalFilesManagment/GetAllPrerequisiteOfEductionFiles": {
+   "method": "GET",
+   "query": []
+  },
+  "EmployeeEducationalFilesManagment/GetEducationalFileByBusinessPartnerId": {
+   "method": "GET",
+   "query": [
+    "businessPartnerId=…"
+   ]
+  },
+  "EmployeeEducationalFilesManagment/GetEducationalOrientationsByField": {
+   "method": "GET",
+   "query": [
+    "educationalFieldId=…"
+   ]
+  },
+  "EmployeeEducationalFilesManagment/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeEducationalFilesManagment/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeExJobFilesManagement/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeExJobFilesManagement/GetAllPrerequisiteForEmployeeExJobFiles": {
+   "method": "GET",
+   "query": []
+  },
+  "EmployeeExJobFilesManagement/GetExJobFileByBusinessPartnerId": {
+   "method": "GET",
+   "query": [
+    "businessPartnerId=…"
+   ]
+  },
+  "EmployeeExJobFilesManagement/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeExJobFilesManagement/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeGeneralSkillsManagment/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeGeneralSkillsManagment/GetAllSkills": {
+   "method": "GET",
+   "query": []
+  },
+  "EmployeeGeneralSkillsManagment/GetGeneralSkillsByBusinessPartnerId": {
+   "method": "GET",
+   "query": [
+    "businessPartnerId=…"
+   ]
+  },
+  "EmployeeGeneralSkillsManagment/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeGeneralSkillsManagment/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeInsuranceInformationManagment/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeInsuranceInformationManagment/GetInsuranceInfoByBusinessPartnerId": {
+   "method": "GET",
+   "query": [
+    "businessPartnerId="
+   ]
+  },
+  "EmployeeInsuranceInformationManagment/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeInsuranceInformationManagment/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeIo/GetEmployeeIoInRage": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&fromDate=…&toDate=…"
+   ]
+  },
+  "EmployeeIo/GetGeoLoCationIoRecords": {
+   "method": "GET",
+   "query": [
+    "fromDate=…&toDate=…&employeeId=…"
+   ]
+  },
+  "EmployeeIo/GetUserIoListInDay": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeJobPositionPreceptArchive/GetJobPositionPreceptsGridData": {
+   "method": "GET",
+   "query": [
+    "businessPartnerId="
+   ]
+  },
+  "EmployeeLanguageSkillsManagement/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeLanguageSkillsManagement/GetAllPrerequisiteEmployeeLanguageSkill": {
+   "method": "GET",
+   "query": []
+  },
+  "EmployeeLanguageSkillsManagement/GetLanguageSkillByBusinessPartnerId": {
+   "method": "GET",
+   "query": [
+    "businessPartnerId=…"
+   ]
+  },
+  "EmployeeLanguageSkillsManagement/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeLanguageSkillsManagement/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeList/AddEmployee": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeList/DeleteEmployees": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeList/GetAllCurrentlyEmployedListByPaging": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeList/GetEmployee": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeList/ModifyEmployee": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeList/ModifyEmployeesEmploymentType": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeList/TransferEmployee": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeListAttachment/AddAttachment": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeListAttachment/GetAllDocumentType": {
+   "method": "GET",
+   "query": []
+  },
+  "EmployeeListAttachment/GetBusinessPartnerDocumentsByBusinessPartnerId": {
+   "method": "GET",
+   "query": [
+    "businessPartnerId=…"
+   ]
+  },
+  "EmployeeListAttachment/GetDocumentByDocumentId": {
+   "method": "GET",
+   "query": [
+    "documentId=…"
+   ]
+  },
+  "EmployeeListAttachment/ModifyAttachment": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeListAttachment/RemoveAttachment": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeLogManagement/GetlogManagementList": {
+   "method": "?",
+   "query": [
+    "applicationModuleType=…"
+   ]
+  },
+  "EmployeeMissionManagement/GetAllMissionDifficulties": {
+   "method": "GET",
+   "query": []
+  },
+  "EmployeeMissionManagement/GetAllMissionLocationTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "EmployeeMissionManagement/GetAllMissionRegistrationData": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeMissionManagement/GetAllMissionResidenceType": {
+   "method": "GET",
+   "query": [
+    "withAllItem=false"
+   ]
+  },
+  "EmployeeMissionManagement/GetAllMissionWithMissionGroupPeriodRules": {
+   "method": "GET",
+   "query": [
+    "onlyActive=…"
+   ]
+  },
+  "EmployeeMissionManagement/GetAllMissionWithMissionGroupPeriodRulesForRegion": {
+   "method": "GET",
+   "query": [
+    "onlyActive=…"
+   ]
+  },
+  "EmployeeMissionManagement/GetAttachedPicture": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeMissionManagement/GetMissionById": {
+   "method": "GET",
+   "query": [
+    "missionId="
+   ]
+  },
+  "EmployeeMissionManagement/GetMissionListByEmployeeIdForShellMissionRegistration": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&beginDateTime=…&endDate=…"
+   ]
+  },
+  "EmployeeMissionManagement/GetMissionLocations": {
+   "method": "?",
+   "query": []
+  },
+  "EmployeeMissionManagement/GetMissionLocationsById": {
+   "method": "?",
+   "query": [
+    "missionLocationTypeId=…"
+   ]
+  },
+  "EmployeeMissionManagement/GetMissionMembersTypee": {
+   "method": "GET",
+   "query": [
+    "withAllItem=false"
+   ]
+  },
+  "EmployeeMissionManagement/GetMissionTransportType": {
+   "method": "GET",
+   "query": [
+    "withAllItem=false"
+   ]
+  },
+  "EmployeeMissionManagement/GroupDelete": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeMissionManagement/ModifyMissionRegistration": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeMissionManagement/SaveMissionRegistration": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeePanelVacation/AddVacation": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeePanelVacation/GetAlternateVacationsEmployee": {
+   "method": "GET",
+   "query": [
+    "beginDate=…"
+   ]
+  },
+  "EmployeePanelVacation/GetVacationRegisterationDetail": {
+   "method": "GET",
+   "query": [
+    "id=…"
+   ]
+  },
+  "EmployeePanelVacation/GetVacationRegisterationSheetsGridData": {
+   "method": "GET",
+   "query": [
+    "beginDate=…&endDate=…&requestState=…"
+   ]
+  },
+  "EmployeePanelVacation/ModifyVacation": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeePanelVacation/RemoveVacationRegisterationSheetGridData": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeePanelVacation/WebGetEmployeeRemainVacationTypeRepositoryByDateAndEmployeeId": {
+   "method": "GET",
+   "query": [
+    "vacationTypeId=…&employeeId=…"
+   ]
+  },
+  "EmployeePanelVacation/WebGetVacationGroupPeriodRuleForVacationRegistration": {
+   "method": "GET",
+   "query": [
+    "vacationId=…"
+   ]
+  },
+  "EmployeePanelVacation/WebGetVacationListByEmployeeIdForVacationRegistration": {
+   "method": "GET",
+   "query": []
+  },
+  "EmployeeRechargePrecept/SaveRechargePercept": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeRemainVacation/GetEmployeeRemainVacation": {
+   "method": "?",
+   "query": []
+  },
+  "EmployeeRemainVacation/GetEmployeeRemainVacationGridData": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&workingYearId=…&periodId=…"
+   ]
+  },
+  "EmployeeRemainVacation/ShowFunctionalityData": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&workingYearId=…&periodId=…&vacationTypeId=…"
+   ]
+  },
+  "EmployeeRemainVacationManagement/GetEmployeesRemainVacationGridData": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeRequests/GetEmployeeExpiredRefuseRequests": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeRequests/GetEmployeeRequests": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeSacrificeFilesManagement/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeSacrificeFilesManagement/Delete": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeSacrificeFilesManagement/GetRazmandehTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "EmployeeSacrificeFilesManagement/GetSacrificeFileByBusinessPartnerId": {
+   "method": "GET",
+   "query": [
+    "businessPartnerId=…"
+   ]
+  },
+  "EmployeeSacrificeFilesManagement/GetSacrificeTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "EmployeeSacrificeFilesManagement/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeSpecialWorkDeficitManagement/AddSpecialWorkDeficit": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeSpecialWorkDeficitManagement/GetAllPeriodsForWorkingYear": {
+   "method": "GET",
+   "query": [
+    "workingYearId="
+   ]
+  },
+  "EmployeeSpecialWorkDeficitManagement/GetAllSpecialWorkDeficitData": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeSpecialWorkDeficitManagement/GetAllWorkingYears": {
+   "method": "GET",
+   "query": []
+  },
+  "EmployeeSpecialWorkDeficitManagement/GetAllWorkingYearsForEmployee": {
+   "method": "GET",
+   "query": [
+    "employeeId="
+   ]
+  },
+  "EmployeeSpecialWorkDeficitManagement/GroupDelete": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeSpecialWorkDeficitManagement/ModifySpecialWorkDeficit": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeSpecialWorkDeficitManagement/RemoveSpecialWorkDeficit": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeSumDailyFunctionality/GetSumDailyFunctionalityGridData": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeSumDailyFunctionality/GetWorkgroupTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "EmployeeSumPeriodFunctionality/GetSumPeriodFunctionalityGridData": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeVacationManagement/AddVacationRegistration": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeVacationManagement/GetAllVacationRegistrationData": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeVacationManagement/GetAllVacationWithVacationGroupPeriodRules": {
+   "method": "GET",
+   "query": [
+    "onlyActive=…"
+   ]
+  },
+  "EmployeeVacationManagement/GetAllVacationWithVacationGroupPeriodRulesWithAllItem": {
+   "method": "GET",
+   "query": []
+  },
+  "EmployeeVacationManagement/GetAllVacationWithVacationGroupPeriodRulesforRegion": {
+   "method": "GET",
+   "query": [
+    "onlyActive=…"
+   ]
+  },
+  "EmployeeVacationManagement/GetAttachedPicture": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeVacationManagement/GetShiftDaysInRange": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&currentDay=…"
+   ]
+  },
+  "EmployeeVacationManagement/GetVacationRemainInfo": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&vacationTypeId=…&periodId=…"
+   ]
+  },
+  "EmployeeVacationManagement/GetVacationRemainInfoByDate": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&vacationTypeId=…&requestDate=…"
+   ]
+  },
+  "EmployeeVacationManagement/GroupDelete": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeVacationManagement/ModifyVacationRegistration": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeWorkGroupPrecept/AddEmployeePrecept": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeWorkGroupPrecept/ChangePreceptPriorities": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeeWorkGroupPrecept/CheckIsValidEmployeeRelocationInPeriod/{x}": {
+   "method": "GET",
+   "query": [
+    "date=…"
+   ]
+  },
+  "EmployeeWorkGroupPrecept/GetAllEmployeePreceptData": {
+   "method": "GET",
+   "query": [
+    "businessPartnerId="
+   ]
+  },
+  "EmployeeWorkGroupPrecept/GetEmployeePreceptWorkGroupsList": {
+   "method": "GET",
+   "query": []
+  },
+  "EmployeeWorkGroupPrecept/ModifyEmployeePrecept": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeesEvent/GetEmployeesEventsGridData": {
+   "method": "POST",
+   "query": []
+  },
+  "EmployeesEvent/GetEventTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "EmploymentTerminationReason/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "EmploymentTerminationReason/GetAllEmploymentTerminationReasonsData": {
+   "method": "GET",
+   "query": []
+  },
+  "EmploymentTerminationReason/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "EmploymentTerminationReason/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "EmploymentType/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "EmploymentType/GetAllEmploymentTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "EmploymentType/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "EmploymentType/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "Evaluation/AddQuestionnaireAnswer": {
+   "method": "POST",
+   "query": []
+  },
+  "Evaluation/GetQuestionnaireAnswers": {
+   "method": "POST",
+   "query": []
+  },
+  "Evaluation/GetQuestionnaireAnswersByPeriodAndQuestion": {
+   "method": "GET",
+   "query": [
+    "evaluationPeriodId=…&evaluationQuestionId=…&employeeId=…"
+   ]
+  },
+  "Evaluation/GetQuestionnaires": {
+   "method": "GET",
+   "query": []
+  },
+  "Evaluation/GetSelfQuestionnaireAnswers": {
+   "method": "POST",
+   "query": []
+  },
+  "Evaluation/IsEvaluator": {
+   "method": "GET",
+   "query": []
+  },
+  "EvaluationAnswerTemplate/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "EvaluationAnswerTemplate/GetAllEvaluationAnswerTemplateData": {
+   "method": "GET",
+   "query": []
+  },
+  "EvaluationAnswerTemplate/GetEvaluationAnswerTemplate": {
+   "method": "GET",
+   "query": [
+    "id=…"
+   ]
+  },
+  "EvaluationAnswerTemplate/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "EvaluationAnswerTemplate/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "EvaluationPeriod/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "EvaluationPeriod/Copy": {
+   "method": "POST",
+   "query": []
+  },
+  "EvaluationPeriod/ExportQuestionnaireAnswerResult": {
+   "method": "GET",
+   "query": [
+    "periodId=…"
+   ]
+  },
+  "EvaluationPeriod/GetAllEvaluationPeriodData": {
+   "method": "GET",
+   "query": []
+  },
+  "EvaluationPeriod/GetAllEvaluationQuestionnaires": {
+   "method": "GET",
+   "query": []
+  },
+  "EvaluationPeriod/GetEvaluationPeriods": {
+   "method": "GET",
+   "query": []
+  },
+  "EvaluationPeriod/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "EvaluationPeriod/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "EvaluationQuestionnaire/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "EvaluationQuestionnaire/GetAllEvaluationQuestionnaireData": {
+   "method": "GET",
+   "query": []
+  },
+  "EvaluationQuestionnaire/GetEvaluationQuestionnaire": {
+   "method": "GET",
+   "query": [
+    "id=…"
+   ]
+  },
+  "EvaluationQuestionnaire/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "EvaluationQuestionnaire/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "ExJobPlaces/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "ExJobPlaces/GetAllExJobPlaces": {
+   "method": "GET",
+   "query": []
+  },
+  "ExJobPlaces/GetAllOwnershipTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "ExJobPlaces/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "ExJobPlaces/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "ExitPermission/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "ExitPermission/ApplyExitPermissionGoods": {
+   "method": "POST",
+   "query": []
+  },
+  "ExitPermission/ConfirmOrRejectAll": {
+   "method": "POST",
+   "query": []
+  },
+  "ExitPermission/GetConfimationExitPermitResultSets": {
+   "method": "?",
+   "query": []
+  },
+  "ExitPermission/GetDropDownData": {
+   "method": "GET",
+   "query": []
+  },
+  "ExitPermission/GetExitPermission": {
+   "method": "?",
+   "query": [
+    "exitPermissionId=…"
+   ]
+  },
+  "ExitPermission/GetExitPermissionByFilter": {
+   "method": "?",
+   "query": []
+  },
+  "ExitPermission/GetExitPermissionsGridData": {
+   "method": "GET",
+   "query": [
+    "requestState="
+   ]
+  },
+  "ExitPermission/GetExitPermitResultSets": {
+   "method": "?",
+   "query": []
+  },
+  "ExitPermission/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "ExitPermission/RemoveRange": {
+   "method": "POST",
+   "query": []
+  },
+  "ExtraWorkDefinition/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "ExtraWorkDefinition/GetAllExtraWorks": {
+   "method": "GET",
+   "query": []
+  },
+  "ExtraWorkDefinition/GetRuleByExtraWorkId": {
+   "method": "GET",
+   "query": [
+    "extraWorkId=…"
+   ]
+  },
+  "ExtraWorkDefinition/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "ExtraWorkDefinition/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "ExtraWorkPermissionRequestReason/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "ExtraWorkPermissionRequestReason/GetAllExtraWorkPermissionRequestReasonsData": {
+   "method": "GET",
+   "query": []
+  },
+  "ExtraWorkPermissionRequestReason/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "ExtraWorkPermissionRequestReason/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "ExtraworkRules/AddRule": {
+   "method": "POST",
+   "query": []
+  },
+  "ExtraworkRules/GetRule": {
+   "method": "GET",
+   "query": [
+    "extraWorkId=…&ruleType=…&periodId=…&workGroupId=…&bpId=…"
+   ]
+  },
+  "ExtraworkRules/ModifyRule": {
+   "method": "POST",
+   "query": []
+  },
+  "ExtraworkRules/RemoveRule": {
+   "method": "POST",
+   "query": []
+  },
+  "FaceDetection/GetDatabaseWeight": {
+   "method": "GET",
+   "query": []
+  },
+  "FaceDetection/GetFaceConfig": {
+   "method": "GET",
+   "query": []
+  },
+  "FaceDetection/GetFaceMatchType": {
+   "method": "GET",
+   "query": []
+  },
+  "FaceDetection/GetTrafficImage": {
+   "method": "GET",
+   "query": [
+    "eventId=…"
+   ]
+  },
+  "FaceDetection/GetTrainedFace": {
+   "method": "GET",
+   "query": [
+    "faceId=…"
+   ]
+  },
+  "FaceDetection/ModifyConfig": {
+   "method": "POST",
+   "query": []
+  },
+  "FaceDetectionPerson/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "FaceDetectionPerson/GetAllPerson": {
+   "method": "GET",
+   "query": []
+  },
+  "FaceDetectionPerson/GetPersonByPaging": {
+   "method": "POST",
+   "query": []
+  },
+  "FaceDetectionPerson/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "FaceDetectionPerson/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "FaceDetectionPerson/UpdatePersonImage": {
+   "method": "POST",
+   "query": []
+  },
+  "FilterDefinition/ApplyFilter": {
+   "method": "POST",
+   "query": [
+    "bpSelectionFilterId=…"
+   ]
+  },
+  "FilterDefinition/CopyFilter": {
+   "method": "POST",
+   "query": []
+  },
+  "FilterDefinition/DeleteBpSelectionFilter": {
+   "method": "POST",
+   "query": []
+  },
+  "FilterDefinition/GetFilterDetail": {
+   "method": "POST",
+   "query": [
+    "type="
+   ]
+  },
+  "FilterDefinition/SaveBpSelectionFilter": {
+   "method": "POST",
+   "query": []
+  },
+  "Fish/NamadIranEmployeeFish": {
+   "method": "GET",
+   "query": [
+    "year=…&month=…"
+   ]
+  },
+  "Fish/NamadIranEmploymentOrder": {
+   "method": "GET",
+   "query": [
+    "year=…&month=…"
+   ]
+  },
+  "FishValueView/GetAllFishView": {
+   "method": "POST",
+   "query": []
+  },
+  "FishValueView/GetFishDataTable": {
+   "method": "POST",
+   "query": []
+  },
+  "FishValueView/RemoveFishValuesByEmployeeId": {
+   "method": "POST",
+   "query": []
+  },
+  "FishView/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "FishView/GetAllFishViewData": {
+   "method": "GET",
+   "query": [
+    "FishType=…"
+   ]
+  },
+  "FishView/GetAllPreceptRecruitmentOrder": {
+   "method": "GET",
+   "query": [
+    "id=…"
+   ]
+  },
+  "FishView/GetFishColumnGroupType": {
+   "method": "POST",
+   "query": []
+  },
+  "FishView/GetFishDefinition/{x}": {
+   "method": "GET",
+   "query": []
+  },
+  "FishView/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "FishView/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "FishView/RemoveColumn": {
+   "method": "POST",
+   "query": []
+  },
+  "FishView/RemovePreceptRecruitment": {
+   "method": "POST",
+   "query": []
+  },
+  "FishView/SavePreceptRecruitment": {
+   "method": "POST",
+   "query": []
+  },
+  "ForeignLanguage/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "ForeignLanguage/GetAllForeignLanguageData": {
+   "method": "GET",
+   "query": []
+  },
+  "ForeignLanguage/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "ForeignLanguage/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "FormulaDefinition/AddFormula": {
+   "method": "POST",
+   "query": []
+  },
+  "FormulaDefinition/DeleteFormulas": {
+   "method": "POST",
+   "query": []
+  },
+  "FormulaDefinition/DownloadExportedFile": {
+   "method": "POST",
+   "query": []
+  },
+  "FormulaDefinition/EditValidDateByIdsAndDate": {
+   "method": "POST",
+   "query": []
+  },
+  "FormulaDefinition/GetAllFormulaValidationShowTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "FormulaDefinition/GetCalculationBodyOperators": {
+   "method": "GET",
+   "query": []
+  },
+  "FormulaDefinition/GetCalculationOperators": {
+   "method": "GET",
+   "query": [
+    "itemType=…"
+   ]
+  },
+  "FormulaDefinition/GetConditionVariables": {
+   "method": "GET",
+   "query": [
+    "logical=…&numeric=…&withResult=…"
+   ]
+  },
+  "FormulaDefinition/GetFormulaAggrigationTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "FormulaDefinition/GetFormulaBodyTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "FormulaDefinition/GetFormulaById": {
+   "method": "GET",
+   "query": [
+    "formulaId=…"
+   ]
+  },
+  "FormulaDefinition/GetFormulaData": {
+   "method": "GET",
+   "query": [
+    "formulaValidationShowType=…&searchOnBodyOrCondition=…"
+   ]
+  },
+  "FormulaDefinition/GetFormulaExecuteLocationTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "FormulaDefinition/GetFormulaExecuteTimes": {
+   "method": "GET",
+   "query": []
+  },
+  "FormulaDefinition/GetFormulaTargets": {
+   "method": "GET",
+   "query": [
+    "formulaExecuteLocationType=…&logical=…&numeric=…&withResult=…"
+   ]
+  },
+  "FormulaDefinition/GetLogicalOperators": {
+   "method": "GET",
+   "query": [
+    "itemType=…"
+   ]
+  },
+  "FormulaDefinition/GetLookupItemList": {
+   "method": "GET",
+   "query": [
+    "itemType=…"
+   ]
+  },
+  "FormulaDefinition/GetRuleByFormulaId": {
+   "method": "GET",
+   "query": [
+    "formulaId=…"
+   ]
+  },
+  "FormulaDefinition/GetitemTypeList": {
+   "method": "GET",
+   "query": [
+    "itemType=…"
+   ]
+  },
+  "FormulaDefinition/ImportFormula": {
+   "method": "POST",
+   "query": []
+  },
+  "FormulaDefinition/ModifyFormula": {
+   "method": "POST",
+   "query": []
+  },
+  "FuncKey/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "FuncKey/GetAllFuncKeys": {
+   "method": "GET",
+   "query": []
+  },
+  "FuncKey/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "FuncKey/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "Genders/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "Genders/GetAllGendersData": {
+   "method": "GET",
+   "query": []
+  },
+  "Genders/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "Genders/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "General/GetRequestTypes": {
+   "method": "?",
+   "query": [
+    "withTelework=…&withSpecialExtrawork=…"
+   ]
+  },
+  "Good/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "Good/GetAll": {
+   "method": "?",
+   "query": []
+  },
+  "Good/LookupGood": {
+   "method": "?",
+   "query": []
+  },
+  "Good/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "Good/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "Home/RemoteLogin": {
+   "method": "?",
+   "query": []
+  },
+  "Home/Test": {
+   "method": "?",
+   "query": []
+  },
+  "IOSource/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "IOSource/GetAllFuncKeysAndOperationTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "IOSource/GetAllIoSources": {
+   "method": "GET",
+   "query": []
+  },
+  "IOSource/GetListOfAttendanceTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "IOSource/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "IOSource/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "InitialVacationTypeManagement/AddInitialVacationType": {
+   "method": "POST",
+   "query": []
+  },
+  "InitialVacationTypeManagement/GetAllInitialVacationTypeData": {
+   "method": "?",
+   "query": []
+  },
+  "InitialVacationTypeManagement/GroupDelete": {
+   "method": "POST",
+   "query": []
+  },
+  "InitialVacationTypeManagement/ModifyInitialVacationType": {
+   "method": "POST",
+   "query": []
+  },
+  "InsurancePlaces/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "InsurancePlaces/GetAllInsurancePlacesData": {
+   "method": "GET",
+   "query": []
+  },
+  "InsurancePlaces/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "InsurancePlaces/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "InsuranceTypes/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "InsuranceTypes/GetAllInsuranceTypesData": {
+   "method": "GET",
+   "query": []
+  },
+  "InsuranceTypes/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "InsuranceTypes/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "Interval/AddInterval": {
+   "method": "POST",
+   "query": []
+  },
+  "Interval/GetAllComputeQtyValueOn": {
+   "method": "GET",
+   "query": []
+  },
+  "Interval/GetAllIntervalTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "Interval/GetAllIntervals": {
+   "method": "POST",
+   "query": []
+  },
+  "Interval/GetAllSpecialIntervalType": {
+   "method": "GET",
+   "query": []
+  },
+  "Interval/GetMissionIntervalRule": {
+   "method": "GET",
+   "query": [
+    "missionId=…&intervalId=…"
+   ]
+  },
+  "Interval/GetVacationIntervalRule": {
+   "method": "GET",
+   "query": [
+    "vacationId=…&intervalId=…"
+   ]
+  },
+  "Interval/ModifyInterval": {
+   "method": "POST",
+   "query": []
+  },
+  "Interval/ModifyMissionIntervalRule": {
+   "method": "POST",
+   "query": []
+  },
+  "Interval/ModifyVacationIntervalRule": {
+   "method": "POST",
+   "query": []
+  },
+  "Interval/RemoveInterval": {
+   "method": "POST",
+   "query": []
+  },
+  "Interval/RemoveMissionIntervalRule": {
+   "method": "POST",
+   "query": []
+  },
+  "Interval/RemoveVacationIntervalRule": {
+   "method": "POST",
+   "query": []
+  },
+  "IoGpsRule/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "IoGpsRule/GetIoSource": {
+   "method": "GET",
+   "query": []
+  },
+  "IoGpsRule/GetRule": {
+   "method": "GET",
+   "query": [
+    "ruleType=…&periodId=…&workGroupId=…&bpId=…"
+   ]
+  },
+  "IoGpsRule/GetRules": {
+   "method": "GET",
+   "query": []
+  },
+  "IoGpsRule/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "IoGpsRule/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "IoListManagement/AddIoRecord": {
+   "method": "POST",
+   "query": []
+  },
+  "IoListManagement/DoDetermineIos": {
+   "method": "POST",
+   "query": []
+  },
+  "IoListManagement/DoSmartDetermine": {
+   "method": "POST",
+   "query": []
+  },
+  "IoListManagement/DownloadIoRecordFileData": {
+   "method": "POST",
+   "query": [
+    "fromDate=…&toDate=…"
+   ]
+  },
+  "IoListManagement/GetAllIoSources": {
+   "method": "GET",
+   "query": []
+  },
+  "IoListManagement/GetDeviceType": {
+   "method": "GET",
+   "query": []
+  },
+  "IoListManagement/GetIoPictureByPictureId": {
+   "method": "POST",
+   "query": []
+  },
+  "IoListManagement/GetIoRecordData": {
+   "method": "POST",
+   "query": []
+  },
+  "IoListManagement/GetRecordSourceType": {
+   "method": "GET",
+   "query": []
+  },
+  "IoListManagement/GetUiRecordIoType": {
+   "method": "GET",
+   "query": [
+    "onlyIo=true"
+   ]
+  },
+  "IoListManagement/GroupDelete": {
+   "method": "POST",
+   "query": []
+  },
+  "IoListManagement/ModifyIoRecord": {
+   "method": "POST",
+   "query": []
+  },
+  "IoListManagement/RemoveIoRecord": {
+   "method": "POST",
+   "query": []
+  },
+  "IoListManagement/ShowRegisterSmartRequestData": {
+   "method": "GET",
+   "query": [
+    "selectedDate=…&selectedEmployeeId=…"
+   ]
+  },
+  "IoRequests/GetAllIoRegistrationInPeriodByEmployee": {
+   "method": "GET",
+   "query": [
+    "ioRegistrationId=…&dateTime=…&employeeId=…"
+   ]
+  },
+  "IoRequests/GetRegisteredIoSheetsArchiveGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…&oldEmployee=…"
+   ]
+  },
+  "IoRule/AddRule": {
+   "method": "POST",
+   "query": []
+  },
+  "IoRule/GetRule": {
+   "method": "GET",
+   "query": [
+    "ruleType=…&periodId=…&workGroupId=…&bpId=…"
+   ]
+  },
+  "IoRule/GetRules": {
+   "method": "GET",
+   "query": []
+  },
+  "IoRule/ModifyRule": {
+   "method": "POST",
+   "query": []
+  },
+  "IoRule/RemoveRule": {
+   "method": "POST",
+   "query": []
+  },
+  "IoSheetsArchive/GetIoPaper": {
+   "method": "GET",
+   "query": [
+    "id=…"
+   ]
+  },
+  "IoSheetsArchive/GetIoPictureByPictureId": {
+   "method": "GET",
+   "query": [
+    "ioPictureId=…"
+   ]
+  },
+  "IoSheetsArchive/GetIoSheetDetails": {
+   "method": "GET",
+   "query": [
+    "id=…"
+   ]
+  },
+  "IoSheetsArchive/GetIoSheetsArchiveGridData": {
+   "method": "GET",
+   "query": [
+    "beginDate=…&endDate=…&requestState=…"
+   ]
+  },
+  "IoSheetsArchive/RemoveIoSheet": {
+   "method": "POST",
+   "query": []
+  },
+  "IoTracker/GetEmployeePhoto": {
+   "method": "GET",
+   "query": [
+    "employeeId=…"
+   ]
+  },
+  "IoTracker/TrackingHandshake": {
+   "method": "GET",
+   "query": []
+  },
+  "JobCategory/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "JobCategory/GetAllJobCategoryData": {
+   "method": "GET",
+   "query": []
+  },
+  "JobCategory/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "JobCategory/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "JobClass/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "JobClass/GetAllJobClassData": {
+   "method": "GET",
+   "query": []
+  },
+  "JobClass/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "JobClass/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "JobPlace/AddJobPlace": {
+   "method": "POST",
+   "query": []
+  },
+  "JobPlace/GetAllJobPlaces": {
+   "method": "GET",
+   "query": []
+  },
+  "JobPlace/GetJobPlaceById": {
+   "method": "GET",
+   "query": []
+  },
+  "JobPlace/GetJobPlaceTree": {
+   "method": "GET",
+   "query": []
+  },
+  "JobPlace/ModifyJobPlace": {
+   "method": "POST",
+   "query": []
+  },
+  "JobPlace/RemoveJobPlace": {
+   "method": "POST",
+   "query": []
+  },
+  "JobPosition/AddJobPosition": {
+   "method": "POST",
+   "query": []
+  },
+  "JobPosition/GetJobPositionById": {
+   "method": "GET",
+   "query": []
+  },
+  "JobPosition/GetJobPositionIds": {
+   "method": "GET",
+   "query": [
+    "ids=…"
+   ]
+  },
+  "JobPosition/GetLevelJobPosition": {
+   "method": "GET",
+   "query": [
+    "regionId=…&jobPositionId=…&withoutPerson=…"
+   ]
+  },
+  "JobPosition/ModifyJobPosition": {
+   "method": "POST",
+   "query": []
+  },
+  "JobPosition/RemoveJobPosition": {
+   "method": "POST",
+   "query": []
+  },
+  "JobPositionAlternate/AddAlternate": {
+   "method": "POST",
+   "query": []
+  },
+  "JobPositionAlternate/GetJobPositionAlternatesByJobPositionId": {
+   "method": "GET",
+   "query": [
+    "jobPositionId=…"
+   ]
+  },
+  "JobPositionAlternate/GetPreceptDetailAlternatesByBpId": {
+   "method": "GET",
+   "query": [
+    "bussinessPartnerId=…"
+   ]
+  },
+  "JobPositionAlternate/ModifyAlternate": {
+   "method": "POST",
+   "query": []
+  },
+  "JobPositionAlternate/RemoveAlternate": {
+   "method": "POST",
+   "query": []
+  },
+  "JobPositionAlternateManagement/AddAlternativePreceptDetail": {
+   "method": "POST",
+   "query": []
+  },
+  "JobPositionAlternateManagement/GetAllJobPositionGridData": {
+   "method": "GET",
+   "query": []
+  },
+  "JobPositionAlternateManagement/GetAlternateJobPositionPreceptsGridData": {
+   "method": "GET",
+   "query": [
+    "jobPositionId="
+   ]
+  },
+  "JobPositionAlternateManagement/ModifyAlternativePreceptDetail": {
+   "method": "POST",
+   "query": []
+  },
+  "JobPositionAlternateManagement/RemovePreceptDetail": {
+   "method": "POST",
+   "query": []
+  },
+  "JobPositionPrecept/AddPrecept": {
+   "method": "POST",
+   "query": []
+  },
+  "JobPositionPrecept/GetJobPositionPreceptsByJobPositionId": {
+   "method": "GET",
+   "query": [
+    "jobPositionId=…&filterEmployeeId=…"
+   ]
+  },
+  "JobPositionPrecept/GetPreceptDetailJobPositionBySourceId": {
+   "method": "GET",
+   "query": [
+    "employeeId=…"
+   ]
+  },
+  "JobPositionPrecept/ModifyPrecept": {
+   "method": "POST",
+   "query": []
+  },
+  "JobPositionPrecept/RemovePreceptDetail": {
+   "method": "POST",
+   "query": []
+  },
+  "JobTitle/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "JobTitle/GetAllDuties": {
+   "method": "GET",
+   "query": []
+  },
+  "JobTitle/GetAllJobClasses": {
+   "method": "GET",
+   "query": []
+  },
+  "JobTitle/GetAllJobTitleData": {
+   "method": "GET",
+   "query": []
+  },
+  "JobTitle/GetAllMerits": {
+   "method": "GET",
+   "query": []
+  },
+  "JobTitle/GetJobLevelModelById": {
+   "method": "GET",
+   "query": [
+    "id=…"
+   ]
+  },
+  "JobTitle/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "JobTitle/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "KeyManagement/AddKey": {
+   "method": "POST",
+   "query": []
+  },
+  "KeyManagement/DeleteKey": {
+   "method": "POST",
+   "query": []
+  },
+  "KeyManagement/GetAllKeyPreceptData": {
+   "method": "GET",
+   "query": []
+  },
+  "KeyManagement/GetAllKeyPreceptDetailByEmployeeId": {
+   "method": "POST",
+   "query": []
+  },
+  "KeyManagement/ModifyKey": {
+   "method": "POST",
+   "query": []
+  },
+  "KnowledgeBase/DeleteKnowledgeBase": {
+   "method": "POST",
+   "query": []
+  },
+  "KnowledgeBase/GetKnowledgBseFiles": {
+   "method": "GET",
+   "query": []
+  },
+  "KnowledgeBase/GetKnowledgeBaseById": {
+   "method": "GET",
+   "query": []
+  },
+  "KnowledgeBase/GetKnowledgeBases": {
+   "method": "GET",
+   "query": []
+  },
+  "KnowledgeBase/GetUserKnowledgeBaseList": {
+   "method": "GET",
+   "query": []
+  },
+  "KnowledgeBase/SaveKnowledgeBase": {
+   "method": "POST",
+   "query": []
+  },
+  "KnowledgeBase/UpdateKnowledgBaseLastSyncDate": {
+   "method": "POST",
+   "query": []
+  },
+  "Lock/DeActiveLock": {
+   "method": "POST",
+   "query": [
+    "applicationType=…&activationType=…"
+   ]
+  },
+  "Lock/DoFinalize": {
+   "method": "GET",
+   "query": []
+  },
+  "Lock/GetLockInfo": {
+   "method": "GET",
+   "query": [
+    "applicationType="
+   ]
+  },
+  "Lock/UpdateETSServicesCache": {
+   "method": "GET",
+   "query": []
+  },
+  "LogManagement/GetLogManagementViewModel": {
+   "method": "?",
+   "query": []
+  },
+  "MainCalendarDayType/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "MainCalendarDayType/GetAllMainCalendarDayTypeData": {
+   "method": "GET",
+   "query": []
+  },
+  "MainCalendarDayType/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "MainCalendarDayType/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "ManagementLevel/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "ManagementLevel/GetAllManagementLevelData": {
+   "method": "GET",
+   "query": []
+  },
+  "ManagementLevel/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "ManagementLevel/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "Mariage/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "Mariage/GetAllMariageData": {
+   "method": "GET",
+   "query": []
+  },
+  "Mariage/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "Mariage/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "MaxSpecialExtraWorkRule/AddRule": {
+   "method": "POST",
+   "query": []
+  },
+  "MaxSpecialExtraWorkRule/GetAllMaxSpecialExtraWorkRules": {
+   "method": "GET",
+   "query": []
+  },
+  "MaxSpecialExtraWorkRule/ModifyRule": {
+   "method": "POST",
+   "query": []
+  },
+  "MaxSpecialExtraWorkRule/RemoveRule": {
+   "method": "POST",
+   "query": []
+  },
+  "Merit/AddMerit": {
+   "method": "POST",
+   "query": []
+  },
+  "Merit/AddMeritType": {
+   "method": "POST",
+   "query": []
+  },
+  "Merit/GetAllMeritData": {
+   "method": "GET",
+   "query": []
+  },
+  "Merit/GetAllMeritTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "Merit/ModifyMerit": {
+   "method": "POST",
+   "query": []
+  },
+  "Merit/ModifyMeritType": {
+   "method": "POST",
+   "query": []
+  },
+  "Merit/RemoveMerit": {
+   "method": "POST",
+   "query": []
+  },
+  "Merit/RemoveMeritType": {
+   "method": "POST",
+   "query": []
+  },
+  "MessageBox/GetAllMessages": {
+   "method": "?",
+   "query": []
+  },
+  "MessageBox/GetMessageContent": {
+   "method": "?",
+   "query": [
+    "messageId=…"
+   ]
+  },
+  "MessageBox/GetParameters": {
+   "method": "?",
+   "query": []
+  },
+  "MessageBox/GetUnreadMessageCount": {
+   "method": "?",
+   "query": []
+  },
+  "MessageBox/SaveReceivedmessages": {
+   "method": "POST",
+   "query": []
+  },
+  "Military/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "Military/GetAllMilitaryData": {
+   "method": "GET",
+   "query": []
+  },
+  "Military/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "Military/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionCartable/GetAllEmployeeListByEmployeeTypeIds": {
+   "method": "GET",
+   "query": []
+  },
+  "MissionCartable/GetAllMissionCostTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "MissionCartable/GetMissionCartableSheetsGridData": {
+   "method": "GET",
+   "query": []
+  },
+  "MissionCartable/GetMissionRegistrationCostDetailByMissionRegistrationId": {
+   "method": "GET",
+   "query": [
+    "missionRegistrationId=…"
+   ]
+  },
+  "MissionCartable/HasMissionRegistrationCostDetailByMissionRegistrationId": {
+   "method": "GET",
+   "query": [
+    "missionRegistrationId=…"
+   ]
+  },
+  "MissionCartable/ModifyMissionRegisteration": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionCost/DeleteMissionCost": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionCost/EditMissionCost": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionCost/GetAllMissionCostData": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionCost/GetAllMissionCostTypes": {
+   "method": "GET",
+   "query": [
+    "hasWithouValue="
+   ]
+  },
+  "MissionCost/GetMissionCostDataByMissionRegistrationId": {
+   "method": "GET",
+   "query": [
+    "missionRegistrationId=…"
+   ]
+  },
+  "MissionCostDetail/DeleteMissionCostDetail": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionCostDetail/EditMissionCostDetail": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionCostDetail/GetAllMissionCostDetailData": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionCostDetail/GetAllMissions": {
+   "method": "GET",
+   "query": [
+    "withAllItem="
+   ]
+  },
+  "MissionCostDetail/GetMissionCostDetailByMissionRegId": {
+   "method": "GET",
+   "query": []
+  },
+  "MissionCostType/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionCostType/GetAllMissionCostTypeData": {
+   "method": "GET",
+   "query": []
+  },
+  "MissionCostType/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionCostType/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionDefinition/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionDefinition/GetAllMissions": {
+   "method": "GET",
+   "query": []
+  },
+  "MissionDefinition/GetMissionTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "MissionDefinition/GetRuleByMissionId": {
+   "method": "GET",
+   "query": [
+    "missionId=…"
+   ]
+  },
+  "MissionDefinition/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionDefinition/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionDetailArchive/GetMissionRegistrationDetail": {
+   "method": "GET",
+   "query": [
+    "id=…"
+   ]
+  },
+  "MissionDetailArchive/GetMissionSheetsArchiveGridData": {
+   "method": "GET",
+   "query": [
+    "beginDate=…&endDate=…&requestState=…"
+   ]
+  },
+  "MissionDifficulty/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionDifficulty/GetAllMissionDifficultyData": {
+   "method": "GET",
+   "query": []
+  },
+  "MissionDifficulty/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionDifficulty/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionDistance/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionDistance/GetAllCitiesData": {
+   "method": "GET",
+   "query": []
+  },
+  "MissionDistance/GetAllMissionDistanceData": {
+   "method": "GET",
+   "query": []
+  },
+  "MissionDistance/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionDistance/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionLocation/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionLocation/GetAllMissionLocations": {
+   "method": "GET",
+   "query": []
+  },
+  "MissionLocation/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionLocation/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionLocationType/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionLocationType/GetAllMissionLocationTypeData": {
+   "method": "GET",
+   "query": []
+  },
+  "MissionLocationType/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionLocationType/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionMembersType/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionMembersType/GetAllMissionMembersTypeData": {
+   "method": "GET",
+   "query": []
+  },
+  "MissionMembersType/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionMembersType/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionRequests/GetAllMissionRegistrationInPeriodByEmployee": {
+   "method": "GET",
+   "query": [
+    "missionRegistrationId=…&fromDate=…&toDate=…&employeeId=…"
+   ]
+  },
+  "MissionRequests/GetRegisteredMissionDetailSheetsArchiveGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…&oldEmployee=…"
+   ]
+  },
+  "MissionRequests/GetRegisteredMissionSheetsArchiveGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…&oldEmployee=…"
+   ]
+  },
+  "MissionRequests/GetRegisteredMissionTeleworkingSheetsArchiveGridData": {
+   "method": "GET",
+   "query": [
+    "oldEmployee=…"
+   ]
+  },
+  "MissionResidenceType/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionResidenceType/GetAllMissionResidenceTypeData": {
+   "method": "GET",
+   "query": []
+  },
+  "MissionResidenceType/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionResidenceType/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionRule/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionRule/GetAllMissions": {
+   "method": "GET",
+   "query": []
+  },
+  "MissionRule/GetMissionsList": {
+   "method": "GET",
+   "query": []
+  },
+  "MissionRule/GetRule": {
+   "method": "GET",
+   "query": [
+    "missionId=…&ruleType=…&periodId=…&workGroupId=…&bpId=…"
+   ]
+  },
+  "MissionRule/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionRule/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionSheetsArchive/GetMissionSheetsArchiveGridData": {
+   "method": "GET",
+   "query": [
+    "beginDate=…&endDate=…&requestState=…"
+   ]
+  },
+  "MissionTransportType/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionTransportType/GetAllMissionTransportTypeData": {
+   "method": "GET",
+   "query": []
+  },
+  "MissionTransportType/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "MissionTransportType/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "Nationality/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "Nationality/GetAllNationalityData": {
+   "method": "GET",
+   "query": []
+  },
+  "Nationality/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "Nationality/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "NavbarNotification/GetAllNavbarNotificationData": {
+   "method": "POST",
+   "query": []
+  },
+  "NavbarNotification/GetAllTodayBirthDateEmployeeList": {
+   "method": "POST",
+   "query": []
+  },
+  "NavbarNotification/GetAnnouncements": {
+   "method": "GET",
+   "query": []
+  },
+  "NavbarNotification/GetCalculationFaults": {
+   "method": "GET",
+   "query": []
+  },
+  "NavbarNotification/GetCalendarDayDescription": {
+   "method": "POST",
+   "query": []
+  },
+  "NewReports/GrdReportsListData": {
+   "method": "GET",
+   "query": [
+    "isPersonWebRequest=…&isManagerWebRequest=…&isForRequest=…"
+   ]
+  },
+  "Onsite/Offsite": {
+   "method": "?",
+   "query": []
+  },
+  "OrganizationChart/AddOrganizationChart": {
+   "method": "POST",
+   "query": []
+  },
+  "OrganizationChart/FindAllOrganizationChartByChartName": {
+   "method": "GET",
+   "query": [
+    "organizationChartName=…&regionId=…"
+   ]
+  },
+  "OrganizationChart/FindAllOrganizationChartByName": {
+   "method": "GET",
+   "query": [
+    "organizationChartName=…&regionId=…"
+   ]
+  },
+  "OrganizationChart/GetLevelOrganizationChart": {
+   "method": "GET",
+   "query": [
+    "regionId=…"
+   ]
+  },
+  "OrganizationChart/GetOrganizationChartById": {
+   "method": "POST",
+   "query": []
+  },
+  "OrganizationChart/GetOrganizationChartTypeList": {
+   "method": "GET",
+   "query": []
+  },
+  "OrganizationChart/ModifyOrganizationChart": {
+   "method": "POST",
+   "query": []
+  },
+  "OrganizationChart/RemoveOrganizationChart": {
+   "method": "POST",
+   "query": []
+  },
+  "OrganizationChart/TreeListOrganizationChartDataByNumberOfOrgMember": {
+   "method": "GET",
+   "query": []
+  },
+  "OwnershipTypes/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "OwnershipTypes/GetAllOwnershipTypesData": {
+   "method": "GET",
+   "query": []
+  },
+  "OwnershipTypes/HttpActionResult": {
+   "method": "POST",
+   "query": []
+  },
+  "OwnershipTypes/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "Padis/GetLink": {
+   "method": "GET",
+   "query": []
+  },
+  "PeriodFunctionality/GetPeriodFunctionalityFullDetail": {
+   "method": "GET",
+   "query": [
+    "periodId=…&employeeId=…"
+   ]
+  },
+  "PeriodFunctionality/GetPeriodFunctionalityMission": {
+   "method": "GET",
+   "query": [
+    "periodId=…&employeeId=…&isReportHasExport=…"
+   ]
+  },
+  "PeriodFunctionality/GetPeriodFunctionalitySimpleDetail": {
+   "method": "GET",
+   "query": [
+    "periodId=…&employeeId=…&showPCntDayAndWdCntAbs=false",
+    "periodId=…&employeeId=…&showPCntDayAndWdCntAbs=…"
+   ]
+  },
+  "PeriodFunctionality/GetPeriodFunctionalityVacation": {
+   "method": "GET",
+   "query": [
+    "periodId=…&employeeId=…&isReportHasExport=…"
+   ]
+  },
+  "PeriodFunctionality/ShowFunctionalityData": {
+   "method": "GET",
+   "query": [
+    "workingYearId=…&periodId=…&employeeId=…&vacationTypeId=…"
+   ]
+  },
+  "PeriodicCalculation/DeletePeriodCalculationRequests": {
+   "method": "POST",
+   "query": []
+  },
+  "PeriodicCalculation/GetCalculationRequest": {
+   "method": "POST",
+   "query": []
+  },
+  "PeriodicCalculation/GetPeriodCalculationStepInfo": {
+   "method": "GET",
+   "query": [
+    "calculationRequestId=…"
+   ]
+  },
+  "PeriodicCalculation/GetSimpleWorkGroupGridData": {
+   "method": "GET",
+   "query": []
+  },
+  "PeriodicCalculation/PeriodCalc": {
+   "method": "POST",
+   "query": []
+  },
+  "PeriodicCalculation/PeriodCalcByWorkgroupAndEmployeeIdWithCalculationLog": {
+   "method": "POST",
+   "query": []
+  },
+  "PeriodicCalculationShow/GetDayCalucationDetail": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&periodId=…"
+   ]
+  },
+  "PeriodicCalculationShow/SaveCustomFunctionalityDetails": {
+   "method": "POST",
+   "query": []
+  },
+  "PeriodicIo/GetPersonnelIoWorkDays": {
+   "method": "GET",
+   "query": [
+    "periodId=…&showShifts=…"
+   ]
+  },
+  "PeriodlyExtraWorkPermissionManagement/AddPeriodlyExtraWorkPermission": {
+   "method": "POST",
+   "query": []
+  },
+  "PeriodlyExtraWorkPermissionManagement/GetAllPeriodlyExtraWorkPermissionData": {
+   "method": "POST",
+   "query": []
+  },
+  "PeriodlyExtraWorkPermissionManagement/GroupDelete": {
+   "method": "POST",
+   "query": []
+  },
+  "PeriodlyExtraWorkPermissionManagement/ModifyPeriodlyExtraWorkPermission": {
+   "method": "POST",
+   "query": []
+  },
+  "PersonTitle/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "PersonTitle/GetAllPersonTitle": {
+   "method": "GET",
+   "query": []
+  },
+  "PersonTitle/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "PersonTitle/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "PersonelIoManagement/AddFastIoRecord": {
+   "method": "POST",
+   "query": []
+  },
+  "PersonelIoManagement/ConfirmAnyRequest": {
+   "method": "POST",
+   "query": []
+  },
+  "PersonelIoManagement/DoSmartDetermineOperationOfIoRecordsByPeriod": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&periodId=…"
+   ]
+  },
+  "PersonelIoManagement/GetEmplopyeeAnyRequestsNotCompletedData": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&periodId=…&date=…"
+   ]
+  },
+  "PersonelIoManagement/GetExtraWorkById": {
+   "method": "GET",
+   "query": []
+  },
+  "PersonelIoManagement/GetIOById": {
+   "method": "GET",
+   "query": []
+  },
+  "PersonelIoManagement/GetIoSourceTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "PersonelIoManagement/GetPersonnelIoWorkDays": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&periodId=…&showShifts=…"
+   ]
+  },
+  "PersonelIoManagement/GetRequestDetailData": {
+   "method": "GET",
+   "query": [
+    "requestId=…&requestType=…&employeeId=…"
+   ]
+  },
+  "PersonelIoManagement/GetStandbyPermissionById": {
+   "method": "GET",
+   "query": []
+  },
+  "PersonelIoManagement/GetVacationById": {
+   "method": "GET",
+   "query": [
+    "vacationId="
+   ]
+  },
+  "PersonnelAllowedCheckInIntervalManagement/AddPersonnelAllowedCheckInIntervals": {
+   "method": "POST",
+   "query": []
+  },
+  "PersonnelAllowedCheckInIntervalManagement/GetPersonnelAllowedCheckInIntervalsArchive": {
+   "method": "POST",
+   "query": []
+  },
+  "PersonnelAllowedCheckInIntervalManagement/ModifyPersonnelAllowedCheckInInterval": {
+   "method": "POST",
+   "query": []
+  },
+  "PersonnelAllowedCheckInIntervalManagement/RemovePersonnelAllowedCheckInIntervals": {
+   "method": "POST",
+   "query": []
+  },
+  "PersonnelFace/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "PersonnelFace/AddFromWebcam": {
+   "method": "POST",
+   "query": []
+  },
+  "PersonnelFace/AddPersonnelyImage": {
+   "method": "POST",
+   "query": []
+  },
+  "PersonnelFace/CheckVerificationWithPhoto": {
+   "method": "POST",
+   "query": []
+  },
+  "PersonnelFace/GetAllPersonnelFaceForDownload": {
+   "method": "GET",
+   "query": []
+  },
+  "PersonnelFace/GetFaceCount": {
+   "method": "GET",
+   "query": []
+  },
+  "PersonnelFace/GetPersonnelCount": {
+   "method": "GET",
+   "query": []
+  },
+  "PersonnelFace/GetPersonnelFaceById": {
+   "method": "GET",
+   "query": [
+    "Id=…"
+   ]
+  },
+  "PersonnelFace/GetPersonnelFaceCountById": {
+   "method": "GET",
+   "query": [
+    "Id=…"
+   ]
+  },
+  "PersonnelFace/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "PersonnelFace/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "PersonnelFace/UploadFile": {
+   "method": "POST",
+   "query": []
+  },
+  "PersonnelFace/UploadImage": {
+   "method": "POST",
+   "query": []
+  },
+  "PersonnelFace/UploadImageFile": {
+   "method": "POST",
+   "query": []
+  },
+  "PresencePaperManagement/AddPresencePaper": {
+   "method": "POST",
+   "query": []
+  },
+  "PresencePaperManagement/GetAllPresencePaperData": {
+   "method": "POST",
+   "query": []
+  },
+  "PresencePaperManagement/GroupDelete": {
+   "method": "POST",
+   "query": []
+  },
+  "PresencePaperManagement/ModifyPresencePaper": {
+   "method": "POST",
+   "query": []
+  },
+  "PresencePaperManagement/RemovePresencePaper": {
+   "method": "POST",
+   "query": []
+  },
+  "ProductivityImprovement/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "ProductivityImprovement/GetAllProductivityImprovementData": {
+   "method": "GET",
+   "query": []
+  },
+  "ProductivityImprovement/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "ProductivityImprovement/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "ProductivityImprovementDifficulty/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "ProductivityImprovementDifficulty/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "ProductivityImprovementDifficulty/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "ProductivityImprovementShift/AddProductivityImprovementShifts": {
+   "method": "POST",
+   "query": []
+  },
+  "ProductivityImprovementShift/GetAllDayShiftTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "ProductivityImprovementShift/ModifyProductivityImprovementShifts": {
+   "method": "POST",
+   "query": []
+  },
+  "ProductivityImprovementShift/RemoveProductivityImprovementShifts": {
+   "method": "POST",
+   "query": []
+  },
+  "ProductivityImprovementYears/AddYears": {
+   "method": "POST",
+   "query": []
+  },
+  "ProductivityImprovementYears/ModifyYears": {
+   "method": "POST",
+   "query": []
+  },
+  "ProductivityImprovementYears/RemoveYears": {
+   "method": "POST",
+   "query": []
+  },
+  "QRvsBarcode/ActivateCards": {
+   "method": "?",
+   "query": []
+  },
+  "QRvsBarcode/AddPlateByQr": {
+   "method": "POST",
+   "query": []
+  },
+  "QRvsBarcode/GetCardNumberCodeList": {
+   "method": "?",
+   "query": []
+  },
+  "QRvsBarcode/GetLowCardWarningThresholdMessage": {
+   "method": "?",
+   "query": []
+  },
+  "QRvsBarcode/GetQrvsBarcode": {
+   "method": "?",
+   "query": []
+  },
+  "Rahkaran/HasRahkaran": {
+   "method": "GET",
+   "query": []
+  },
+  "Region/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "Region/GetAllRegionData": {
+   "method": "GET",
+   "query": []
+  },
+  "Region/GetAllRegionDataBaseOnRegionManagement": {
+   "method": "GET",
+   "query": []
+  },
+  "Region/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "Region/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "RegisterCustomFunctionality/AddCustomFunctionalityDetailRequest": {
+   "method": "POST",
+   "query": []
+  },
+  "RegisterCustomFunctionality/GetCustomFunctionalityRequestViewModel": {
+   "method": "GET",
+   "query": []
+  },
+  "RegisterCustomFunctionality/ModifyCustomFunctionalityDetailRequest": {
+   "method": "POST",
+   "query": []
+  },
+  "RegisterCustomFunctionality/RemoveCustomFunctionalityDetailRequest": {
+   "method": "POST",
+   "query": []
+  },
+  "RegisterIo/AddIo": {
+   "method": "POST",
+   "query": []
+  },
+  "RegisterIo/AddIoWithGps": {
+   "method": "POST",
+   "query": []
+  },
+  "RegisterIo/GetIoGroupPeriodRule": {
+   "method": "GET",
+   "query": [
+    "date=…&SelectedEmployeeOfManagerId=…"
+   ]
+  },
+  "RegisterIo/ModifyIo": {
+   "method": "POST",
+   "query": []
+  },
+  "RegisterIo/ModifyIoWithGps": {
+   "method": "POST",
+   "query": []
+  },
+  "RegisterMission/AddMission": {
+   "method": "POST",
+   "query": []
+  },
+  "RegisterMission/GetMissionDifficulties": {
+   "method": "GET",
+   "query": []
+  },
+  "RegisterMission/GetTeleworkingList": {
+   "method": "GET",
+   "query": [
+    "missionId=…&employeeId=…&beginDate=…&hasCartable=…"
+   ]
+  },
+  "RegisterMission/ModifyMission": {
+   "method": "POST",
+   "query": []
+  },
+  "RegisterMission/RemoveMission": {
+   "method": "POST",
+   "query": []
+  },
+  "RegisterMission/WebGetAllMissionTransportType": {
+   "method": "GET",
+   "query": []
+  },
+  "RegisterMission/WebGetDayShiftTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "RegisterMission/WebGetEmployedList": {
+   "method": "?",
+   "query": []
+  },
+  "RegisterMission/WebGetMissionConfig": {
+   "method": "GET",
+   "query": []
+  },
+  "RegisterMission/WebGetMissionGroupPeriodRuleForMissionRegistration": {
+   "method": "GET",
+   "query": [
+    "missionId=…&beginDate=…"
+   ]
+  },
+  "RegisterMission/WebGetMissionListByEmployeeIdForMissionRegistration": {
+   "method": "GET",
+   "query": [
+    "beginDate=…"
+   ]
+  },
+  "RegisterMission/WebGetMissionLocationTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "RegisterMission/WebGetMissionLocations": {
+   "method": "GET",
+   "query": []
+  },
+  "RegisterMission/WebGetMissionMembersTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "RegisterMission/WebGetMissionResidenceTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "RegisterMission/WebGetMissionTransportTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "RegisterNewReport/GetReportRegistration": {
+   "method": "GET",
+   "query": [
+    "id=…"
+   ]
+  },
+  "RegisterNewReport/GetReportSheetsArchiveGridData": {
+   "method": "GET",
+   "query": [
+    "beginDate=…&endDate=…&requestState=…"
+   ]
+  },
+  "RegisterNewReport/GetUnsubmittedRequestsGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…&oldEmployee=…"
+   ]
+  },
+  "RegisterNewReport/RegisterReport": {
+   "method": "POST",
+   "query": []
+  },
+  "RegisterNewReport/RemoveReportSheetsArchiveGridData": {
+   "method": "POST",
+   "query": []
+  },
+  "RegisterSmartRequest/DoRegisterSmartRequest": {
+   "method": "POST",
+   "query": []
+  },
+  "RegisterSmartRequest/GetSmartRequest": {
+   "method": "GET",
+   "query": [
+    "selectedDate=…&selectedEmployeeId=…"
+   ]
+  },
+  "Religions/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "Religions/GetAllReligionsData": {
+   "method": "GET",
+   "query": []
+  },
+  "Religions/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "Religions/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "RemoveShiftAllocation/RemovePersonalAndWorkGroupShiftAllocationByWorkDayId": {
+   "method": "POST",
+   "query": []
+  },
+  "RemoveShiftAllocation/RemoveShiftAllocation": {
+   "method": "POST",
+   "query": [
+    "startDate=…&finishDate=…"
+   ]
+  },
+  "Report/DownloadReportTextFile": {
+   "method": "POST",
+   "query": []
+  },
+  "Report/GetAllCustomReports": {
+   "method": "GET",
+   "query": []
+  },
+  "Report/GetAllStaticReports": {
+   "method": "GET",
+   "query": []
+  },
+  "Report/GetEvaluationFilter": {
+   "method": "GET",
+   "query": [
+    "fromDate=…&toDate=…"
+   ]
+  },
+  "Report/GetFilter": {
+   "method": "GET",
+   "query": [
+    "name=…"
+   ]
+  },
+  "Report/GetMvCReportInputs": {
+   "method": "POST",
+   "query": []
+  },
+  "Report/GetPdfReportDirection": {
+   "method": "POST",
+   "query": []
+  },
+  "Report/GetReportInfo": {
+   "method": "GET",
+   "query": [
+    "reportId=…&isDesignMode=…&imwr=…"
+   ]
+  },
+  "ReportGenerator/GetEREPFile": {
+   "method": "GET",
+   "query": [
+    "reportId=…"
+   ]
+  },
+  "ReportGenerator/GetReportGeneratorFilters": {
+   "method": "GET",
+   "query": []
+  },
+  "RequestManagement/ConfirmRequest": {
+   "method": "POST",
+   "query": []
+  },
+  "RequestManagement/GetRequestState": {
+   "method": "GET",
+   "query": [
+    "withAllItem="
+   ]
+  },
+  "RequestManagement/GetRequestType": {
+   "method": "?",
+   "query": []
+  },
+  "RequestManagement/GetRequests": {
+   "method": "POST",
+   "query": []
+  },
+  "SelectionEmployee/ApplySystemFilter": {
+   "method": "POST",
+   "query": []
+  },
+  "SelectionEmployee/FastSelectionByEmployeeCode": {
+   "method": "GET",
+   "query": [
+    "employeeCode=…"
+   ]
+  },
+  "SelectionEmployee/FastSelectionByEmployeeCodeSelectionRange": {
+   "method": "GET",
+   "query": [
+    "fromEmployeeCode=…&toEmployeeCode=…&OnlyCurrentlyEmployed=…"
+   ]
+  },
+  "SelectionEmployee/FastSelectionGetAllCurrentEmployee": {
+   "method": "GET",
+   "query": []
+  },
+  "SelectionEmployee/GetAllEmployee": {
+   "method": "POST",
+   "query": []
+  },
+  "SelectionEmployee/GetAllEmployeeByEmployeeIdList": {
+   "method": "GET",
+   "query": []
+  },
+  "SelectionEmployee/GetAllEmployeeSelection": {
+   "method": "POST",
+   "query": []
+  },
+  "SelectionEmployee/GetAllFilters": {
+   "method": "GET",
+   "query": []
+  },
+  "SelectionEmployee/GetBpSelectionFilters": {
+   "method": "GET",
+   "query": []
+  },
+  "SequenceWorkingPercentage/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "SequenceWorkingPercentage/GetAllSequenceWorkingPercentageData": {
+   "method": "GET",
+   "query": []
+  },
+  "SequenceWorkingPercentage/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "SequenceWorkingPercentage/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "Services/StartService": {
+   "method": "POST",
+   "query": []
+  },
+  "Services/StopService": {
+   "method": "POST",
+   "query": []
+  },
+  "Settlement/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "Settlement/GetAllSettlementStatuses": {
+   "method": "GET",
+   "query": []
+  },
+  "Settlement/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "Settlement/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "ShareData/GetAllAccessLevels": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetAllAccessLevelsForAllRegion": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetAllCurrentlyEmployedList": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetAllMissionSpecies": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetAllVacationSpecies": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetAllowedPersonTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetAttachmentTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetCalcTypeOfAllowRangeTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetCostTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetCustomeFunctionalityValueViewTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetDailyExtraWorkPermissionTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetDetermineIoTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetEmployeeApplicationModuleTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetEvaluationAnswerTemplates": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetEvaluationAnswerTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetEvaluationPeriodTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetJobGroup": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetLogActionTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetLogCategories": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetPeriodListByWorkingYear": {
+   "method": "GET",
+   "query": [
+    "workingYearId="
+   ]
+  },
+  "ShareData/GetQuestionnaireLevelTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetRemainingVacationCheckType": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetRemainingVacationFormatType": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetRoundOptions": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetSourceApplicationUiTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetStandbyPermissionTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetTimeAttendanceApplicationModuleTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetUserImage": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetUsersByUserType": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetVacationKind": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/GetWorkingYear": {
+   "method": "GET",
+   "query": []
+  },
+  "ShareData/LookupEmployeeWithOrganizationChart": {
+   "method": "GET",
+   "query": [
+    "searchString=…&organizationChart=…&employeeId=…"
+   ]
+  },
+  "ShareData/LookupOrganizationChart": {
+   "method": "GET",
+   "query": []
+  },
+  "Shared/CheckIsRemainingLeaveUntilYearEndBaseOnPrecept": {
+   "method": "GET",
+   "query": []
+  },
+  "Shared/ConfirmUnregisteredSheets": {
+   "method": "POST",
+   "query": []
+  },
+  "Shared/GetCalculationInfo": {
+   "method": "GET",
+   "query": [
+    "periodId=…"
+   ]
+  },
+  "Shared/GetCurrentPeriod": {
+   "method": "GET",
+   "query": []
+  },
+  "Shared/GetEmployeeAndOrganizationChartList": {
+   "method": "GET",
+   "query": [
+    "getAll=true",
+    "isForReport=false&isForDashboard=true",
+    "isForReport=false&isForDashboard=true&getAll=false"
+   ]
+  },
+  "Shared/GetEmployeeAndOrganizationChartListForReport": {
+   "method": "GET",
+   "query": [
+    "isForReport=false"
+   ]
+  },
+  "Shared/GetEmployeeIoInRange": {
+   "method": "GET",
+   "query": [
+    "fromDate=…&toDate=…"
+   ]
+  },
+  "Shared/GetEmployeeListForSubmittingRequest": {
+   "method": "GET",
+   "query": [
+    "isForShowReport=false",
+    "isForShowReport=…"
+   ]
+  },
+  "Shared/GetEmployeeListForViewEmployeesEvaluation": {
+   "method": "?",
+   "query": []
+  },
+  "Shared/GetEmployeeOfManager": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&isFollowSequentialView=true"
+   ]
+  },
+  "Shared/GetIsPossibleSelectRequestReasonInExtraWorkRequest": {
+   "method": "GET",
+   "query": []
+  },
+  "Shared/GetIsShiftWorkingEmployee": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&&dateTime=…"
+   ]
+  },
+  "Shared/GetOwnedManager": {
+   "method": "GET",
+   "query": []
+  },
+  "Shared/GetRemainVacationForChart": {
+   "method": "GET",
+   "query": []
+  },
+  "Shared/GetRemainVacationInThreePeriods": {
+   "method": "GET",
+   "query": []
+  },
+  "Shared/GetRequestStatuses": {
+   "method": "GET",
+   "query": []
+  },
+  "Shared/GetRequestStatusesForRefusedExpiredReport": {
+   "method": "GET",
+   "query": []
+  },
+  "Shared/GetShiftSwapRequestAbleAndIsShiftWorking": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&&dateTime=…"
+   ]
+  },
+  "Shared/GetShowDaysOfReadyAndAbsenceCount": {
+   "method": "GET",
+   "query": []
+  },
+  "Shared/GetShowEmploymentInfoInCartable": {
+   "method": "GET",
+   "query": []
+  },
+  "Shared/GetShowOthereExtraWorkValueForCatable": {
+   "method": "GET",
+   "query": []
+  },
+  "Shared/GetWebDocumentsInfoByBusinessPartner": {
+   "method": "GET",
+   "query": []
+  },
+  "Shared/RefuseUnregisteredSheets": {
+   "method": "?",
+   "query": []
+  },
+  "Shared/RegisterUnregisteredSheetsWithScore": {
+   "method": "POST",
+   "query": []
+  },
+  "Shared/ShowWebDocumentContent": {
+   "method": "POST",
+   "query": []
+  },
+  "Shared/WebGetAllParentMembersOfAllJobPositionOfOneEmployee": {
+   "method": "GET",
+   "query": [
+    "isFollowSequentialView=…"
+   ]
+  },
+  "Shared/WebGetIoRecordDictionary": {
+   "method": "GET",
+   "query": [
+    "dateInText=…&endDateInText=…&employeeId=…"
+   ]
+  },
+  "Shift/AddShift": {
+   "method": "POST",
+   "query": []
+  },
+  "Shift/AddShiftInterval": {
+   "method": "POST",
+   "query": []
+  },
+  "Shift/GetAllShifts": {
+   "method": "GET",
+   "query": []
+  },
+  "Shift/GetFloatingBehaviorType": {
+   "method": "GET",
+   "query": []
+  },
+  "Shift/GetFloatingComputeType": {
+   "method": "GET",
+   "query": []
+  },
+  "Shift/ModifyShift": {
+   "method": "POST",
+   "query": []
+  },
+  "Shift/RemoveShift": {
+   "method": "POST",
+   "query": []
+  },
+  "Shift/RemoveShiftInterval": {
+   "method": "POST",
+   "query": []
+  },
+  "ShiftAllocationManagement/CopyHolidayShiftAllocation": {
+   "method": "POST",
+   "query": []
+  },
+  "ShiftAllocationManagement/CopyShiftAllocation": {
+   "method": "POST",
+   "query": []
+  },
+  "ShiftAllocationManagement/DeleteGroupShiftAllocation": {
+   "method": "POST",
+   "query": [
+    "periodId=…&workGroupId=…"
+   ]
+  },
+  "ShiftAllocationManagement/DoGroupSmartShiftAllocation": {
+   "method": "POST",
+   "query": [
+    "individual=…&periodId=…&workGroupId=…"
+   ]
+  },
+  "ShiftAllocationManagement/DoSmartShiftAllocation": {
+   "method": "POST",
+   "query": [
+    "individual=…&employeeId=…&periodId=…&workGroupId=…"
+   ]
+  },
+  "ShiftAllocationManagement/GetEmployeesList": {
+   "method": "GET",
+   "query": [
+    "periodId=…&workGroupId=…"
+   ]
+  },
+  "ShiftAllocationManagement/GetShiftAssignmentData": {
+   "method": "POST",
+   "query": []
+  },
+  "ShiftAllocationManagement/GetWorkDayOfShiftAssignmentByDay": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&workgroupId=…&date=…"
+   ]
+  },
+  "ShiftAllocationManagement/GetWorkDaysOfShiftAssignment": {
+   "method": "GET",
+   "query": [
+    "periodId=…&workgroupId=…"
+   ]
+  },
+  "ShiftAllocationManagement/GetWorkGroupsWithWorkingYears": {
+   "method": "POST",
+   "query": []
+  },
+  "ShiftRelocationPermissionArchive/GetShiftRelocationRegisterationSheetsGridData": {
+   "method": "GET",
+   "query": [
+    "beginDate=…&endDate=…&requestState=…"
+   ]
+  },
+  "ShiftRelocationPermissionArchive/GetShiftRelocationegisterationDetail": {
+   "method": "GET",
+   "query": [
+    "id=…"
+   ]
+  },
+  "ShiftRelocationPermissionArchive/RemoveShiftRelocationPermissions": {
+   "method": "POST",
+   "query": []
+  },
+  "ShiftRelocationRegisteration/RegisterShiftRelocation": {
+   "method": "POST",
+   "query": []
+  },
+  "ShiftRelocationRequests/GetAllShiftRelocationRegistrationInPeriodByEmployee": {
+   "method": "GET",
+   "query": [
+    "shiftRelocationRegistrationId=…&fromDate=…&toDate=…&employeeId=…"
+   ]
+  },
+  "ShiftRelocationRequests/GetRegisteredShiftRelocationSheetsArchiveGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…&&oldEmployee=…"
+   ]
+  },
+  "ShiftSwap/AddShiftSwap": {
+   "method": "POST",
+   "query": []
+  },
+  "ShiftSwap/GetAllCurrentlyEmployedList": {
+   "method": "GET",
+   "query": []
+  },
+  "ShiftSwap/GetShiftSwapRegisterationDetail": {
+   "method": "GET",
+   "query": [
+    "id=…"
+   ]
+  },
+  "ShiftSwap/ModifyShiftSwap": {
+   "method": "POST",
+   "query": []
+  },
+  "ShiftSwap/RemoveShiftSwap": {
+   "method": "POST",
+   "query": []
+  },
+  "ShiftSwapArchive/GetAllShiftRelocationRegistrationInPeriodByEmployee": {
+   "method": "GET",
+   "query": [
+    "ioRegistrationId=…&dateTime=…&employeeId=…"
+   ]
+  },
+  "ShiftSwapArchive/GetShiftSwapArchiveGridData": {
+   "method": "GET",
+   "query": [
+    "beginDate=…&endDate=…&requestState=…"
+   ]
+  },
+  "ShiftSwapArchive/GetShiftSwapRegisterationDetail": {
+   "method": "GET",
+   "query": [
+    "id=…"
+   ]
+  },
+  "ShiftSwapCartable/DoOperationShiftSwapCartable": {
+   "method": "POST",
+   "query": []
+  },
+  "ShiftSwapCartable/GetShiftSwapCartableGridData": {
+   "method": "GET",
+   "query": []
+  },
+  "ShiftSwapRequests/GetRegisteredShiftSwapSheetsArchiveGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…&&oldEmployee=…"
+   ]
+  },
+  "Skill/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "Skill/GetAllSkillData": {
+   "method": "GET",
+   "query": []
+  },
+  "Skill/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "Skill/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "SmartAnnouncement/ExecuteManual": {
+   "method": "POST",
+   "query": []
+  },
+  "SmartAnnouncement/GetAllAnnouncement": {
+   "method": "GET",
+   "query": []
+  },
+  "SmartAnnouncement/GetDaysOfWeek": {
+   "method": "POST",
+   "query": []
+  },
+  "SmartAnnouncement/GetHappyBirthDayMessage": {
+   "method": "GET",
+   "query": []
+  },
+  "SmartAnnouncement/GetSendSmsForRegistrationChangeConfig": {
+   "method": "GET",
+   "query": []
+  },
+  "SmartAnnouncement/GetVariableList": {
+   "method": "GET",
+   "query": []
+  },
+  "SmartAnnouncement/SaveAnnouncement": {
+   "method": "POST",
+   "query": []
+  },
+  "SmartAnnouncement/SaveSendSmsForRegistrationChangeConfig": {
+   "method": "POST",
+   "query": []
+  },
+  "SmartAssistant/DetermineIos": {
+   "method": "GET/POST",
+   "query": [
+    "fromDateTime=…&toDateTime=…"
+   ]
+  },
+  "SmartAssistant/DoCalculationFaultProcess": {
+   "method": "POST",
+   "query": []
+  },
+  "SmartAssistant/GetAllWorkingYearsAndPeriodsAsJson": {
+   "method": "GET",
+   "query": []
+  },
+  "SmartAssistant/GetCalculationFaultData": {
+   "method": "?",
+   "query": []
+  },
+  "SmartAssistant/RemoveCalculationFaultByMultiSelectionRows": {
+   "method": "POST",
+   "query": []
+  },
+  "SmartAssistant/UpdateEmployeeRemainingVacation": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialAddSubVacationManagement/AddSpecialAddSubVacation": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialAddSubVacationManagement/GetAllVacationTypeList": {
+   "method": "GET",
+   "query": [
+    "haveAllItem="
+   ]
+  },
+  "SpecialAddSubVacationManagement/GetCurrentRemainValues": {
+   "method": "GET",
+   "query": [
+    "employeeId=…&vacationTypeId=…&date=…"
+   ]
+  },
+  "SpecialAddSubVacationManagement/GetSpecialAddSubVacationData": {
+   "method": "?",
+   "query": []
+  },
+  "SpecialAddSubVacationManagement/GroupDelete": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialAddSubVacationManagement/ModifySpecialAddSubVacation": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialCalendarManagement/AddSpecialCalendar": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialCalendarManagement/GetAllMainCalendarDayTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "SpecialCalendarManagement/GetAllSpecialCalendars": {
+   "method": "GET",
+   "query": []
+  },
+  "SpecialCalendarManagement/GetAllUiSpecialCalendarDayInYearBySpecialCalendar": {
+   "method": "GET",
+   "query": [
+    "specialCalendarId=…&calendarType=…&year=…"
+   ]
+  },
+  "SpecialCalendarManagement/GetCalendarDayFromInternet": {
+   "method": "GET",
+   "query": [
+    "year=…&calendarType=…"
+   ]
+  },
+  "SpecialCalendarManagement/GetCalendarType": {
+   "method": "GET",
+   "query": []
+  },
+  "SpecialCalendarManagement/ModifySpecialCalendar": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialCalendarManagement/RemoveSpecialCalendar": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialCalendarManagement/SaveUiSpecialCalendarDay": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialCard/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialCard/GetAllSpecialCardData": {
+   "method": "GET",
+   "query": []
+  },
+  "SpecialCard/GetCardTypes": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialCard/GetMissions": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialCard/GetVacations": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialCard/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialCard/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialDiseases/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialDiseases/GetAllSpecialDiseasesData": {
+   "method": "GET",
+   "query": []
+  },
+  "SpecialDiseases/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialDiseases/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtraWorkArchive/GetCartableArchiveSpecialExtraWork": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtraWorkArchive/GetSpecialExtraWorkArchiveGridData": {
+   "method": "GET",
+   "query": [
+    "periodId=…&requestState=…"
+   ]
+  },
+  "SpecialExtraWorkArchive/GetSpecialExtraWorkDetail": {
+   "method": "GET",
+   "query": [
+    "id=…"
+   ]
+  },
+  "SpecialExtraWorkDeficits/AddSpecialExtraWorkDeficitList": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtraWorkDeficits/GetSpecialExtraWorkDeficitByPeriodId": {
+   "method": "GET",
+   "query": [
+    "periodId=…"
+   ]
+  },
+  "SpecialExtraWorkDeficits/GetSpecialExtraWorkDeficitWorkingYearAndPeriod": {
+   "method": "GET",
+   "query": []
+  },
+  "SpecialExtraWorkDeficits/RemoveSpecialExtraWorkDeficitList": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtraWorkManagement/AddSpecialExtraWork": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtraWorkManagement/GetAllSpecialAddExteraWorkTypes": {
+   "method": "GET",
+   "query": [
+    "haveAllItems="
+   ]
+  },
+  "SpecialExtraWorkManagement/GetAllSpecialExtraWorkData": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtraWorkManagement/GetExtraWorkByPeriodIdAndEmployeeIds": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtraWorkManagement/GroupDelete": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtraWorkManagement/ModifySpecialExtraWork": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtraWorkRequests/AddTempory": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtraWorkRequests/ConfirmSpecialExtraWorkRequests": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtraWorkRequests/GetAllSpecialExtraWorkRegistrationInPeriodByEmployee": {
+   "method": "GET",
+   "query": [
+    "specialExtraWorkRegistrationId=…&periodId=…&requestOwnerEmployeeId=…"
+   ]
+  },
+  "SpecialExtraWorkRequests/GetPeriodRegisteredSpecialExtraWorkSheetsArchive": {
+   "method": "GET",
+   "query": []
+  },
+  "SpecialExtraWorkRequests/GetRegisteredSpecialExtraWorkSheetsArchiveGridData": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtraWorkRequests/GetRequesterInfo": {
+   "method": "GET",
+   "query": [
+    "employeeId=…"
+   ]
+  },
+  "SpecialExtraWorkRequests/RefuseSpecialExtraWorkRequests": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtraWorkType/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtraWorkType/GetAllSpecialExtraWorkTypeData": {
+   "method": "GET",
+   "query": []
+  },
+  "SpecialExtraWorkType/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtraWorkType/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtrawork/AddTempory": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtrawork/GetConfig": {
+   "method": "GET",
+   "query": []
+  },
+  "SpecialExtrawork/GetMaxPeriodlyExtraWorkAndSpecialExtraWork": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtrawork/GetSpecialExtraWorkGridData": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtrawork/RegisterSpecialExtraWork": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtraworkRule/AddRule": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtraworkRule/GetRule": {
+   "method": "GET",
+   "query": [
+    "ruleType=…&periodId=…&workGroupId=…&bpId=…"
+   ]
+  },
+  "SpecialExtraworkRule/GetSpecialExtraWorkRules": {
+   "method": "GET",
+   "query": []
+  },
+  "SpecialExtraworkRule/ModifyRule": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialExtraworkRule/RemoveRule": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialIntervalCategory/AddChild": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialIntervalCategory/AddParentOperation": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialIntervalCategory/GetChildsData": {
+   "method": "?",
+   "query": [
+    "specialIntervalCategoryId=…"
+   ]
+  },
+  "SpecialIntervalCategory/GetParentsData": {
+   "method": "GET",
+   "query": []
+  },
+  "SpecialIntervalCategory/ModifyChild": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialIntervalCategory/ModifyParentOperation": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialIntervalCategory/RemoveChild": {
+   "method": "POST",
+   "query": []
+  },
+  "SpecialIntervalCategory/RemoveParentOperation": {
+   "method": "POST",
+   "query": []
+  },
+  "StandbyDefinition/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "StandbyDefinition/GetAllStandbies": {
+   "method": "GET",
+   "query": []
+  },
+  "StandbyDefinition/GetRuleByStandbyId": {
+   "method": "GET",
+   "query": [
+    "standbyId=…"
+   ]
+  },
+  "StandbyDefinition/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "StandbyDefinition/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "StandbyPermission/AddStandby": {
+   "method": "POST",
+   "query": []
+  },
+  "StandbyPermission/GetStandbyRegisterationDetail": {
+   "method": "GET",
+   "query": [
+    "id=…"
+   ]
+  },
+  "StandbyPermission/GetStandbyRegisterationSheetsGridData": {
+   "method": "GET",
+   "query": [
+    "beginDate=…&endDate=…&requestState=…"
+   ]
+  },
+  "StandbyPermission/GetStandbyRegistrationForModifyStandby": {
+   "method": "GET",
+   "query": [
+    "standbyRegistrationId=…"
+   ]
+  },
+  "StandbyPermission/ModifyStandby": {
+   "method": "POST",
+   "query": []
+  },
+  "StandbyPermission/RemoveStandbyRegisterationSheetGridData": {
+   "method": "POST",
+   "query": []
+  },
+  "StandbyPermissionManagement/GetAllStandbies": {
+   "method": "GET",
+   "query": [
+    "HaveWithouValue="
+   ]
+  },
+  "StandbyPermissionManagement/GetStandbyPermissionData": {
+   "method": "POST",
+   "query": []
+  },
+  "StandbyPermissionManagement/GroupDelete": {
+   "method": "POST",
+   "query": []
+  },
+  "StandbyPermissionManagement/ModifyStandbyPermission": {
+   "method": "POST",
+   "query": []
+  },
+  "StandbyPermissionManagement/SaveStandbyPermission": {
+   "method": "POST",
+   "query": []
+  },
+  "StandbyPermissionRequests/GetAllStandByRegistrationInPeriodByEmployee": {
+   "method": "GET",
+   "query": [
+    "standByRegistrationId=…&date=…&employeeId=…"
+   ]
+  },
+  "StandbyPermissionRequests/GetRegisteredStandbyPermissionSheetsArchiveGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…&oldEmployee=…"
+   ]
+  },
+  "StandbyRulePartial/AddRule": {
+   "method": "POST",
+   "query": []
+  },
+  "StandbyRulePartial/GetRule": {
+   "method": "GET",
+   "query": [
+    "standbyId=…&ruleType=…&workGroupId=…&bpId=…"
+   ]
+  },
+  "StandbyRulePartial/ModifyRule": {
+   "method": "POST",
+   "query": []
+  },
+  "StandbyRulePartial/RemoveRule": {
+   "method": "POST",
+   "query": []
+  },
+  "Subscription/Register": {
+   "method": "?",
+   "query": []
+  },
+  "SuperShift/AddSuperShift": {
+   "method": "POST",
+   "query": []
+  },
+  "SuperShift/AddSuperShiftShift": {
+   "method": "POST",
+   "query": []
+  },
+  "SuperShift/GetAllNotEmptyShifs": {
+   "method": "GET",
+   "query": []
+  },
+  "SuperShift/GetAllSuperShifts": {
+   "method": "GET",
+   "query": []
+  },
+  "SuperShift/ModifySuperShift": {
+   "method": "POST",
+   "query": []
+  },
+  "SuperShift/RemoveSuperShift": {
+   "method": "POST",
+   "query": []
+  },
+  "SuperShift/RemoveSuperShiftShift": {
+   "method": "POST",
+   "query": []
+  },
+  "SwapingShiftManagement/AddSwapingShiftList": {
+   "method": "POST",
+   "query": []
+  },
+  "SwapingShiftManagement/GetAllSwapingShiftData": {
+   "method": "POST",
+   "query": []
+  },
+  "SwapingShiftManagement/GetShiftSwapFilterModeType": {
+   "method": "GET",
+   "query": []
+  },
+  "SwapingShiftManagement/IsValidShiftSwapBySourceAndDestination": {
+   "method": "?",
+   "query": [
+    "sourceEmployeeId=…&destinationEmployeeId=…&date=…&id=…"
+   ]
+  },
+  "SwapingShiftManagement/ModifySwapingShiftList": {
+   "method": "POST",
+   "query": []
+  },
+  "SwapingShiftManagement/RemoveSwapingShiftList": {
+   "method": "POST",
+   "query": []
+  },
+  "TADashboard/GetAttendanceAndAbsenceEmployee": {
+   "method": "GET",
+   "query": []
+  },
+  "TADashboard/GetStatisticsCalculationFaultImportance": {
+   "method": "GET",
+   "query": []
+  },
+  "TADashboard/GetStatisticsOfRegisteredRequestsByTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "TADashboard/GetUserProfile": {
+   "method": "GET",
+   "query": []
+  },
+  "Temporary/GetTempory": {
+   "method": "GET",
+   "query": [
+    "key=…&temporySection=…"
+   ]
+  },
+  "Temporary/ModifyTemporyItem": {
+   "method": "POST",
+   "query": []
+  },
+  "Temporary/RemoveTemporyItem": {
+   "method": "POST",
+   "query": []
+  },
+  "Temporary/SetTemporyItem": {
+   "method": "POST",
+   "query": []
+  },
+  "UpdateRemainingVacation/UpdateRemainingVacationDate": {
+   "method": "POST",
+   "query": []
+  },
+  "UserDefination/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "UserDefination/ChangePassword": {
+   "method": "POST",
+   "query": []
+  },
+  "UserDefination/ChangeSelfPassword": {
+   "method": "POST",
+   "query": []
+  },
+  "UserDefination/DeleteUsers": {
+   "method": "POST",
+   "query": []
+  },
+  "UserDefination/GetHistoryLogUser": {
+   "method": "GET",
+   "query": [
+    "userId=…"
+   ]
+  },
+  "UserDefination/GetUsersByUserType": {
+   "method": "GET",
+   "query": [
+    "userType=…"
+   ]
+  },
+  "UserDefination/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "UserDefination/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "UserDefination/UnlockUsers": {
+   "method": "POST",
+   "query": []
+  },
+  "UserGeoTracking/GetAllUserGeoTrackingByEmployeeIdAndDate": {
+   "method": "GET",
+   "query": [
+    "dateTime=…&employeeId=…"
+   ]
+  },
+  "UserLogin/GetAllOnlineUsers": {
+   "method": "GET",
+   "query": []
+  },
+  "UserLogin/RemoveUserLoginByIds": {
+   "method": "POST",
+   "query": []
+  },
+  "VacationDefinition/AddVacation": {
+   "method": "POST",
+   "query": []
+  },
+  "VacationDefinition/AddVacationType": {
+   "method": "POST",
+   "query": []
+  },
+  "VacationDefinition/GetAllVacationByVacationType": {
+   "method": "GET",
+   "query": [
+    "vacationTypeId=…"
+   ]
+  },
+  "VacationDefinition/GetAllVacationTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "VacationDefinition/GetRuleByVacationId": {
+   "method": "GET",
+   "query": [
+    "vacationId=…"
+   ]
+  },
+  "VacationDefinition/ModifyVacation": {
+   "method": "POST",
+   "query": []
+  },
+  "VacationDefinition/ModifyVacationType": {
+   "method": "POST",
+   "query": []
+  },
+  "VacationDefinition/RemoveVacation": {
+   "method": "POST",
+   "query": []
+  },
+  "VacationDefinition/RemoveVacationType": {
+   "method": "POST",
+   "query": []
+  },
+  "VacationRequests/GetAllVacationRegistrationInPeriodByEmployee": {
+   "method": "GET",
+   "query": [
+    "vacationRegistrationId=…&employeeId=…&fromDate=…&toDate=…"
+   ]
+  },
+  "VacationRequests/GetRegisteredVacationSheetsArchiveGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…&oldEmployee=…"
+   ]
+  },
+  "VacationRequests/GetVacationTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "VacationRequests/WebGetRemainVacationByPaperAndDateAndEmployeeId": {
+   "method": "GET",
+   "query": [
+    "vacationTypeId=…&businessPartnerId=…&beginDate=…"
+   ]
+  },
+  "VacationRule/AddRule": {
+   "method": "POST",
+   "query": []
+  },
+  "VacationRule/GetRule": {
+   "method": "GET",
+   "query": [
+    "vacationId=…&ruleType=…&periodId=…&workGroupId=…&bpId=…"
+   ]
+  },
+  "VacationRule/GetVacationsList": {
+   "method": "GET",
+   "query": []
+  },
+  "VacationRule/ModifyRule": {
+   "method": "POST",
+   "query": []
+  },
+  "VacationRule/RemovedRule": {
+   "method": "POST",
+   "query": []
+  },
+  "Visit/AddVisitAppointment": {
+   "method": "POST",
+   "query": []
+  },
+  "Visit/ApproveVisit": {
+   "method": "POST",
+   "query": []
+  },
+  "Visit/GetVisitReserves": {
+   "method": "?",
+   "query": []
+  },
+  "Visit/GetVisitStatisticsResultSets": {
+   "method": "?",
+   "query": []
+  },
+  "Visit/GetVisitWithoutExist": {
+   "method": "?",
+   "query": []
+  },
+  "VisitType/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "VisitType/GetAll": {
+   "method": "?",
+   "query": []
+  },
+  "VisitType/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "VisitType/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "Visitor/CheckVerification": {
+   "method": "POST",
+   "query": []
+  },
+  "Visitor/FindVisitor": {
+   "method": "?",
+   "query": [
+    "searchText=…"
+   ]
+  },
+  "Visitor/GetIdentityVerification": {
+   "method": "?",
+   "query": [
+    "nationalCode=…"
+   ]
+  },
+  "Visitor/LookupVisitorByIdentification": {
+   "method": "?",
+   "query": [
+    "identificationType=…&searchText=…"
+   ]
+  },
+  "VisitorManager/GetExitData": {
+   "method": "?",
+   "query": [
+    "visitId=…"
+   ]
+  },
+  "VisitorManager/GetExpiredCardsForUi": {
+   "method": "?",
+   "query": [
+    "date=…"
+   ]
+  },
+  "VisitorManager/GetRegisterVisitById": {
+   "method": "GET",
+   "query": [
+    "visitId=…"
+   ]
+  },
+  "VisitorManager/GetRegisteredAppointments": {
+   "method": "?",
+   "query": []
+  },
+  "VisitorManager/GetVisitQrCode": {
+   "method": "?",
+   "query": [
+    "visitId=…"
+   ]
+  },
+  "VisitorManager/RegisterVisitorEntry": {
+   "method": "?",
+   "query": []
+  },
+  "VisitorManager/RegisterVisitorExit": {
+   "method": "?",
+   "query": []
+  },
+  "VisitorManager/RegisterVisitorMeeting": {
+   "method": "?",
+   "query": []
+  },
+  "VisitorReason/Add": {
+   "method": "POST",
+   "query": []
+  },
+  "VisitorReason/GetAll": {
+   "method": "?",
+   "query": []
+  },
+  "VisitorReason/GetAllActive": {
+   "method": "?",
+   "query": []
+  },
+  "VisitorReason/Modify": {
+   "method": "POST",
+   "query": []
+  },
+  "VisitorReason/Remove": {
+   "method": "POST",
+   "query": []
+  },
+  "WebConfig/GetWebConfig": {
+   "method": "GET",
+   "query": []
+  },
+  "WebConfig/SaveWebConfig": {
+   "method": "POST",
+   "query": []
+  },
+  "WinPaySettings/GetFishWinpaySettingByRegion": {
+   "method": "POST",
+   "query": []
+  },
+  "WinPaySettings/SaveWinPayFish": {
+   "method": "POST",
+   "query": []
+  },
+  "WinPaySettings/TestConnection": {
+   "method": "POST",
+   "query": [
+    "serverName=…&userName=…&password=…&database=…"
+   ]
+  },
+  "WorkCalendar/AddWorkCalendar": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkCalendar/AddWorkingYearWorkCalendar": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkCalendar/DeleteWorkCalendars": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkCalendar/ExtractCalendarePattern": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkCalendar/GetAllWorkCalendar": {
+   "method": "GET",
+   "query": [
+    "filterEnabled="
+   ]
+  },
+  "WorkCalendar/GetCalendarByEmpId": {
+   "method": "GET",
+   "query": [
+    "id="
+   ]
+  },
+  "WorkCalendar/GetCalendarById": {
+   "method": "GET",
+   "query": [
+    "id="
+   ]
+  },
+  "WorkCalendar/GetWorkingYearByWorkCalendar": {
+   "method": "GET",
+   "query": [
+    "workCalendarId="
+   ]
+  },
+  "WorkCalendar/ModifyWorkCalendar": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkCalendar/RemoveWorkCalendar": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkCalendar/RemoveWorkingYearWorkCalendar": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkCalendar/SaveSmartWorkdayTransfer": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkCalendar/SetDefaultWorkingYear": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkCalendar/SetDefaultWorkingYearForMultipleCalenders": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkCalendar/SetWorkCalendarsEnabled": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkDaysCalendar/CopyFromWorkDaysCalendarAdvanced": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkDaysCalendar/GetAllWorkDaysByParam": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkDaysCalendar/GetBasicWorkDayParameter": {
+   "method": "GET",
+   "query": [
+    "workingYearId=…&workCalendarId=…"
+   ]
+  },
+  "WorkDaysCalendar/GetCopyWorDayTypesAndDestinationDayTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "WorkDaysCalendar/SaveBasicWorkDayParameter": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkDaysCalendar/SaveWorkDay": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkDaysCalendarAdvanced/AddSuperShiftAdvanced": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkDaysCalendarAdvanced/CopySuperShiftAdvanced": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkDaysCalendarAdvanced/GetIntervalAdvanced": {
+   "method": "GET",
+   "query": [
+    "workDaySuperShiftId=…&workDayId=…&workingYearId=…&workDayShiftId=…&workDayIntervalId=…"
+   ]
+  },
+  "WorkDaysCalendarAdvanced/GetNotEmptySupershifts": {
+   "method": "GET",
+   "query": []
+  },
+  "WorkDaysCalendarAdvanced/GetShiftAdvanced": {
+   "method": "GET",
+   "query": [
+    "workDaySuperShiftId=…&workDayId=…&workingYearId=…&workDayShiftId=…"
+   ]
+  },
+  "WorkDaysCalendarAdvanced/GetSuperShiftAdvanced": {
+   "method": "GET",
+   "query": [
+    "workDaySuperShiftId=…&workDayId=…&workingYearId=…"
+   ]
+  },
+  "WorkDaysCalendarAdvanced/GetWorkDaySupershiftsByWorkDayId": {
+   "method": "GET",
+   "query": [
+    "workDayId=…&workingYearId=…"
+   ]
+  },
+  "WorkDaysCalendarAdvanced/GetWorkDaysCalendarAdvanced": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkDaysCalendarAdvanced/GetWorkDaysCalendarAdvancedData": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkDaysCalendarAdvanced/ModifyWorkDaysCalendarAdvanced": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkDaysCalendarAdvanced/RemoveSuperShiftAdvanced": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkDaysCalendarAdvanced/SaveIntervalAdvanced": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkDaysCalendarAdvanced/SaveShiftAdvanced": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkDaysCalendarAdvanced/SaveSuperShiftAdvanced": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkFlowAuto/GetWorkFlowTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "WorkFlowAuto/SaveWorkflowAutoTemplatee": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/AddCheckin": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/AddGroupPeriodWorkCalendar": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/AddMultiPreceptsForEmployeeToWorkGroup": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/AddNightWork": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/AddPreceptAssignment": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/AddWorkGroup": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/DeleteWorkgroups": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/GetAllWorkGroups": {
+   "method": "GET",
+   "query": [
+    "filterEnabled=…"
+   ]
+  },
+  "WorkGroupManagement/GetAllWorkingYearsByWorkCalendar": {
+   "method": "GET",
+   "query": [
+    "workCalendarId=…"
+   ]
+  },
+  "WorkGroupManagement/GetAllowedCheckInkIntervals": {
+   "method": "GET",
+   "query": [
+    "workGroupId=…"
+   ]
+  },
+  "WorkGroupManagement/GetGroupPeriodWorkCalendar": {
+   "method": "GET",
+   "query": [
+    "workGroupId=…&workCalendarId=…&periodId=…"
+   ]
+  },
+  "WorkGroupManagement/GetNightWorkIntervals": {
+   "method": "GET",
+   "query": [
+    "workGroupId=…"
+   ]
+  },
+  "WorkGroupManagement/GetPeriodParameters": {
+   "method": "GET",
+   "query": [
+    "workGroupId=…"
+   ]
+  },
+  "WorkGroupManagement/GetProductivityImprovementTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "WorkGroupManagement/GetSequenceWorkingPercentages": {
+   "method": "GET",
+   "query": []
+  },
+  "WorkGroupManagement/GetVacationConversionTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "WorkGroupManagement/GetVacationTypeWorkGroup": {
+   "method": "GET",
+   "query": [
+    "workingYearId=…&vacationTypeId=…&workGroupId=…"
+   ]
+  },
+  "WorkGroupManagement/GetVacationTypes": {
+   "method": "GET",
+   "query": []
+  },
+  "WorkGroupManagement/GetWorkCalendersList": {
+   "method": "GET",
+   "query": []
+  },
+  "WorkGroupManagement/GetWorkGroup": {
+   "method": "GET",
+   "query": [
+    "workGroupId=…"
+   ]
+  },
+  "WorkGroupManagement/GetWorkGroupPrequisiteData": {
+   "method": "GET",
+   "query": []
+  },
+  "WorkGroupManagement/GrdEmployeeInWorkGrouptData": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/ModifyCheckin": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/ModifyGroupPeriodWorkCalendar": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/ModifyNightWork": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/ModifyPreceptAssignment": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/ModifyWorkGroup": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/RemoveCheckin": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/RemoveGroupPeriodWorkCalendar": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/RemoveNightWork": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/RemovePreceptAssignment": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/RemoveWorkGroup": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/SavePeriodParameters": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/SaveVacationTypeWorkGroup": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupManagement/SetWorkGroupsEnabled": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupRelocation/AddWorkGroupRelocation": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupRelocation/GetWorkGroups": {
+   "method": "GET",
+   "query": []
+  },
+  "WorkGroupRelocation/ModifyWorkGroupRelocation": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupRelocationArchive/GetWorkGroupRegisterationDetail": {
+   "method": "GET",
+   "query": [
+    "id=…"
+   ]
+  },
+  "WorkGroupRelocationArchive/GetWorkGroupRelocationArchiveGridData": {
+   "method": "GET",
+   "query": [
+    "beginDate=…&endDate=…&requestState=…"
+   ]
+  },
+  "WorkGroupRelocationArchive/RemoveWorkGroupRelocationArchiveGridData": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkGroupRelocationRequests/GetAllWorkGroupRelocationRegistrationInPeriodByEmployee": {
+   "method": "GET",
+   "query": [
+    "workGroupRelocationRegistrationId=…&date=…&employeeId=…"
+   ]
+  },
+  "WorkGroupRelocationRequests/GetRegisteredWorkGroupRelocationSheetsArchiveGridData": {
+   "method": "?",
+   "query": [
+    "selectedEmployee=…&oldEmployee=…"
+   ]
+  },
+  "Workflow/AddWorkflow": {
+   "method": "POST",
+   "query": []
+  },
+  "Workflow/CopyFromWorkFlow": {
+   "method": "POST",
+   "query": []
+  },
+  "Workflow/CopyFromWorkFlowTemplate": {
+   "method": "POST",
+   "query": []
+  },
+  "Workflow/GetAllUiCopyWorkFlows": {
+   "method": "GET",
+   "query": []
+  },
+  "Workflow/GetAllWorkFlowDestinationList": {
+   "method": "GET",
+   "query": [
+    "workFlowType=…"
+   ]
+  },
+  "Workflow/GetAllWorkFlows": {
+   "method": "GET",
+   "query": [
+    "employeeId="
+   ]
+  },
+  "Workflow/ModifyWorkflow": {
+   "method": "POST",
+   "query": []
+  },
+  "Workflow/RemoveRange": {
+   "method": "POST",
+   "query": []
+  },
+  "Workflow/RemoveWorkflow": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkflowTemplate/AddWorkflowTemplate": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkflowTemplate/GetAllWorkFlowTemplates": {
+   "method": "GET",
+   "query": []
+  },
+  "WorkflowTemplate/GetExpireDaysTypeForCalculations": {
+   "method": "GET",
+   "query": []
+  },
+  "WorkflowTemplate/GetExpireDecisions": {
+   "method": "GET",
+   "query": []
+  },
+  "WorkflowTemplate/GetSignatureOrders": {
+   "method": "GET",
+   "query": []
+  },
+  "WorkflowTemplate/GetWorkFlowTemplate": {
+   "method": "GET",
+   "query": []
+  },
+  "WorkflowTemplate/ModifyWorkflowTemplate": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkflowTemplate/RemoveWorkflowTemplate": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkflowTemplate/UpdateWorkFlowTemplates": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkflowTemplate/WorkFlowTemplateRemoveRange": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkingYear/GetPeriodByWorkingYearId": {
+   "method": "GET",
+   "query": [
+    "workingYearId=…"
+   ]
+  },
+  "WorkingYear/GetWorkingYears": {
+   "method": "GET",
+   "query": []
+  },
+  "WorkingYearAndPeriodManagement/AddPeriod": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkingYearAndPeriodManagement/AddWorkingYear": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkingYearAndPeriodManagement/DeleteWorkingYears": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkingYearAndPeriodManagement/GetAllNoLinkedWorkingYears": {
+   "method": "GET",
+   "query": []
+  },
+  "WorkingYearAndPeriodManagement/GetWorkingYearData": {
+   "method": "GET",
+   "query": [
+    "filterEnabled=…"
+   ]
+  },
+  "WorkingYearAndPeriodManagement/ModifyPeriod": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkingYearAndPeriodManagement/ModifyWorkingYear": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkingYearAndPeriodManagement/RemovePeriod": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkingYearAndPeriodManagement/SetWorkingYearsDisabled": {
+   "method": "POST",
+   "query": []
+  },
+  "WorkingYearAndPeriodManagement/SetWorkingYearsEnabled": {
+   "method": "POST",
+   "query": []
+  }
+ }
+}

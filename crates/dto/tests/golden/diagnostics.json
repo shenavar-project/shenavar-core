@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "path": "/tmp/shenavar-diagnostics.zip",
+  "to": "someone@example.com",
+  "mail_opened": true,
+  "screenshot": true,
+  "via": "github",
+  "chat_opened": false
+}

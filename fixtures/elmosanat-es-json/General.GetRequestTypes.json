@@ -1,0 +1,67 @@
+{
+ "route": "General/GetRequestTypes",
+ "method": "GET",
+ "query": {
+  "withTelework": false,
+  "withSpecialExtrawork": false
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": [
+   {
+    "Key": 0,
+    "Value": "مرخصی"
+   },
+   {
+    "Key": 1,
+    "Value": "ماموریت"
+   },
+   {
+    "Key": 2,
+    "Value": "ورود و خروج"
+   },
+   {
+    "Key": 3,
+    "Value": "جزئیات ماموریت"
+   },
+   {
+    "Key": 4,
+    "Value": "مجوز اضافه کار"
+   },
+   {
+    "Key": 5,
+    "Value": "تغییر شیفت"
+   },
+   {
+    "Key": 6,
+    "Value": "جابجایی شیفت"
+   },
+   {
+    "Key": 7,
+    "Value": "تغییر گروه کاری"
+   },
+   {
+    "Key": 8,
+    "Value": "جزئیات کارکرد سفارشی"
+   },
+   {
+    "Key": 10,
+    "Value": "OnSite/OffSite"
+   },
+   {
+    "Key": 11,
+    "Value": "گزارش سفارشی"
+   },
+   {
+    "Key": 12,
+    "Value": "اعلام حضور"
+   },
+   {
+    "Key": 13,
+    "Value": "سند"
+   }
+  ]
+ }
+}

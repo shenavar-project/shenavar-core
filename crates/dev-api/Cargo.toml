@@ -1,0 +1,28 @@
+[package]
+name = "dev-api"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+# Dev only: serves AppCore's DTOs over HTTP, for inspecting them with curl. The Tauri app calls
+# AppCore directly and does not depend on this.
+[dependencies]
+app-core = { path = "../app-core" }
+domain.workspace = true
+dto.workspace = true
+provider.workspace = true
+store = { path = "../store" }
+axum.workspace = true
+tokio = { workspace = true, features = ["signal"] }
+clap.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+reqwest.workspace = true
+mock-elmosanat.workspace = true
+tempfile = "3"
+rules.workspace = true
+secrets = { path = "../secrets" }

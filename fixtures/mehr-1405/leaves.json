@@ -1,0 +1,319 @@
+{
+  "username": "leaves",
+  "full_name": "کاربر مرخصی",
+  "punches": [
+    {
+      "date": "2026-09-23",
+      "at": 483,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-09-23",
+      "at": 1023,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-09-26",
+      "at": 660,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-09-26",
+      "at": 1020,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-09-27",
+      "at": 480,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-09-27",
+      "at": 900,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-09-28",
+      "at": 478,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-09-28",
+      "at": 1018,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-09-29",
+      "at": 482,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Manual"
+    },
+    {
+      "date": "2026-09-29",
+      "at": 1022,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Manual"
+    },
+    {
+      "date": "2026-09-30",
+      "at": 490,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-09-30",
+      "at": 1030,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-05",
+      "at": 500,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-05",
+      "at": 1040,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-06",
+      "at": 476,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Manual"
+    },
+    {
+      "date": "2026-10-06",
+      "at": 1016,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Manual"
+    },
+    {
+      "date": "2026-10-07",
+      "at": 470,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-07",
+      "at": 1010,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-10",
+      "at": 570,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-10",
+      "at": 1020,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-11",
+      "at": 487,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-11",
+      "at": 1027,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-12",
+      "at": 477,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-12",
+      "at": 1017,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-13",
+      "at": 488,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Manual"
+    },
+    {
+      "date": "2026-10-13",
+      "at": 1028,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Manual"
+    },
+    {
+      "date": "2026-10-14",
+      "at": 496,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-14",
+      "at": 1036,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-17",
+      "at": 471,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-17",
+      "at": 1011,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-18",
+      "at": 493,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-18",
+      "at": 1033,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-19",
+      "at": 470,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-19",
+      "at": 1010,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-20",
+      "at": 488,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Manual"
+    },
+    {
+      "date": "2026-10-20",
+      "at": 1028,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Manual"
+    },
+    {
+      "date": "2026-10-21",
+      "at": 474,
+      "kind": "In",
+      "status": "Approved",
+      "source": "Device"
+    },
+    {
+      "date": "2026-10-21",
+      "at": 1014,
+      "kind": "Out",
+      "status": "Approved",
+      "source": "Device"
+    }
+  ],
+  "leaves": [
+    {
+      "id": "L-leaves-1",
+      "date": "2026-09-26",
+      "kind": {
+        "Hourly": {
+          "start": 480,
+          "end": 660
+        }
+      },
+      "status": "Approved"
+    },
+    {
+      "id": "L-leaves-2",
+      "date": "2026-09-27",
+      "kind": {
+        "Hourly": {
+          "start": 900,
+          "end": 1020
+        }
+      },
+      "status": "Approved"
+    },
+    {
+      "id": "L-leaves-3",
+      "date": "2026-10-03",
+      "kind": "Daily",
+      "status": "Rejected"
+    },
+    {
+      "id": "L-leaves-4",
+      "date": "2026-10-04",
+      "kind": "Daily",
+      "status": "Approved"
+    },
+    {
+      "id": "L-leaves-5",
+      "date": "2026-10-10",
+      "kind": {
+        "Hourly": {
+          "start": 480,
+          "end": 570
+        }
+      },
+      "status": "Pending"
+    }
+  ]
+}

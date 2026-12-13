@@ -1,0 +1,38 @@
+[
+  {
+    "state": "day_off"
+  },
+  {
+    "state": "daily_leave"
+  },
+  {
+    "state": "no_punch_yet"
+  },
+  {
+    "state": "evening_leave_booked"
+  },
+  {
+    "state": "out_of_reach",
+    "until": 1200,
+    "left": 25
+  },
+  {
+    "state": "done",
+    "breakdown": {
+      "presence": 420,
+      "leave": 120,
+      "late": 0,
+      "early": 0,
+      "worked": 540,
+      "result": 0,
+      "outside": 0,
+      "bridged": 4,
+      "doubled": 0,
+      "deficit": 0
+    }
+  },
+  {
+    "state": "incomplete",
+    "reason": "unpaired_punch"
+  }
+]

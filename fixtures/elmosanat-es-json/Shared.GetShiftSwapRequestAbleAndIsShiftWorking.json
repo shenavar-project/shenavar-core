@@ -1,0 +1,16 @@
+{
+ "route": "Shared/GetShiftSwapRequestAbleAndIsShiftWorking",
+ "method": "GET",
+ "query": {
+  "employeeId": 100001,
+  "dateTime": "2026/11/14"
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": {
+   "res": false
+  }
+ }
+}

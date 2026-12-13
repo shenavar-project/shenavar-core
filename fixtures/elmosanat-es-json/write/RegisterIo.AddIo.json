@@ -1,0 +1,28 @@
+{
+ "note": "A manual punch request filed by the user from the «+» of «تردد و کارکرد» on 1405/08/27, recorded in the tab by a logging-only XHR hook (nothing was blocked or sent by Claude). {E} stands for the employee's BusinessPartnerId: PersistBy and Employees[0] hold it as a string (it is also localStorage.businessPartnerId). RequestReason is what the user typed into the form's reason field: the server refuses an empty one (1405/08/27). The answer carries no request id: the new request is found in the IoSheetsArchive grid (see IoSheetsArchive.GetIoSheetsArchiveGridData.after-add.json).",
+ "route": "RegisterIo/AddIo",
+ "method": "POST",
+ "query": null,
+ "body": {
+  "DateTime": "1405/08/24 08:00:00",
+  "Type": 1,
+  "PersistBy": "{E}",
+  "PersistByMe": true,
+  "useCurrentDateTime": false,
+  "hasMobile": false,
+  "RequestReason": "دورکاری",
+  "Description": "",
+  "Employees": [
+   {
+    "key": "{E}",
+    "value": "{E}",
+    "text": "{E}"
+   }
+  ]
+ },
+ "status": 200,
+ "response": {
+  "Message": "عملیات مورد نظر با موفقیت انجام شد",
+  "Data": null
+ }
+}

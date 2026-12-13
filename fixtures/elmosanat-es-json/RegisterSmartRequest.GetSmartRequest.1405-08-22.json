@@ -1,0 +1,17 @@
+{
+ "route": "RegisterSmartRequest/GetSmartRequest",
+ "method": "GET",
+ "query": {
+  "selectedDate": "1405/08/22",
+  "selectedEmployeeId": ""
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": {
+   "IsPossibleSelectRequestReason": false,
+   "Suggestions": []
+  }
+ }
+}

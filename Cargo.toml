@@ -1,0 +1,44 @@
+# The core of Shenavar (شناور): the attendance rules, the two Elm-o-Sanat adapters, the mock server,
+# the cache, the QR sign-in and `AppCore`, which the desktop app (Tauri) and the phone app (Flutter,
+# through crates/mobile-ffi) both run. Each app has it as its `core/` submodule.
+[workspace]
+resolver = "3"
+members = ["crates/app-core", "crates/dev-api", "crates/domain", "crates/dto", "crates/io", "crates/mock-elmosanat", "crates/mobile-ffi", "crates/pair", "crates/provider", "crates/provider-elmosanat", "crates/provider-es", "crates/rules", "crates/secrets", "crates/store", "crates/sync"]
+
+[workspace.package]
+version = "0.6.0"
+edition = "2024"
+
+[workspace.dependencies]
+domain = { path = "crates/domain" }
+dto = { path = "crates/dto" }
+rules = { path = "crates/rules" }
+provider = { path = "crates/provider" }
+async-trait = "0.1"
+serde_json = "1"
+thiserror = "2"
+provider-elmosanat = { path = "crates/provider-elmosanat" }
+provider-es = { path = "crates/provider-es" }
+mock-elmosanat = { path = "crates/mock-elmosanat" }
+reqwest = { version = "0.13", default-features = false, features = ["json", "query", "rustls", "http2"] }
+# Mozilla's roots, which the providers trust on Android in place of the system's verifier.
+webpki-root-certs = "1"
+axum = "0.8"
+clap = { version = "4", features = ["derive"] }
+fastrand = "2"
+url = { version = "2", features = ["serde"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+anyhow = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "sync", "net"] }
+serde = { version = "1", features = ["derive"] }
+toml = "0.9"
+proptest = "1"
+
+# The core on the phone (crates/mobile-ffi): small, stripped.
+[profile.mobile]
+inherits = "release"
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

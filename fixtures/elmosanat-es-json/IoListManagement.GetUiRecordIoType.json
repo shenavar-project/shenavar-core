@@ -1,0 +1,22 @@
+{
+ "route": "IoListManagement/GetUiRecordIoType",
+ "method": "GET",
+ "query": {
+  "onlyIo": true
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": [
+   {
+    "Id": 1,
+    "Text": "ورود"
+   },
+   {
+    "Id": 2,
+    "Text": "خروج"
+   }
+  ]
+ }
+}

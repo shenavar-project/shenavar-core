@@ -1,0 +1,22 @@
+[package]
+name = "provider-es"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+domain.workspace = true
+provider.workspace = true
+async-trait.workspace = true
+reqwest = { workspace = true }
+webpki-root-certs.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+url.workspace = true
+tracing.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+mock-elmosanat.workspace = true
+axum.workspace = true
+tokio.workspace = true
+reqwest.workspace = true

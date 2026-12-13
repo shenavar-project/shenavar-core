@@ -1,0 +1,19 @@
+{
+ "route": "VacationRequests/WebGetRemainVacationByPaperAndDateAndEmployeeId",
+ "method": "GET",
+ "query": {
+  "vacationTypeId": 10002,
+  "businessPartnerId": 100001,
+  "beginDate": "1405/08/23"
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": {
+   "FormattedTakenVacationDuringPeriod": "0:00",
+   "FormattedRemainingFromPreviousPeriod": "17:20",
+   "CurrentRemainingToEndYear": "86:40"
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "route": "RegisterMission/WebGetMissionListByEmployeeIdForMissionRegistration",
+ "method": "GET",
+ "query": {
+  "beginDate": "1405/09/07"
+ },
+ "body": null,
+ "status": 200,
+ "response": {
+  "Message": "",
+  "Data": [
+   {
+    "Id": 10002,
+    "Name": "دورکاری",
+    "MissionType": 0,
+    "IsDefaultMission": true
+   },
+   {
+    "Id": 10004,
+    "Name": "ماموریت خارج از کشور",
+    "MissionType": 1,
+    "IsDefaultMission": false
+   }
+  ]
+ }
+}

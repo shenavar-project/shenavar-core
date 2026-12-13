@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "reachable": false,
+  "problem": "certificate",
+  "detail": "network error: invalid peer certificate: UnknownIssuer",
+  "user_known": null,
+  "tls_unchecked": false
+}

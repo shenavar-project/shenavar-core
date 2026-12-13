@@ -1,0 +1,15 @@
+[package]
+name = "io"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+domain.workspace = true
+rules.workspace = true
+rust_xlsxwriter = "0.94"
+calamine = "0.32"
+thiserror.workspace = true
+
+[dev-dependencies]
+rust_xlsxwriter = "0.94"
+tempfile = "3"
