@@ -6,7 +6,7 @@ resolver = "3"
 members = ["crates/app-core", "crates/dev-api", "crates/domain", "crates/dto", "crates/io", "crates/mock-elmosanat", "crates/mobile-ffi", "crates/pair", "crates/provider", "crates/provider-elmosanat", "crates/provider-es", "crates/rules", "crates/secrets", "crates/store", "crates/sync"]
 
 [workspace.package]
-version = "0.6.0"
+version = "1.0.0"
 edition = "2024"
 
 [workspace.dependencies]
