@@ -634,6 +634,24 @@ impl Store {
         self.set_state("profile", &v).await
     }
 
+    /// The kinds of leave the system last listed for this account, each as (its kind, the
+    /// system's name for it), in its order; `None` before it ever listed them. Kept so a restart
+    /// away from the system still offers them (report 1405/09/24: after an update off the office
+    /// network the requests page offered no leave at all). `clear` forgets them.
+    pub async fn leave_types(&self) -> Result<Option<Vec<(String, String)>>> {
+        let Some(v) = self.state("leave_types").await? else {
+            return Ok(None);
+        };
+        serde_json::from_str(&v)
+            .map(Some)
+            .map_err(|e| StoreError::Corrupt(format!("leave_types: {e}")))
+    }
+
+    pub async fn set_leave_types(&self, types: &[(String, String)]) -> Result<()> {
+        let v = serde_json::to_string(types).expect("strings serialize");
+        self.set_state("leave_types", &v).await
+    }
+
     /// Every colleague's birthday seen greeted so far, by name.
     pub async fn seen_birthdays(&self) -> Result<Vec<SeenBirthday>> {
         let Some(v) = self.state("birthdays_seen").await? else {

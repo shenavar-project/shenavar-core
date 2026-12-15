@@ -826,6 +826,16 @@ impl AppCore {
             .await;
         match types {
             Ok(t) => {
+                // Kept for the next start too: away from the system no sync answers, and the
+                // menus would offer nothing (report 1405/09/24).
+                let saved: Vec<(String, String)> = t
+                    .iter()
+                    .map(crate::convert::leave_type)
+                    .map(|d| (d.kind, d.name))
+                    .collect();
+                if let Err(e) = self.store.set_leave_types(&saved).await {
+                    tracing::warn!(error = %e, "leave types not saved");
+                }
                 if let Some(a) = self.account.write().await.as_mut() {
                     a.leave_types = Some(t);
                 }
@@ -928,6 +938,21 @@ impl AppCore {
         })
     }
 
+    /// The leave kinds a sync of an earlier run saved (`Store::leave_types`); `None` if none did.
+    async fn saved_leave_types(&self) -> Option<Vec<dto::LeaveTypeDto>> {
+        match self.store.leave_types().await {
+            Ok(t) => t.map(|t| {
+                t.into_iter()
+                    .map(|(kind, name)| dto::LeaveTypeDto { kind, name })
+                    .collect()
+            }),
+            Err(e) => {
+                tracing::warn!(error = %e, "saved leave types unreadable");
+                None
+            }
+        }
+    }
+
     pub async fn status(&self) -> Result<StatusDto> {
         let config = self.config.read().await.clone();
         let acct = self.account.read().await.clone();
@@ -950,19 +975,23 @@ impl AppCore {
             Some(a) => a.syncer.has_credentials()?,
             None => false,
         };
-        // What the system's own leave form lists, as of the last sync; before one, what each
-        // system is known to list. The new system's empty list is its own answer (the account has
-        // no leave type set up), never a reason to offer the old system's kinds (1405/09/09).
-        let leave_types_listed = kind == SystemKind::Es;
-        let leave_types: Vec<dto::LeaveTypeDto> =
-            match acct.as_ref().and_then(|a| a.leave_types.clone()) {
-                Some(t) => t,
-                None if kind == SystemKind::Es => Vec::new(),
-                None => provider::old_system_leave_types(),
-            }
-            .iter()
-            .map(crate::convert::leave_type)
-            .collect();
+        // What the system's own leave form lists, as of the last sync, else as the store kept it
+        // from an earlier run: a restart away from the system (an update, off the office network)
+        // never syncs, and the menus offered no leave at all then (report 1405/09/24). The new
+        // system's empty list is its own answer (the account has no leave type set up), never a
+        // reason to offer the old system's kinds (1405/09/09); only that answer is `listed`.
+        // Before the system ever listed them, what each system is known to list.
+        let synced = match acct.as_ref().and_then(|a| a.leave_types.clone()) {
+            Some(t) => Some(t.iter().map(crate::convert::leave_type).collect()),
+            None => self.saved_leave_types().await,
+        };
+        let leave_types_listed = kind == SystemKind::Es && synced.is_some();
+        let leave_types: Vec<dto::LeaveTypeDto> = synced.unwrap_or_else(|| {
+            provider::old_system_leave_types()
+                .iter()
+                .map(crate::convert::leave_type)
+                .collect()
+        });
         let can_overtime = match &acct {
             Some(a) => a.system.capabilities().overtime,
             None => kind != SystemKind::Es,

@@ -315,6 +315,55 @@ async fn a_manual_punch_is_filed_and_counts_as_pending_on_its_day() {
 }
 
 #[tokio::test]
+async fn the_leave_kinds_outlive_a_restart_away_from_the_system() {
+    // Report 1405/09/24: after an update (a restart) off the office network, no sync answered and
+    // the Requests page offered no leave at all, as if the account had none set up.
+    let dir = tempfile::tempdir().unwrap();
+    let db = dir.path().join("shenavar.db");
+    let all = ["hourly", "unpaid_sick", "unpaid", "sick", "daily", "women"];
+    let kinds = |s: &dto::StatusDto| -> Vec<String> {
+        s.leave_types.iter().map(|t| t.kind.clone()).collect()
+    };
+    let at = |base_url: &str, store: Store| {
+        AppCore::from_parts(Parts {
+            paths: Paths::in_dir(dir.path()),
+            config: Config {
+                base_url: base_url.into(),
+                system: SystemKind::Es,
+                username: Some("1000".into()),
+                ..Config::default()
+            },
+            policy: Policy::default(),
+            store,
+            secrets: Arc::new(MemoryStore::default()),
+            clock: Clock::Fixed(j(1405, 8, 23), Minutes::hm(14, 0)),
+        })
+    };
+
+    // Before the system ever listed them: the kinds it is known to have, not its own answer, so
+    // the page doesn't read them as "none set up".
+    let fresh = at("http://127.0.0.1:9", Store::open(&db).await.unwrap());
+    let s = fresh.status().await.unwrap();
+    assert_eq!(kinds(&s), ["hourly", "daily", "sick", "women"]);
+    assert!(!s.leave_types_listed);
+    drop(fresh);
+
+    // Signed in at the office: the system's own list.
+    let app = at(&spawn_mock().await, Store::open(&db).await.unwrap());
+    let s = app.login("1000", "any").await.unwrap();
+    assert_eq!(kinds(&s), all);
+    assert!(s.leave_types_listed);
+    drop(app);
+
+    // Started again where the system doesn't answer: the list the last sync saw.
+    let away = at("http://127.0.0.1:9", Store::open(&db).await.unwrap());
+    assert!(away.sync().await.is_err(), "nothing answers");
+    let s = away.status().await.unwrap();
+    assert_eq!(kinds(&s), all);
+    assert!(s.leave_types_listed);
+}
+
+#[tokio::test]
 async fn the_profile_has_what_the_system_names() {
     let dir = tempfile::tempdir().unwrap();
     let app = core(&dir, &spawn_mock().await, SystemKind::Es).await;

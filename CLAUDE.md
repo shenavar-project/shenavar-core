@@ -382,7 +382,10 @@ Decided by the user (1405/09/07):
 - The leave menus follow the connected system ("the type of the days-off is different in the new and old system … we have
   different types of requests in new system. So fix all of them"): the new system's own six kinds (استحقاقی ساعتی, استحقاقی
   روزانه, استعلاجی با حقوق, بانوان, استعلاجی بدون حقوق, بدون حقوق), read from its leave form's list
-  (`AttendanceSystem::leave_types`, `StatusDto::leave_types`), the old system's four as before.
+  (`AttendanceSystem::leave_types`, `StatusDto::leave_types`), the old system's four as before. Each sync's list is kept
+  in the store (`Store::leave_types`, cleared at logout) and offered until a sync answers again: a restart away from the
+  system (an update, off the office network) once offered no leave at all, since the new system's empty list means "none
+  set up" (report 1405/09/24). Before the system ever listed them, the old system's four, not `leave_types_listed`.
 - **Leaves are filed on the new system** (asked back, "build leave filing"), from the «+» → مرخصی form's body as the site's
   code builds it (`provider_es::map::add_vacation_body`), never watched being sent: the user's first real leave is its test,
   as with `AddIo`. Found again in the leave archive by its ids; pending leaves from that archive count (its row shape is

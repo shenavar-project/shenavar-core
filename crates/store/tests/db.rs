@@ -310,6 +310,9 @@ async fn clear_forgets_everything() {
     .await
     .unwrap();
     s.set_profile(&store::Profile::default()).await.unwrap();
+    s.set_leave_types(&[("daily".into(), "روزانه".into())])
+        .await
+        .unwrap();
 
     s.clear().await.unwrap();
     assert!(s.punches(range(1, 30)).await.unwrap().is_empty());
@@ -320,6 +323,22 @@ async fn clear_forgets_everything() {
     assert!(s.noted(range(1, 30)).await.unwrap().is_empty());
     assert!(s.overtime(range(1, 30)).await.unwrap().is_empty());
     assert_eq!(s.profile().await.unwrap(), None);
+    assert_eq!(s.leave_types().await.unwrap(), None);
+}
+
+#[tokio::test]
+async fn leave_types_round_trip_in_order_and_an_empty_list_is_an_answer() {
+    let s = Store::in_memory().await.unwrap();
+    assert_eq!(s.leave_types().await.unwrap(), None);
+    let types = vec![
+        ("hourly".to_string(), "ساعتی".to_string()),
+        ("daily".to_string(), "استحقاقی روزانه".to_string()),
+    ];
+    s.set_leave_types(&types).await.unwrap();
+    assert_eq!(s.leave_types().await.unwrap(), Some(types));
+    // The system listing none is kept as that, not as "never listed".
+    s.set_leave_types(&[]).await.unwrap();
+    assert_eq!(s.leave_types().await.unwrap(), Some(Vec::new()));
 }
 
 #[tokio::test]
