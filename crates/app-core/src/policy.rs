@@ -59,6 +59,9 @@ pub fn apply(policy: &Policy, o: &PolicyOverrides) -> Policy {
             .unwrap_or(policy.women_days_per_period),
         sick_days_per_year: o.sick_days_per_year.unwrap_or(policy.sick_days_per_year),
         gap_free: m(o.gap_free, policy.gap_free),
+        hourly_leave_max: m(o.hourly_leave_max, policy.hourly_leave_max),
+        late_entry_absent: o.late_entry_absent.unwrap_or(policy.late_entry_absent),
+        gap_needs_leave: o.gap_needs_leave.unwrap_or(policy.gap_needs_leave),
         ..policy.clone()
     }
 }
@@ -87,6 +90,9 @@ pub fn overrides(base: &Policy, wanted: &Policy) -> PolicyOverrides {
         women_days_per_period: differs(&base.women_days_per_period, &wanted.women_days_per_period),
         sick_days_per_year: differs(&base.sick_days_per_year, &wanted.sick_days_per_year),
         gap_free: mins(base.gap_free, wanted.gap_free),
+        hourly_leave_max: mins(base.hourly_leave_max, wanted.hourly_leave_max),
+        late_entry_absent: differs(&base.late_entry_absent, &wanted.late_entry_absent),
+        gap_needs_leave: differs(&base.gap_needs_leave, &wanted.gap_needs_leave),
     }
 }
 
@@ -133,6 +139,9 @@ pub fn validate(p: &Policy) -> Result<(), String> {
     if !(Minutes::ZERO..=hm(1, 0)).contains(&p.gap_free) {
         return Err("فاصله بخشوده‌شده باید بین ۰ تا ۶۰ دقیقه باشد".into());
     }
+    if !(Minutes::ZERO..=hm(24, 0)).contains(&p.hourly_leave_max) {
+        return Err("سقف مرخصی ساعتی باید بین ۰ تا ۲۴ ساعت باشد".into());
+    }
     if p.women_days_per_period > 31 {
         return Err("استعلاجی خانم‌ها در هر دوره حداکثر ۳۱ روز است".into());
     }
@@ -156,10 +165,17 @@ mod tests {
             sick_days_per_year: 5,
             core_double: false,
             gap_free: Minutes(10),
+            hourly_leave_max: Minutes::hm(3, 0),
+            late_entry_absent: false,
+            gap_needs_leave: false,
             ..base.clone()
         };
         let o = overrides(&base, &wanted);
         assert_eq!(o.gap_free, Some(10));
+        assert_eq!(o.hourly_leave_max, Some(180));
+        assert_eq!(o.late_entry_absent, Some(false));
+        assert_eq!(o.gap_needs_leave, Some(false));
+        assert!(!apply(&base, &o).gap_needs_leave);
         assert_eq!(
             overrides(&base, &base).gap_free,
             None,
@@ -230,6 +246,22 @@ mod tests {
             }),
             Ok(()),
             "0 turns the rule off"
+        );
+        assert!(bad(Policy {
+            hourly_leave_max: Minutes(-1),
+            ..d()
+        }));
+        assert!(bad(Policy {
+            hourly_leave_max: Minutes::hm(25, 0),
+            ..d()
+        }));
+        assert_eq!(
+            validate(&Policy {
+                hourly_leave_max: Minutes::ZERO,
+                ..d()
+            }),
+            Ok(()),
+            "0 = no cap"
         );
         let (count_from, count_until) = rules::NO_WINDOW;
         assert_eq!(

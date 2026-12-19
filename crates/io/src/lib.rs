@@ -142,8 +142,10 @@ pub struct Export<'a> {
 /// rounded to the minute.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Stats {
+    /// Days in the balance: complete ones and past problem days (`DayEval::counted`).
     pub counted_days: usize,
-    /// Days with an unpaired punch or an invalid leave: left out until fixed.
+    /// Days with an unpaired punch or an invalid leave. A past one counts what it has (only its
+    /// whole pairs, or the day without the leave that doesn't fit) until fixed.
     pub incomplete_days: usize,
     /// Past work days with nothing in the cache (outside what was synced): left out too. A
     /// synced empty work day is complete, at the whole day's deficit.
@@ -190,16 +192,19 @@ pub fn stats(summary: &MonthSummary, counted: &[Punch]) -> Stats {
     };
     let (mut ins, mut outs) = (Vec::new(), Vec::new());
     for d in &summary.days {
+        if let Some(b) = d.figure() {
+            s.counted_days += 1;
+            s.presence += b.presence;
+            s.worked += b.worked;
+            if b.result > Minutes::ZERO {
+                s.deficit += b.result;
+            } else {
+                s.overtime += -b.result;
+            }
+        }
         match d.status {
-            DayStatus::Done(DayOutcome::Complete(b)) => {
-                s.counted_days += 1;
-                s.presence += b.presence;
-                s.worked += b.worked;
-                if b.result > Minutes::ZERO {
-                    s.deficit += b.result;
-                } else {
-                    s.overtime += -b.result;
-                }
+            // The averages are over complete days: a problem day's times may be the wrong ones.
+            DayStatus::Done(DayOutcome::Complete(_)) => {
                 let (i, o) = first_last(counted, d.date);
                 ins.extend(i);
                 outs.extend(o);
@@ -299,7 +304,7 @@ fn write_summary(sheet: &mut Worksheet, e: &Export, bold: &Format) -> Result<()>
             "روزهای ناقص",
             s.incomplete_days.to_string(),
             None,
-            "بیرون از تراز، تا درست شوند".into(),
+            "تا درست شوند، فقط جفت‌های کاملشان در تراز است".into(),
         ),
         (
             "روزهای بی‌داده",
@@ -445,10 +450,29 @@ fn excel_time(m: Minutes) -> f64 {
     f64::from(m.0) / 1440.0
 }
 
+/// Which side of `date`'s punches is missing: «ورود ثبت نشده», «خروج ثبت نشده», or both.
+fn missing_fa(punches: &[Punch], date: domain::Date) -> &'static str {
+    let day: Vec<Punch> = punches
+        .iter()
+        .filter(|p| p.date == date && p.status != ApprovalStatus::Rejected)
+        .copied()
+        .collect();
+    let left = rules::unpaired(&day);
+    // An entry left without a pair lacks its exit; an exit, its entry.
+    let no_exit = left.iter().any(|p| p.kind == PunchKind::In);
+    let no_entry = left.iter().any(|p| p.kind == PunchKind::Out);
+    match (no_entry, no_exit) {
+        (true, true) => "ورود و خروج ثبت نشده",
+        (true, false) => "ورود ثبت نشده",
+        (false, true) => "خروج ثبت نشده",
+        (false, false) => reason_fa(IncompleteReason::UnpairedPunch),
+    }
+}
+
 fn reason_fa(r: IncompleteReason) -> &'static str {
     match r {
         IncompleteReason::NoPunches => "بدون ورود و خروج",
-        IncompleteReason::UnpairedPunch => "ورود یا خروج ثبت نشده",
+        IncompleteReason::UnpairedPunch => "تردد بی‌جفت",
         IncompleteReason::InvalidLeave => "مرخصی ساعتی با ترددها جور نیست",
     }
 }
@@ -529,7 +553,8 @@ fn write_days(
             .map_err(xl)?;
         }
         let mut cells: [Option<Minutes>; 15] = [None; 15];
-        if let DayStatus::Done(DayOutcome::Complete(b)) = day.status {
+        // A past problem day's figure is what the balance counted for it.
+        if let Some(b) = day.figure() {
             cells[6] = Some(b.worked);
             cells[7] = Some(Minutes(-b.result.0.min(0)));
             cells[8] = Some(Minutes(b.result.0.max(0)));
@@ -538,6 +563,8 @@ fn write_days(
             cells[13] = Some(b.late);
             cells[14] = Some(b.early);
             balance += b.result;
+        }
+        if let DayStatus::Done(DayOutcome::Complete(_)) = day.status {
             ins.extend(first);
             outs.extend(last);
         }
@@ -587,11 +614,49 @@ fn write_days(
         if off && let Some(h) = domain::holidays::name(day.date) {
             notes.push(h);
         }
+        let late = e
+            .summary
+            .issues
+            .iter()
+            .any(|x| x.date == day.date && x.kind == rules::IssueKind::LateEntry);
+        if late {
+            notes.push(if day.late_absent {
+                "ورود بعد از ساعت ثابت: مرخصی می‌خواهد (تا آن وقت در تراز کل روز کسری)".into()
+            } else {
+                "ورود بعد از ساعت ثابت: مرخصی می‌خواهد".into()
+            });
+        }
+        // A break longer than the free gap with no leave over it (1405/09/25): a warning only.
+        if e.summary
+            .issues
+            .iter()
+            .any(|x| x.date == day.date && x.kind == rules::IssueKind::LongGap)
+        {
+            notes.push("بیرون رفتن بی‌مرخصی: مرخصی ساعتی می‌خواهد".into());
+        }
         match day.status {
             DayStatus::Future => notes.push("هنوز نرسیده".into()),
             DayStatus::InProgress => notes.push("در جریان".into()),
+            // Counted whole for its late entry: said above.
+            DayStatus::Done(DayOutcome::Incomplete(r)) if day.late_absent => {
+                let what = match r {
+                    IncompleteReason::UnpairedPunch => missing_fa(e.counted, day.date),
+                    _ => reason_fa(r),
+                };
+                notes.push(format!("ناقص: {what}"));
+            }
             DayStatus::Done(DayOutcome::Incomplete(r)) => {
-                notes.push(format!("ناقص: {} (در تراز نیست)", reason_fa(r)));
+                let what = match r {
+                    IncompleteReason::UnpairedPunch => missing_fa(e.counted, day.date),
+                    _ => reason_fa(r),
+                };
+                notes.push(match (day.counted, r) {
+                    (Some(_), IncompleteReason::UnpairedPunch) => {
+                        format!("ناقص: {what} (در تراز فقط جفت‌های کامل)")
+                    }
+                    (Some(_), _) => format!("ناقص: {what} (در تراز بدون این مرخصی)"),
+                    (None, _) => format!("ناقص: {what} (در تراز نیست)"),
+                });
             }
             _ => {}
         }

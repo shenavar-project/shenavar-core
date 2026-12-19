@@ -370,6 +370,13 @@ async fn dispatch(method: &str, a: Value) -> Result<Value, ErrorDto> {
                 .await
                 .map_err(err)?)
         }
+        "simulate_day" => {
+            #[derive(Deserialize)]
+            struct A {
+                day: dto::SimDayDto,
+            }
+            ok(app()?.simulate_day(with!(A).day).await.map_err(err)?)
+        }
         "note" => {
             let x = with!(Note);
             ok(app()?
@@ -574,6 +581,14 @@ async fn dispatch(method: &str, a: Value) -> Result<Value, ErrorDto> {
             let x = with!(A);
             ok(app()?.set_poll_minutes(x.minutes).await.map_err(err)?)
         }
+        "accept_disclaimer" => {
+            #[derive(Deserialize)]
+            struct A {
+                revision: u32,
+            }
+            let x = with!(A);
+            ok(app()?.accept_disclaimer(x.revision).await.map_err(err)?)
+        }
         "set_tour_seen" => {
             #[derive(Deserialize)]
             struct A {
@@ -595,6 +610,8 @@ async fn dispatch(method: &str, a: Value) -> Result<Value, ErrorDto> {
             .await
             .map_err(err)?),
         "set_notifications" => ok(app()?.set_notifications(with!(On).on).await.map_err(err)?),
+        "set_do_not_disturb" => ok(app()?.set_do_not_disturb(with!(On).on).await.map_err(err)?),
+        "ping" => ok(app()?.ping().await.map_err(err)?),
         "set_notify_decisions" => ok(app()?
             .set_notify_decisions(with!(On).on)
             .await

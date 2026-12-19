@@ -5,5 +5,7 @@
   "mail_opened": true,
   "screenshot": true,
   "via": "github",
-  "chat_opened": false
+  "chat_opened": false,
+  "shown": false,
+  "cancelled": false
 }

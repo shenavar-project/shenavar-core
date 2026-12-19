@@ -32,7 +32,8 @@
     "noted": false,
     "first_in": 485,
     "last_out": null,
-    "holiday": null
+    "holiday": null,
+    "late_absent": false
   },
   "punches": [
     {
@@ -79,7 +80,10 @@
     "women_days_per_period": 1,
     "sick_days_per_year": 3,
     "core_double": true,
-    "gap_free": 5
+    "gap_free": 5,
+    "hourly_leave_max": 240,
+    "late_entry_absent": true,
+    "gap_needs_leave": true
   },
   "system": {
     "presence": 420,

@@ -14,6 +14,14 @@ use serde::{Deserialize, Serialize};
 /// Bumped only on a breaking change (a major version).
 pub const DTO_VERSION: u32 = 1;
 
+/// The revision of the disclaimer both apps show before anything else (asked 1405/09/25: Shenavar
+/// is a tool to help; always check your punches on the system's own site; accept it or don't use
+/// Shenavar). Raise it when the text changes in substance: everyone accepts the new one.
+/// 2: merged with a co-worker's draft (voluntary, unofficial, only an aid; report with the flag), and
+/// «می‌پذیرم» after 10 seconds (1405/09/25, before any release shipped 1).
+/// 3: the user's own text, word for word, in five points (1405/09/28, before any release shipped 2).
+pub const DISCLAIMER_REVISION: u32 = 3;
+
 fn version() -> u32 {
     DTO_VERSION
 }
@@ -158,10 +166,23 @@ pub enum DayState {
     DailyLeave,
     Complete {
         breakdown: Breakdown,
+        /// What the balance counts for it instead of `breakdown` (asked 1405/09/25): on a past day
+        /// entered after the core start with no leave reaching the entry, the whole `required`,
+        /// while `PolicyBounds::late_entry_absent`. `None` otherwise and from an older core.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        counted: Option<Breakdown>,
     },
-    /// Excluded from totals; never guessed.
+    /// A punch without a pair, a leave that doesn't fit, or no punches; the missing punch is
+    /// never guessed.
     Incomplete {
         reason: IncompleteReason,
+        /// What the balance counts for it on a past day (asked 1405/09/25): a punch without a
+        /// pair counts only the pairs that close, with no core-hour penalty; a leave that doesn't
+        /// fit, the day without it; an entry after the core start with no leave reaching it, the
+        /// whole `required` (as `Complete::counted`). `None` today, on a day with no punches, and
+        /// from an older core.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        counted: Option<Breakdown>,
     },
     #[serde(other)]
     Unknown,
@@ -182,8 +203,37 @@ pub enum IssueKind {
     /// The same leave twice on one day (a submission the new system filed twice when it
     /// hiccuped). Counted once; one request can be withdrawn.
     DuplicateLeave,
+    /// The day's first entry is after the core start (10:00) with no hourly leave reaching it: it
+    /// needs a leave (asked 1405/09/25). `IssueDto::first_in` is the entry. While
+    /// `PolicyBounds::late_entry_absent`, a past such day counts the whole `required` until then
+    /// (`DayState::Complete::counted`).
+    LateEntry,
+    /// A break longer than `PolicyBounds::gap_free` within the floating hours with no hourly leave
+    /// over it: it needs a leave (asked 1405/09/25, while `PolicyBounds::gap_needs_leave`). Only a
+    /// warning; the gap is deducted either way. `IssueDto::gaps` are the breaks.
+    LongGap,
     #[serde(other)]
     Unknown,
+}
+
+impl IssueKind {
+    /// The figures stay wrong until the user acts: Shenavar's (the day counted only by its whole
+    /// pairs, the whole day, a leave or request left out) or the system's (a remote day it has no
+    /// punches for). The badges show a period with one of these in red; the rest (a long break,
+    /// deducted anyway; a leave filed twice, counted once; work on a day off; a request waiting)
+    /// cost nothing as they are, and the badge is yellow (asked 1405/09/25: "if it is the critical
+    /// issue, show it with red color notification, and if it doesn't show it with yellow").
+    pub fn critical(self) -> bool {
+        matches!(
+            self,
+            IssueKind::UnpairedPunch
+                | IssueKind::NoPunches
+                | IssueKind::LateEntry
+                | IssueKind::InvalidLeave
+                | IssueKind::RejectedRequest
+                | IssueKind::RemoteNotEntered
+        )
+    }
 }
 
 /// One calendar cell.
@@ -209,6 +259,10 @@ pub struct DaySummary {
     pub first_in: Option<Minutes>,
     #[serde(default)]
     pub last_out: Option<Minutes>,
+    /// The punches without a pair, oldest first (`rules::unpaired`): an entry here lacks its
+    /// exit, an exit its entry. Empty (and left out) on a day that pairs.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub unpaired: Vec<PunchDto>,
     /// What an official holiday is for («عاشورا»), on a day off the built-in list names
     /// (`domain::holidays`), a weekend included; `None` on other days, and on closures only the
     /// server knows.
@@ -219,16 +273,22 @@ pub struct DaySummary {
     /// other days, and from an older core (read as daily).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub leave: Option<LeaveKind>,
+    /// The balance counts the whole day (`state`'s `counted`) because the entry came after the
+    /// core start with no leave reaching it, until a leave is filed (`IssueKind::LateEntry`,
+    /// `PolicyBounds::late_entry_absent`, 1405/09/25). False from an older core.
+    #[serde(default)]
+    pub late_absent: bool,
 }
 
 /// Totals over a range of days (a Jalali month, or a pay period).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Totals {
-    /// Signed sum of complete days; positive = deficit.
+    /// Signed sum of the days counted (`counted_days`); positive = deficit.
     pub balance: Minutes,
     /// Hourly leave plus `daily_leave` per full-day leave.
     pub leave_used: Minutes,
-    /// Complete work days counted in `balance`.
+    /// Work days counted in `balance`: complete ones and, since 1405/09/25, past problem days
+    /// (`DayState::Incomplete` with `counted`).
     pub counted_days: u32,
     pub incomplete_days: u32,
     /// Counted days whose result is a deficit / overtime.
@@ -302,6 +362,19 @@ pub struct PolicyBounds {
     /// A gap between two pairs this long or shorter counts as presence (`Breakdown::bridged`).
     #[serde(default = "gap_free")]
     pub gap_free: Minutes,
+    /// The longest hourly leave; `0` = no cap. A longer one is warned of when sent.
+    #[serde(default = "hourly_leave_max")]
+    pub hourly_leave_max: Minutes,
+    /// A past day with a `LateEntry` counts the whole `required` until a leave is filed.
+    #[serde(default = "yes")]
+    pub late_entry_absent: bool,
+    /// A break longer than `gap_free` with no hourly leave over it is a `LongGap` issue.
+    #[serde(default = "yes")]
+    pub gap_needs_leave: bool,
+}
+
+fn hourly_leave_max() -> Minutes {
+    Minutes(4 * 60)
 }
 
 fn yes() -> bool {
@@ -346,6 +419,15 @@ pub struct RuleSetDto {
     /// A gap between two pairs this long or shorter counts as presence.
     #[serde(default = "gap_free")]
     pub gap_free: Minutes,
+    /// The longest hourly leave; `0` = no cap.
+    #[serde(default = "hourly_leave_max")]
+    pub hourly_leave_max: Minutes,
+    /// A past day with a `LateEntry` counts the whole `required` until a leave is filed.
+    #[serde(default = "yes")]
+    pub late_entry_absent: bool,
+    /// A break longer than `gap_free` with no hourly leave over it is a `LongGap` issue.
+    #[serde(default = "yes")]
+    pub gap_needs_leave: bool,
 }
 
 /// The rules in effect and `policy.toml`'s, so each changed one can show its default and go
@@ -469,6 +551,10 @@ pub struct TodayDto {
     /// What today's arrival and departure mean under the rules (late in core hours, …).
     #[serde(default)]
     pub notes: Vec<TimeNote>,
+    /// While `exit` is `Incomplete` for a punch without a pair: those punches, oldest first (as
+    /// `DaySummary::unpaired`), so Today names the missing side. Empty (and left out) otherwise.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub unpaired: Vec<PunchDto>,
 }
 
 /// A friendly remark on an arrival or departure time. Bounds come from the policy.
@@ -487,6 +573,12 @@ pub enum TimeNote {
     BeforeWindow { at: Minutes, count_from: Minutes },
     /// Left at `at`, after `count_until`: presence counts only until `count_until`.
     AfterWindow { at: Minutes, count_until: Minutes },
+    /// Arrived at `at`, after `core_start`, with no hourly leave reaching it: the day needs a
+    /// leave (`IssueKind::LateEntry`, asked 1405/09/25).
+    NeedsLeave { at: Minutes, core_start: Minutes },
+    /// Out from `start` to `end`, longer than `gap_free`, with no hourly leave over it: the break
+    /// needs a leave (`IssueKind::LongGap`, asked 1405/09/25). The first such break of the day.
+    LongGap { start: Minutes, end: Minutes },
     #[serde(other)]
     Unknown,
 }
@@ -499,6 +591,7 @@ impl TimeNote {
             TimeNote::BeforeFloat { .. }
                 | TimeNote::LateInCore { .. }
                 | TimeNote::BeforeWindow { .. }
+                | TimeNote::NeedsLeave { .. }
         )
     }
 }
@@ -519,6 +612,26 @@ pub struct IssueDto {
     pub leave_start: Option<Minutes>,
     #[serde(default)]
     pub leave_end: Option<Minutes>,
+    /// For an `UnpairedPunch`: the punches without a pair, oldest first (as
+    /// `DaySummary::unpaired`), so the issue says which side is missing.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub unpaired: Vec<PunchDto>,
+    /// For a `LongGap`: the breaks that need a leave, oldest first, each within the floating
+    /// hours (`rules::long_gaps`). Empty (and left out) otherwise.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub gaps: Vec<SpanDto>,
+    /// `kind.critical()`, for clients that only read JSON (the phone): red, else yellow. False
+    /// from an older core.
+    #[serde(default)]
+    pub critical: bool,
+}
+
+/// A stretch of a day, `start` to `end`: a break between two stays (out, back), or an hourly
+/// leave the simulator imagines.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SpanDto {
+    pub start: Minutes,
+    pub end: Minutes,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -873,6 +986,11 @@ pub struct StatusDto {
     /// `None` before the first, and from an older core.
     #[serde(default)]
     pub tour_seen: Option<String>,
+    /// The user accepted the current disclaimer (`DISCLAIMER_REVISION`, config
+    /// `disclaimer_accepted`). Until then the apps show only the disclaimer. False from an older
+    /// core.
+    #[serde(default)]
+    pub disclaimer_accepted: bool,
     /// On a colleague's birthday the greeting card opens by itself (config `birthday_popup`).
     /// On when absent, from an older core.
     #[serde(default = "yes")]
@@ -884,6 +1002,14 @@ pub struct StatusDto {
     /// the send dialog's switch starts there.
     #[serde(default)]
     pub remote_as_mission: bool,
+    /// Whether the system answered the last call that went to it (sign-in, sync, sending, `ping`):
+    /// false when it failed for the network (outside the office, no route, a certificate), `None`
+    /// before the first try and after signing out. The profile's dot (green, or empty).
+    #[serde(default)]
+    pub reachable: Option<bool>,
+    /// «مزاحم نشو» (config `do_not_disturb`): no notifications, and the profile's dot is red.
+    #[serde(default)]
+    pub do_not_disturb: bool,
 }
 
 fn eight() -> Minutes {
@@ -910,7 +1036,10 @@ fn quarter() -> u32 {
     15
 }
 
-/// One imagined day today, arriving at `arrival` and leaving at `departure` (the simulator).
+/// One imagined day today (the simulator): its stays, hourly leaves or a whole-day leave
+/// (`SimDayDto`), judged under the rules in effect as a work day that is over, so it carries what
+/// Problems would raise (`issues`, `gaps`) and what the balance would take (`DayState`'s `counted`).
+/// `arrival` and `departure` are the first stay's start and the last one's end.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SimulationDto {
     #[serde(default = "version")]
@@ -928,6 +1057,46 @@ pub struct SimulationDto {
     #[serde(default)]
     pub catch_up_after: Option<CatchUp>,
     pub policy: PolicyBounds,
+    /// What the day raises once it is over (`IssueKind::LateEntry`, `LongGap`, `UnpairedPunch`,
+    /// `InvalidLeave`), as Problems would list it; nothing for a whole-day leave. Since 1405/09/25:
+    /// the day is judged as if it were over, so `state`'s `counted` is what the balance would
+    /// take (a late day without a leave: the whole day, while `PolicyBounds::late_entry_absent`).
+    #[serde(default)]
+    pub issues: Vec<IssueKind>,
+    /// For a `LongGap`: the breaks that need a leave (`IssueDto::gaps`).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub gaps: Vec<SpanDto>,
+    /// The leave quota the day uses: its hourly leaves, or `daily_leave` for a daily leave.
+    #[serde(default)]
+    pub leave_used: Minutes,
+    /// An hourly leave is longer than `PolicyBounds::hourly_leave_max` (only warned of).
+    #[serde(default)]
+    pub leave_over_cap: bool,
+}
+
+/// A day the simulator imagines (asked 1405/09/25: "update simulator base on this configuration
+/// too … make it fully, add day-off, and other things too"): its stays (a break is the time between
+/// two), its hourly leaves, or a whole-day leave instead. Never stored, never sent.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SimDayDto {
+    /// In at `start`, out at `end` (`None`: still in, the last one only).
+    #[serde(default)]
+    pub stays: Vec<SimStayDto>,
+    /// Hourly leaves: from the floating start to the entry (morning), between two stays (mid-day),
+    /// or from the exit to the floating end (evening).
+    #[serde(default)]
+    pub leaves: Vec<SpanDto>,
+    /// A whole-day leave instead of the stays (`Daily`, `Sick`, `Women` or `Unpaid`).
+    #[serde(default)]
+    pub whole_day: Option<LeaveKind>,
+}
+
+/// One stay of `SimDayDto`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SimStayDto {
+    pub start: Minutes,
+    #[serde(default)]
+    pub end: Option<Minutes>,
 }
 
 /// The help screen: the rules in effect, and the required examples worked through them.
@@ -1064,6 +1233,12 @@ pub struct DiagnosticsDto {
     /// GitHub: the page was opened (the zip's folder too, to drag it in).
     #[serde(default)]
     pub chat_opened: bool,
+    /// Save: the file manager was opened at the saved zip.
+    #[serde(default)]
+    pub shown: bool,
+    /// Save: the save dialog was closed without saving; nothing was written.
+    #[serde(default)]
+    pub cancelled: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
@@ -1075,6 +1250,10 @@ pub enum ReportVia {
     /// attached only if the user wants).
     #[serde(rename = "github")]
     GitHub,
+    /// Saved where the user chooses, for them to send it however they like (asked 1405/09/25:
+    /// "instead of sending email, just say, where to save … so people send that"). The window's
+    /// choice since then; `Email` stays for older windows.
+    Save,
     #[serde(other)]
     Unknown,
 }
@@ -1197,6 +1376,9 @@ pub enum ImportCheck {
     WomenDayTaken,
     /// For a sick-leave request: the year's sick days would go past the rules' limit.
     SickDaysUsed,
+    /// For an hourly leave: longer than `PolicyBounds::hourly_leave_max` (asked 1405/09/25).
+    /// Only a warning; the system decides.
+    HourlyLeaveTooLong,
     #[serde(other)]
     #[default]
     Unknown,

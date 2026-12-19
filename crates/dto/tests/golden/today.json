@@ -64,6 +64,11 @@
     {
       "note": "overtime",
       "overtime": 65
+    },
+    {
+      "note": "long_gap",
+      "start": 720,
+      "end": 780
     }
   ]
 }

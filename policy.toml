@@ -44,6 +44,17 @@ count_until = "20:00"
 # is deducted in full, like any mid-day gap (no doubling). "0:00" = every gap is deducted.
 gap_free = "0:05"
 
+# The longest hourly leave (asked 1405/09/25). A longer one is warned of when sent, never refused. "0:00" = no cap.
+hourly_leave_max = "4:00"
+
+# An entry after core_start with no hourly leave reaching it needs a leave (asked 1405/09/25). On: until one is
+# filed, a past such day counts the whole `required`, as absent. false = it counts its hours.
+late_entry_absent = true
+
+# A break longer than gap_free within the floating hours, with no hourly leave over it, needs one
+# (asked 1405/09/25): a warning in Problems. Only that: the gap is deducted in full either way.
+gap_needs_leave = true
+
 # Warned of (never refused) when a request goes past them; the system's approval decides.
 women_days_per_period = 1   # «استعلاجی خانم ها», per period (Settings → شروع دوره)
 sick_days_per_year = 3      # «استعلاجی», per Jalali year

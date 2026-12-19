@@ -66,9 +66,15 @@ pub fn mismatches(days: &[DayDetailDto]) -> Vec<Mismatch> {
     days.iter()
         .filter_map(|d| {
             let ours = match d.day.state {
-                DayState::Complete { breakdown } => breakdown.result,
+                // The day's own figure: the system doesn't charge a late day as absent.
+                DayState::Complete { breakdown, .. } => breakdown.result,
                 // A whole-day leave's result is 0.
                 DayState::DailyLeave => Minutes::ZERO,
+                // A past problem day: what the balance counts for it, unless that is the whole day
+                // for a late entry, which is no figure of the day's own.
+                DayState::Incomplete {
+                    counted: Some(b), ..
+                } if !d.day.late_absent => b.result,
                 _ => return None,
             };
             let s = d.system?;
@@ -502,7 +508,72 @@ fn percent(s: &str) -> String {
     out
 }
 
-/// Prepares the report and hands it to the mail client, or opens a new GitHub issue.
+/// The name a save dialog offers for the report: `shenavar-report-<Jalali date>-<hhmm>.zip`, as
+/// [`prepare`] names it.
+pub fn file_name(app: &AppCore) -> String {
+    let (today, now) = app.now();
+    format!(
+        "shenavar-report-{}-{:02}{:02}.zip",
+        jalali(today.jalali()).replace('/', ""),
+        now.0 / 60,
+        now.0 % 60
+    )
+}
+
+/// Prepares the report and saves it at `dest` (a save dialog's answer), then shows it in the file
+/// manager: the user sends it themselves, by mail, a messenger or anything else. `to` is the
+/// address to send it to, when this build has one.
+pub async fn save(
+    app: &AppCore,
+    log_dir: &Path,
+    extra: Extra,
+    dest: &Path,
+) -> Result<DiagnosticsDto> {
+    let mut saved = save_quietly(app, log_dir, extra, dest).await?;
+    let shown_at = dest.to_path_buf();
+    saved.shown = tokio::task::spawn_blocking(move || reveal(&shown_at))
+        .await
+        .unwrap_or(false);
+    Ok(saved)
+}
+
+/// [`save`] without opening the file manager.
+pub async fn save_quietly(
+    app: &AppCore,
+    log_dir: &Path,
+    extra: Extra,
+    dest: &Path,
+) -> Result<DiagnosticsDto> {
+    let config = app.config().await;
+    let screenshot = extra.screenshot.is_some();
+    // Made beside the logs, then moved: a file already in the chosen folder with the made name
+    // is never overwritten on the way.
+    let draft = log_dir.with_file_name("report-draft");
+    let report = prepare(app, &draft, log_dir, &extra).await?;
+    if let Some(parent) = dest.parent() {
+        std::fs::create_dir_all(parent).map_err(io)?;
+    }
+    if std::fs::rename(&report.zip, dest).is_err() {
+        // Another disk: copy, then drop the draft.
+        std::fs::copy(&report.zip, dest).map_err(io)?;
+        let _ = std::fs::remove_file(&report.zip);
+    }
+    let _ = std::fs::remove_dir(&draft);
+    Ok(DiagnosticsDto {
+        version: dto::DTO_VERSION,
+        path: dest.display().to_string(),
+        to: config.diagnostics_email,
+        mail_opened: false,
+        screenshot,
+        via: ReportVia::Save,
+        chat_opened: false,
+        shown: false,
+        cancelled: false,
+    })
+}
+
+/// Prepares the report and hands it to the mail client, or opens a new GitHub issue. (`Save` has
+/// a place to go: [`save`].)
 pub async fn send(
     app: &AppCore,
     log_dir: &Path,
@@ -532,6 +603,8 @@ pub async fn send(
         screenshot,
         via,
         chat_opened,
+        shown: false,
+        cancelled: false,
     })
 }
 
@@ -613,8 +686,10 @@ mod tests {
                 noted: false,
                 first_in: None,
                 last_out: None,
+                unpaired: Vec::new(),
                 holiday: None,
                 leave: Some(dto::LeaveKind::Women),
+                late_absent: false,
             },
             punches: Vec::new(),
             leaves: Vec::new(),
@@ -637,6 +712,7 @@ mod tests {
                 25,
                 DayState::Incomplete {
                     reason: dto::IncompleteReason::UnpairedPunch,
+                    counted: None,
                 },
                 540,
             ),

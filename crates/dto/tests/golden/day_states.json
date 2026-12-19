@@ -14,5 +14,48 @@
   {
     "state": "incomplete",
     "reason": "no_punches"
+  },
+  {
+    "state": "incomplete",
+    "reason": "unpaired_punch",
+    "counted": {
+      "presence": 420,
+      "leave": 120,
+      "late": 0,
+      "early": 0,
+      "worked": 540,
+      "result": 0,
+      "outside": 0,
+      "bridged": 4,
+      "doubled": 0,
+      "deficit": 0
+    }
+  },
+  {
+    "state": "complete",
+    "breakdown": {
+      "presence": 420,
+      "leave": 120,
+      "late": 0,
+      "early": 0,
+      "worked": 540,
+      "result": 0,
+      "outside": 0,
+      "bridged": 4,
+      "doubled": 0,
+      "deficit": 0
+    },
+    "counted": {
+      "presence": 420,
+      "leave": 120,
+      "late": 0,
+      "early": 0,
+      "worked": 540,
+      "result": 0,
+      "outside": 0,
+      "bridged": 4,
+      "doubled": 0,
+      "deficit": 0
+    }
   }
 ]

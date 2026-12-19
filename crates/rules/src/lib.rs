@@ -54,7 +54,9 @@ pub enum IncompleteReason {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DayOutcome {
     Complete(DayBreakdown),
-    /// Excluded from totals and surfaced as an issue.
+    /// Surfaced as an issue. A past one counts in the balance with what it does have
+    /// (`count_problem_day`, `DayEval::counted`), except `NoPunches` (an absent day is
+    /// `evaluate_month`'s).
     Incomplete(IncompleteReason),
 }
 
@@ -67,10 +69,61 @@ pub fn compute_day(policy: &Policy, punches: &[Punch], leaves: &[HourlyLeave]) -
         Ok(pairs) => pairs,
         Err(reason) => return DayOutcome::Incomplete(reason),
     };
-    let (pairs, outside) = clamp(&raw, policy.count_from, policy.count_until);
+    match breakdown(policy, &raw, leaves, Count::Whole) {
+        Ok(b) => DayOutcome::Complete(b),
+        Err(reason) => DayOutcome::Incomplete(reason),
+    }
+}
+
+/// What the balance counts for a day with a problem (asked 1405/09/25: "count the days that have
+/// problems too"), from what the day does have; `None` with no punch at all (`NoPunches` is
+/// `evaluate_month`'s, as an absent day).
+///
+/// - A punch that doesn't pair (`UnpairedPunch`): only the pairs that close count (`unpaired`'s
+///   walk), through the window and the gap rule. The punch without a pair adds nothing, and no
+///   core-hour penalty is charged (`L`, `E`, `doubled`): it would depend on where the missing
+///   punch is, which is never guessed. With no pair at all the whole day is owed.
+/// - An hourly leave that doesn't fit (`InvalidLeave`): the day's own formula with only the leaves
+///   that fit; one the rules can't place counts nothing.
+///
+/// A day that has no problem gets its own figure (`compute_day`'s).
+pub fn count_problem_day(
+    policy: &Policy,
+    punches: &[Punch],
+    leaves: &[HourlyLeave],
+) -> Option<DayBreakdown> {
+    let (raw, count) = match pair_punches(punches) {
+        Ok(pairs) => (pairs, Count::Fitting),
+        Err(IncompleteReason::NoPunches) => return None,
+        Err(_) => (closed_pairs(punches).0, Count::Pairs),
+    };
+    breakdown(policy, &raw, leaves, count).ok()
+}
+
+/// How `breakdown` treats a day.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Count {
+    /// A day that pairs: every rule; a leave that doesn't fit makes it `InvalidLeave`.
+    Whole,
+    /// A day that pairs but has a leave that doesn't fit: every rule, that leave left out.
+    Fitting,
+    /// Only the pairs that closed: no core-hour penalty, leaves that don't fit left out.
+    Pairs,
+}
+
+/// The day's terms from its presence intervals (sorted, disjoint) and hourly leaves.
+fn breakdown(
+    policy: &Policy,
+    raw: &[(Minutes, Minutes)],
+    leaves: &[HourlyLeave],
+    count: Count,
+) -> Result<DayBreakdown, IncompleteReason> {
+    let strict = count == Count::Whole;
+    let (pairs, outside) = clamp(raw, policy.count_from, policy.count_until);
     if pairs.is_empty() {
-        // Every punch was outside the window: as if there were none, the whole day is owed.
-        return DayOutcome::Complete(DayBreakdown {
+        // Every punch was outside the window (or nothing closed): as if there were none, the
+        // whole day is owed.
+        return Ok(DayBreakdown {
             presence: Minutes::ZERO,
             leave: Minutes::ZERO,
             late: Minutes::ZERO,
@@ -109,7 +162,10 @@ pub fn compute_day(policy: &Policy, punches: &[Punch], leaves: &[HourlyLeave]) -
     let mut mid_day = Vec::new();
     for l in &leaves {
         if l.start >= l.end {
-            return DayOutcome::Incomplete(IncompleteReason::InvalidLeave);
+            if strict {
+                return Err(IncompleteReason::InvalidLeave);
+            }
+            continue;
         }
         let morning = l.start == policy.float_start && l.end == first_in;
         let evening =
@@ -122,8 +178,8 @@ pub fn compute_day(policy: &Policy, punches: &[Punch], leaves: &[HourlyLeave]) -
             leave += l.end - l.start;
         } else if l.start >= first_in && l.end <= last_out {
             mid_day.push((l.start, l.end));
-        } else {
-            return DayOutcome::Incomplete(IncompleteReason::InvalidLeave);
+        } else if strict {
+            return Err(IncompleteReason::InvalidLeave);
         }
     }
     leave += gap_cover(&pairs, &mid_day);
@@ -132,11 +188,13 @@ pub fn compute_day(policy: &Policy, punches: &[Punch], leaves: &[HourlyLeave]) -
     // Passing the fixed hours: in after core start, or out before core end (a morning or
     // evening leave extends the presence past them, so a booked leave doesn't trigger it).
     let passed_fixed = presence_start > policy.core_start || presence_end < policy.core_end;
-    let doubled_shortage = policy.fixed_shortage_double && passed_fixed;
+    // Only the pairs that closed: where the missing punch would be decides any penalty.
+    let penalties = count != Count::Pairs;
+    let doubled_shortage = penalties && policy.fixed_shortage_double && passed_fixed;
     // Off, the time missed in core hours is simply not present, like any other gap. When the
     // whole shortage doubles instead, `L`/`E` stay 0 and `doubled` carries that penalty, so
     // `required - worked + doubled` still adds up.
-    let (late, early) = if policy.core_double && !doubled_shortage {
+    let (late, early) = if penalties && policy.core_double && !doubled_shortage {
         (
             (presence_start - policy.core_start).max(Minutes::ZERO),
             (policy.core_end - presence_end).max(Minutes::ZERO),
@@ -162,7 +220,7 @@ pub fn compute_day(policy: &Policy, punches: &[Punch], leaves: &[HourlyLeave]) -
     } else {
         Minutes::ZERO
     };
-    DayOutcome::Complete(DayBreakdown {
+    Ok(DayBreakdown {
         presence,
         leave,
         late,
@@ -360,6 +418,125 @@ fn pair_plain(punches: Vec<Punch>) -> Result<Vec<(Minutes, Minutes)>, Incomplete
         return Err(IncompleteReason::UnpairedPunch);
     }
     Ok(intervals)
+}
+
+/// The breaks of a day that need a leave (asked 1405/09/25: "even if we had more than 5 minute
+/// breaks, we should submit a day-off"): each gap between two stays, within the floating hours
+/// (`float_start..float_end`, so coming back in the evening for overtime is no break) and the
+/// counting window, whose longest stretch not covered by an hourly leave (not rejected) is longer
+/// than `gap_free`. Oldest first, each as the gap's part within the floating hours.
+///
+/// Only a day whose punches pair, or whose one punch without a pair is its last entry (today,
+/// back from a break; a past day whose last exit is missing): elsewhere a punch without a pair
+/// leaves where the break was unknown, and it is never guessed.
+pub fn long_gaps(
+    policy: &Policy,
+    punches: &[Punch],
+    leaves: &[HourlyLeave],
+) -> Vec<(Minutes, Minutes)> {
+    let raw = match pair_punches(punches) {
+        Ok(pairs) => pairs,
+        Err(IncompleteReason::UnpairedPunch) => {
+            // Back from a break and still in: the stays before it, and the open entry.
+            let Some(open) = open_entry(punches) else {
+                return Vec::new();
+            };
+            let rest: Vec<Punch> = punches.iter().copied().filter(|p| *p != open).collect();
+            let mut pairs = match pair_punches(&rest) {
+                Ok(pairs) => pairs,
+                Err(_) => return Vec::new(),
+            };
+            if pairs.last().is_some_and(|&(_, out)| out >= open.at) {
+                return Vec::new();
+            }
+            pairs.push((open.at, open.at));
+            pairs
+        }
+        Err(_) => return Vec::new(),
+    };
+    // The stays the window keeps (an open entry is a stay of no length yet).
+    let stays: Vec<(Minutes, Minutes)> = raw
+        .iter()
+        .map(|&(i, o)| (i.max(policy.count_from), o.min(policy.count_until)))
+        .filter(|&(i, o)| i < o || (i == o && i > policy.count_from && i < policy.count_until))
+        .collect();
+    let covers: Vec<(Minutes, Minutes)> = leaves
+        .iter()
+        .filter(|l| l.status != ApprovalStatus::Rejected && l.start < l.end)
+        .map(|l| (l.start, l.end))
+        .collect();
+    stays
+        .windows(2)
+        .filter_map(|w| {
+            let (start, end) = (w[0].1.max(policy.float_start), w[1].0.min(policy.float_end));
+            (end - start > policy.gap_free && uncovered(start, end, &covers) > policy.gap_free)
+                .then_some((start, end))
+        })
+        .collect()
+}
+
+/// The longest stretch of `start..end` that none of `covers` covers.
+fn uncovered(start: Minutes, end: Minutes, covers: &[(Minutes, Minutes)]) -> Minutes {
+    let mut parts: Vec<(Minutes, Minutes)> = covers
+        .iter()
+        .map(|&(s, e)| (s.max(start), e.min(end)))
+        .filter(|(s, e)| s < e)
+        .collect();
+    parts.sort();
+    let (mut longest, mut at) = (Minutes::ZERO, start);
+    for (s, e) in parts {
+        longest = longest.max(s - at);
+        at = at.max(e);
+    }
+    longest.max(end - at)
+}
+
+/// The punches without a pair (rejected ones left out), oldest first: walking them `in_order`,
+/// each Out closes the latest open In; an Out with nothing open lacks its entry, an In never
+/// closed lacks its exit. Missions pair on their own, and only the punches outside them are
+/// looked at, as `pair_punches` does. Empty exactly when the day pairs (asked 1405/09/25: say
+/// «ورود ثبت نشده» or «خروج ثبت نشده», not «ورود یا خروج»).
+pub fn unpaired(punches: &[Punch]) -> Vec<Punch> {
+    match pair_punches(punches) {
+        Ok(_) | Err(IncompleteReason::NoPunches) => Vec::new(),
+        Err(_) => closed_pairs(punches).1,
+    }
+}
+
+/// The presence of the pairs that close (their union) and the punches left without a pair, for a
+/// day that doesn't pair (`unpaired`, `count_problem_day`).
+fn closed_pairs(punches: &[Punch]) -> (Vec<(Minutes, Minutes)>, Vec<Punch>) {
+    let live = punches
+        .iter()
+        .filter(|p| p.status != ApprovalStatus::Rejected);
+    let (missions, others): (Vec<Punch>, Vec<Punch>) =
+        live.partition(|p| p.source == PunchSource::Mission);
+    let (covered, mut left) = latest_first(&missions);
+    let inside = |p: &Punch| covered.iter().any(|&(a, b)| (a..=b).contains(&p.at));
+    let others: Vec<Punch> = others.into_iter().filter(|p| !inside(p)).collect();
+    let (own, own_left) = latest_first(&others);
+    left.extend(own_left);
+    left.sort_by_key(|p| p.at);
+    (union(covered.into_iter().chain(own)), left)
+}
+
+/// Pairs each Out with the latest open In (`in_order`): the closed pairs' union, and what is left.
+fn latest_first(punches: &[Punch]) -> (Vec<(Minutes, Minutes)>, Vec<Punch>) {
+    let mut open: Vec<Punch> = Vec::new();
+    let mut pairs: Vec<(Minutes, Minutes)> = Vec::new();
+    let mut left: Vec<Punch> = Vec::new();
+    for p in in_order(punches) {
+        match p.kind {
+            PunchKind::In => open.push(p),
+            PunchKind::Out => match open.pop() {
+                Some(entry) => pairs.push((entry.at, p.at)),
+                None => left.push(p),
+            },
+        }
+    }
+    left.extend(open);
+    left.sort_by_key(|p| p.at);
+    (union(pairs.into_iter()), left)
 }
 
 /// Earliest clock time to punch out with zero deficit, while the last punch is an open In.

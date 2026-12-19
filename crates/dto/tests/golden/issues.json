@@ -16,7 +16,50 @@
       "first_in": 490,
       "last_out": null,
       "leave_start": null,
-      "leave_end": null
+      "leave_end": null,
+      "unpaired": [
+        {
+          "at": 490,
+          "kind": "in",
+          "status": "approved",
+          "source": "device"
+        }
+      ],
+      "critical": true
+    },
+    {
+      "date": "2026-10-04",
+      "jalali": {
+        "year": 1405,
+        "month": 7,
+        "day": 12
+      },
+      "kind": "late_entry",
+      "first_in": 625,
+      "last_out": 1020,
+      "leave_start": null,
+      "leave_end": null,
+      "critical": true
+    },
+    {
+      "date": "2026-10-04",
+      "jalali": {
+        "year": 1405,
+        "month": 7,
+        "day": 12
+      },
+      "kind": "long_gap",
+      "first_in": 480,
+      "last_out": 1050,
+      "leave_start": null,
+      "leave_end": null,
+      "gaps": [
+        {
+          "start": 720,
+          "end": 780
+        }
+      ],
+      "critical": false
     },
     {
       "date": "2026-10-04",
@@ -29,7 +72,8 @@
       "first_in": 510,
       "last_out": 1095,
       "leave_start": 900,
-      "leave_end": 1020
+      "leave_end": 1020,
+      "critical": true
     }
   ],
   "policy": {
@@ -46,6 +90,9 @@
     "women_days_per_period": 1,
     "sick_days_per_year": 3,
     "core_double": true,
-    "gap_free": 5
+    "gap_free": 5,
+    "hourly_leave_max": 240,
+    "late_entry_absent": true,
+    "gap_needs_leave": true
   }
 }

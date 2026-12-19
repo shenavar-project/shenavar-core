@@ -172,7 +172,8 @@ fn stats_average_entry_and_exit_and_total_worked() {
     let month = DateRange::jalali_month(1405, 7).unwrap();
     let summary = evaluate_month(&Policy::default(), month, &punches, &[], mehr(19), &[], &[]);
     let s = io::stats(&summary, &punches);
-    assert_eq!(s.counted_days, 2);
+    // The 6th is still a problem, and counts what it has: no whole pair, so the whole day.
+    assert_eq!(s.counted_days, 3);
     assert_eq!(s.incomplete_days, 1, "the 6th");
     // The other past work days have nothing, and none is known to the cache: no data, not
     // a deficit, and in no total.
@@ -189,9 +190,9 @@ fn stats_average_entry_and_exit_and_total_worked() {
     assert_eq!(s.in_days, 2);
     assert_eq!(s.avg_out, Some(Minutes::hm(17, 30)));
     assert_eq!(s.worked, Minutes::hm(9, 0) + Minutes::hm(8, 29));
-    assert_eq!(s.deficit, Minutes::hm(0, 31));
+    assert_eq!(s.deficit, Minutes::hm(0, 31) + Minutes::hm(9, 0));
     assert_eq!(s.overtime, Minutes::ZERO);
-    assert_eq!(s.balance, Minutes::hm(0, 31));
+    assert_eq!(s.balance, Minutes::hm(9, 31));
 }
 
 /// A pay-period title (with `/` and over 31 characters) goes in the summary, not a sheet name,
@@ -443,6 +444,14 @@ fn the_days_sheet_has_real_dates_times_and_leave() {
     // Two pairs: first in, last out, and every punch in the note.
     assert_eq!((mins(10, 4), mins(10, 5), mins(10, 8)), (480, 1050, 30));
     assert!(cell(10, 11).to_string().contains("ورود 13:00"));
+    // Its hour out at noon has no leave over it: the note says it needs one (1405/09/25).
+    assert!(
+        cell(10, 11)
+            .to_string()
+            .contains("بیرون رفتن بی‌مرخصی: مرخصی ساعتی می‌خواهد"),
+        "{}",
+        cell(10, 11)
+    );
     // A day off is named, here a holiday on a Thursday.
     assert!(
         cell(22, 11).to_string().contains("شهادت حضرت فاطمه"),

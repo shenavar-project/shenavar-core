@@ -206,7 +206,7 @@ async fn a_synced_workday_with_no_punches_costs_the_day() {
     app.login("missing", "demo").await.unwrap();
     let month = app.month(1405, 7).await.unwrap();
     let d = day_15(&month);
-    let dto::DayState::Complete { breakdown } = d.state else {
+    let dto::DayState::Complete { breakdown, .. } = d.state else {
         panic!("{d:?}")
     };
     assert_eq!(breakdown.worked, Minutes::ZERO);
@@ -417,6 +417,38 @@ async fn report_works_before_login_and_carries_the_screenshot() {
     assert!(summary.contains("login does nothing"));
 }
 
+/// «ذخیره…» (1405/09/25): the report lands where the save dialog said, and nothing is left behind.
+#[tokio::test]
+async fn a_report_is_saved_where_the_user_chose() {
+    let dir = tempfile::tempdir().unwrap();
+    let app = core(&dir, "http://127.0.0.1:9").await;
+    let logs = dir.path().join("data").join("logs");
+    let dest = dir.path().join("chosen").join("my report.zip");
+    let name = app_core::diagnostics::file_name(&app);
+    assert!(
+        name.starts_with("shenavar-report-") && name.ends_with(".zip"),
+        "{name}"
+    );
+    let saved = app_core::diagnostics::save_quietly(
+        &app,
+        &logs,
+        app_core::diagnostics::Extra {
+            note: "the badge stays red".into(),
+            ..Default::default()
+        },
+        &dest,
+    )
+    .await
+    .unwrap();
+    assert_eq!(saved.via, dto::ReportVia::Save);
+    assert_eq!(saved.path, dest.display().to_string());
+    assert!(!saved.cancelled);
+    let mut zip = zip::ZipArchive::new(std::fs::File::open(&dest).unwrap()).unwrap();
+    assert!(zip.by_name("summary.txt").is_ok());
+    // The draft folder beside the logs is gone.
+    assert!(!dir.path().join("data").join("report-draft").exists());
+}
+
 /// Today before the device punch reaches the server: the typed arrival gives the exit time,
 /// stays local, and goes with a full logout.
 #[tokio::test]
@@ -558,7 +590,7 @@ async fn remote_days_are_noted_and_listed_until_entered() {
         .unwrap();
     assert!(d.day.noted && d.can_note);
     assert!(
-        matches!(d.day.state, dto::DayState::Complete { breakdown } if breakdown.result == Minutes::ZERO)
+        matches!(d.day.state, dto::DayState::Complete { breakdown, .. } if breakdown.result == Minutes::ZERO)
     );
     let todo = app.remote_not_entered().await.unwrap();
     assert_eq!(todo.len(), 1);
@@ -910,7 +942,11 @@ async fn periods_follow_the_start_day_setting() {
         .iter()
         .filter(|d| before_today.contains(d.date))
         .filter_map(|d| match d.state {
-            dto::DayState::Complete { breakdown } => Some(breakdown.result),
+            // The late-comer's days after 10:00 count whole until a leave is filed (1405/09/25).
+            dto::DayState::Complete {
+                counted: Some(b), ..
+            } => Some(b.result),
+            dto::DayState::Complete { breakdown, .. } => Some(breakdown.result),
             _ => None,
         })
         .sum();
@@ -1315,4 +1351,51 @@ async fn a_build_without_a_default_server_starts_and_answers() {
     assert!(!status.logged_in);
     assert!(app.today().await.is_ok());
     assert!(app.login("punctual", "demo").await.is_err());
+}
+
+/// The profile's dot (1405/09/28): `reachable` follows the last call that went to the system,
+/// `ping` included, and is forgotten at logout; «مزاحم نشو» is a saved switch.
+#[tokio::test]
+async fn reachable_follows_the_last_call_and_do_not_disturb_is_kept() {
+    let dir = tempfile::tempdir().unwrap();
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = format!("http://{}", listener.local_addr().unwrap());
+    let (stop, stopped) = tokio::sync::oneshot::channel::<()>();
+    let server = tokio::spawn(async move {
+        axum::serve(listener, sim_router(SimConfig::default()))
+            .with_graceful_shutdown(async {
+                let _ = stopped.await;
+            })
+            .await
+            .unwrap()
+    });
+    let app = core(&dir, &base).await;
+    assert_eq!(app.status().await.unwrap().reachable, None, "not tried yet");
+    app.login("punctual", "demo").await.unwrap();
+    assert_eq!(app.status().await.unwrap().reachable, Some(true));
+    assert_eq!(app.ping().await.unwrap().reachable, Some(true));
+
+    // The system goes away (outside the office): the ping says so, and so does a sync.
+    stop.send(()).unwrap();
+    tokio::time::timeout(std::time::Duration::from_secs(10), server)
+        .await
+        .expect("the mock stops")
+        .unwrap();
+    assert_eq!(app.ping().await.unwrap().reachable, Some(false));
+    assert!(app.sync().await.is_err());
+    assert_eq!(app.status().await.unwrap().reachable, Some(false));
+
+    // «مزاحم نشو»: off at first, saved on and off.
+    assert!(!app.status().await.unwrap().do_not_disturb);
+    assert!(app.set_do_not_disturb(true).await.unwrap().do_not_disturb);
+    let config = std::fs::read_to_string(dir.path().join("config.toml")).unwrap();
+    assert!(config.contains("do_not_disturb = true"), "{config}");
+    assert!(!app.set_do_not_disturb(false).await.unwrap().do_not_disturb);
+
+    app.logout().await.unwrap();
+    assert_eq!(
+        app.status().await.unwrap().reachable,
+        None,
+        "forgotten at logout"
+    );
 }

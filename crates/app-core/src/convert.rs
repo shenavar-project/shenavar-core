@@ -96,10 +96,23 @@ pub fn day_state(s: &DayStatus) -> dto::DayState {
         DayStatus::DailyLeave => dto::DayState::DailyLeave,
         DayStatus::Done(DayOutcome::Complete(b)) => dto::DayState::Complete {
             breakdown: breakdown(b),
+            counted: None,
         },
-        DayStatus::Done(DayOutcome::Incomplete(r)) => {
-            dto::DayState::Incomplete { reason: reason(*r) }
-        }
+        DayStatus::Done(DayOutcome::Incomplete(r)) => dto::DayState::Incomplete {
+            reason: reason(*r),
+            counted: None,
+        },
+    }
+}
+
+/// A day of `evaluate_month` as the screens get it: its state, and on a past problem day (an
+/// incomplete one, or one entered after the core start) what the balance counted for it.
+pub fn day_eval_state(e: &rules::DayEval) -> dto::DayState {
+    let counted = e.counted.as_ref().map(breakdown);
+    match day_state(&e.status) {
+        dto::DayState::Incomplete { reason, .. } => dto::DayState::Incomplete { reason, counted },
+        dto::DayState::Complete { breakdown, .. } => dto::DayState::Complete { breakdown, counted },
+        other => other,
     }
 }
 
@@ -254,6 +267,8 @@ pub fn issue_kind(k: IssueKind) -> dto::IssueKind {
         IssueKind::PendingRequest => dto::IssueKind::PendingRequest,
         IssueKind::RejectedRequest => dto::IssueKind::RejectedRequest,
         IssueKind::DuplicateLeave => dto::IssueKind::DuplicateLeave,
+        IssueKind::LateEntry => dto::IssueKind::LateEntry,
+        IssueKind::LongGap => dto::IssueKind::LongGap,
     }
 }
 
@@ -276,6 +291,9 @@ pub fn rule_set(p: &rules::Policy) -> dto::RuleSetDto {
         women_days_per_period: p.women_days_per_period,
         sick_days_per_year: p.sick_days_per_year,
         gap_free: p.gap_free,
+        hourly_leave_max: p.hourly_leave_max,
+        late_entry_absent: p.late_entry_absent,
+        gap_needs_leave: p.gap_needs_leave,
     }
 }
 
@@ -298,6 +316,9 @@ pub fn with_rule_set(base: &rules::Policy, r: &dto::RuleSetDto) -> rules::Policy
         women_days_per_period: r.women_days_per_period,
         sick_days_per_year: r.sick_days_per_year,
         gap_free: r.gap_free,
+        hourly_leave_max: r.hourly_leave_max,
+        late_entry_absent: r.late_entry_absent,
+        gap_needs_leave: r.gap_needs_leave,
         ..base.clone()
     }
 }
@@ -318,5 +339,8 @@ pub fn policy(p: &rules::Policy) -> dto::PolicyBounds {
         women_days_per_period: p.women_days_per_period,
         sick_days_per_year: p.sick_days_per_year,
         gap_free: p.gap_free,
+        hourly_leave_max: p.hourly_leave_max,
+        late_entry_absent: p.late_entry_absent,
+        gap_needs_leave: p.gap_needs_leave,
     }
 }

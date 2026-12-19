@@ -47,6 +47,7 @@ fn day() -> DaySummary {
         kind: DayKind::Work,
         state: DayState::Complete {
             breakdown: breakdown(),
+            counted: None,
         },
         is_today: false,
         provisional: true,
@@ -54,8 +55,10 @@ fn day() -> DaySummary {
         noted: false,
         first_in: Some(Minutes::hm(8, 5)),
         last_out: None,
+        unpaired: Vec::new(),
         holiday: None,
         leave: None,
+        late_absent: false,
     }
 }
 
@@ -116,6 +119,9 @@ fn policy() -> PolicyBounds {
         sick_days_per_year: 3,
         core_double: true,
         gap_free: Minutes(5),
+        hourly_leave_max: Minutes::hm(4, 0),
+        late_entry_absent: true,
+        gap_needs_leave: true,
     }
 }
 
@@ -207,7 +213,12 @@ fn today() {
                 TimeNote::Overtime {
                     overtime: Minutes::hm(1, 5),
                 },
+                TimeNote::LongGap {
+                    start: Minutes::hm(12, 0),
+                    end: Minutes::hm(13, 0),
+                },
             ],
+            unpaired: vec![],
         },
     );
 }
@@ -246,6 +257,16 @@ fn day_states() {
             DayState::DailyLeave,
             DayState::Incomplete {
                 reason: IncompleteReason::NoPunches,
+                counted: None,
+            },
+            DayState::Incomplete {
+                reason: IncompleteReason::UnpairedPunch,
+                counted: Some(breakdown()),
+            },
+            // Entered after the core start: its own figure, and the whole day in the balance.
+            DayState::Complete {
+                breakdown: breakdown(),
+                counted: Some(breakdown()),
             },
         ],
     );
@@ -269,6 +290,41 @@ fn issues() {
                     last_out: None,
                     leave_start: None,
                     leave_end: None,
+                    unpaired: vec![PunchDto {
+                        at: Minutes::hm(8, 10),
+                        kind: PunchKind::In,
+                        status: Approval::Approved,
+                        source: PunchSource::Device,
+                    }],
+                    gaps: Vec::new(),
+                    critical: true,
+                },
+                IssueDto {
+                    date: d,
+                    jalali: d.jalali(),
+                    kind: IssueKind::LateEntry,
+                    first_in: Some(Minutes::hm(10, 25)),
+                    last_out: Some(Minutes::hm(17, 0)),
+                    leave_start: None,
+                    leave_end: None,
+                    unpaired: Vec::new(),
+                    gaps: Vec::new(),
+                    critical: true,
+                },
+                IssueDto {
+                    date: d,
+                    jalali: d.jalali(),
+                    kind: IssueKind::LongGap,
+                    first_in: Some(Minutes::hm(8, 0)),
+                    last_out: Some(Minutes::hm(17, 30)),
+                    leave_start: None,
+                    leave_end: None,
+                    unpaired: Vec::new(),
+                    gaps: vec![dto::SpanDto {
+                        start: Minutes::hm(12, 0),
+                        end: Minutes::hm(13, 0),
+                    }],
+                    critical: false,
                 },
                 IssueDto {
                     date: d,
@@ -278,6 +334,9 @@ fn issues() {
                     last_out: Some(Minutes::hm(18, 15)),
                     leave_start: Some(Minutes::hm(15, 0)),
                     leave_end: Some(Minutes::hm(17, 0)),
+                    unpaired: Vec::new(),
+                    gaps: Vec::new(),
+                    critical: true,
                 },
             ],
         },
@@ -483,12 +542,15 @@ fn status() {
             policy: Some(policy()),
             women_day: true,
             notify_women_day: true,
+            disclaimer_accepted: true,
             women_day_remind_days: 3,
             utc_offset_minutes: Some(210),
             tour_seen: Some("0.4.0".into()),
             birthday_popup: true,
             can_mission: true,
             remote_as_mission: false,
+            reachable: Some(true),
+            do_not_disturb: false,
         },
     );
 }
@@ -551,6 +613,7 @@ fn request_preview() {
                 date: d,
                 state: DayState::Complete {
                     breakdown: breakdown(),
+                    counted: None,
                 },
             }],
             checks: vec![ImportCheck::Ok, ImportCheck::Approved],
@@ -568,6 +631,7 @@ fn simulation() {
             departure: Minutes::hm(17, 0),
             state: DayState::Complete {
                 breakdown: breakdown(),
+                counted: None,
             },
             earliest_exit: Some(Minutes::hm(19, 40)),
             balance_before: Minutes::hm(3, 45),
@@ -578,6 +642,13 @@ fn simulation() {
                 reachable: true,
             }),
             policy: policy(),
+            issues: vec![IssueKind::LateEntry, IssueKind::LongGap],
+            gaps: vec![dto::SpanDto {
+                start: Minutes::hm(12, 0),
+                end: Minutes::hm(13, 0),
+            }],
+            leave_used: Minutes::hm(1, 0),
+            leave_over_cap: false,
         },
     );
 }
@@ -598,6 +669,7 @@ fn help() {
                 }),
                 state: DayState::Complete {
                     breakdown: breakdown(),
+                    counted: None,
                 },
             }],
         },
@@ -639,6 +711,8 @@ fn error_and_diagnostics() {
             screenshot: true,
             via: ReportVia::GitHub,
             chat_opened: false,
+            shown: false,
+            cancelled: false,
         },
     );
     check(
@@ -781,4 +855,29 @@ fn error_and_diagnostics() {
             text: "ورود ۰۸:۱۲ یادداشت شد. ساعت رفتن بدون کسری: ۱۷:۱۲".into(),
         },
     );
+}
+
+/// Red or yellow (1405/09/25): the kinds that leave a figure wrong until the user acts.
+#[test]
+fn which_issues_are_critical() {
+    use IssueKind::*;
+    for k in [
+        UnpairedPunch,
+        NoPunches,
+        LateEntry,
+        InvalidLeave,
+        RejectedRequest,
+        RemoteNotEntered,
+    ] {
+        assert!(k.critical(), "{k:?}");
+    }
+    for k in [
+        LongGap,
+        DuplicateLeave,
+        WorkOnDayOff,
+        PendingRequest,
+        Unknown,
+    ] {
+        assert!(!k.critical(), "{k:?}");
+    }
 }

@@ -108,10 +108,13 @@ what differs; `app_core::policy::apply`) over them; these are the defaults.
   `system_days` match this on every day: deficit = 540 − presence up to 17:00, overtime = presence after it).
   `day_result` stays the net of the two, so the balance is unchanged — while `fixed_shortage_double` doubles this
   fixed day's shortage itself, not the net one (below).
-- Multiple pairs per day are allowed. A mid-day gap is simply unworked time: no doubling, no leave needed. Leaving
+- Multiple pairs per day are allowed. A mid-day gap is simply unworked time: no doubling. Leaving
   the office and coming back is punched (fingerprint, each time, lunch too), and a gap of `gap_free` (5 minutes) or
   less counts as presence (`DayBreakdown::bridged`); a longer one is deducted in full (decided 1405/08/26, both
-  systems; no real day in the captured data has a gap that short, so it rests on the user's word).
+  systems; no real day in the captured data has a gap that short, so it rests on the user's word). A longer one in
+  the floating hours also needs an hourly leave (1405/09/25): while `gap_needs_leave` (policy, on by default), one
+  not covered by leaves to within `gap_free` is `IssueKind::LongGap` (`rules::long_gaps`), a warning only; the
+  day's figure doesn't change.
 - Overlapping pairs count once: presence is the union of the intervals (wherever more Ins than Outs have
   happened), as the system does (1405/05/20). An Out with nothing open, or an In left open, is still unpaired.
 - Out and back in the same minute (out 10:18, in 10:18) is one stay, still open: within a minute the Outs that
@@ -130,7 +133,19 @@ what differs; `app_core::policy::apply`) over them; these are the defaults.
   the user notes in/out in Shenavar (`noted_punches`, local only), then sends them from the Day screen as manual
   punch requests once the system is reachable (only through the confirm dialog).
 - No lunch or prayer deduction.
-- A day with an unpaired punch is `Incomplete`: excluded from totals, surfaced as an issue. Never guess the missing punch.
+- A day with an unpaired punch is `Incomplete`, surfaced as an issue. Never guess the missing punch. A past one
+  (before today) still counts in the balance: only its pairs that close (`rules::count_problem_day`; no pair at
+  all owes the whole 540), with no core-hour penalty, since `L`/`E` depend on where the missing punch would be.
+  A day whose hourly leave doesn't fit counts too, with its own formula and without that leave. Both stay
+  `Incomplete` (`DayState::Incomplete::counted`, `DayEval::figure`) and in Problems until fixed (1405/09/25).
+- A first entry after `core_start` (10:00) on a work or remote day up to today, not a whole-day leave, with no
+  hourly leave (not rejected) that starts before the entry and reaches it, is `IssueKind::LateEntry`: the day
+  needs a leave. A leave ending before the entry doesn't clear it. While `late_entry_absent` (policy, on by
+  default) a past such day counts the whole 540 until a leave is filed (`DayEval::counted`, the DTO's
+  `DayState::Complete::counted`; the day keeps its own figure beside it); off, it counts its hours. Today is never
+  counted so; it gets `TimeNote::NeedsLeave` (1405/09/25).
+- An hourly leave is at most `hourly_leave_max` (4:00; `0:00` = no cap). A longer request is only warned of
+  (`ImportCheck::HourlyLeaveTooLong`); the system's approval decides (1405/09/25).
 - A past work day with no punches and no leave costs the whole 540 (policy `no_punches_deficit`), and is still a
   `NoPunches` issue. Only on days the cache holds (their range was synced and the work calendar covers them:
   `evaluate_month`'s `known`); elsewhere, and today, it stays `Incomplete(NoPunches)` / `Future`.
@@ -159,7 +174,7 @@ row that passes the fixed hours costs double its fixed-day shortage: 10:20–17:
 | 11:00 | 17:00 | 08:00–11:00 | 0, 3:00 leave used |
 | 08:00 | 15:00 | 15:00–17:00 | 0, 2:00 leave used |
 | 08:00–12:00 and 13:00–17:30 | | – | deficit 0:30 |
-| 08:00 | (missing) | – | Incomplete |
+| 08:00 | (missing) | – | Incomplete (a past day counts its whole pairs: none, so deficit 9:00) |
 | 06:00 | 15:30 | – | deficit 1:30 (counts from 07:30; 0 with no window) |
 | 07:00 | 17:00 | – | overtime 0:30 (counts from 07:30) |
 | 08:00 | 21:00 | – | overtime 3:00 (counts until 20:00) |
@@ -170,7 +185,7 @@ row that passes the fixed hours costs double its fixed-day shortage: 10:20–17:
 ### Open questions (do not guess; make each a `policy.toml` field or an explicit `todo!`)
 
 - Work on Thursday, Friday or a holiday: overtime, or ignored? Currently flagged `WorkOnDayOff` and excluded
-  from the balance (`evaluate_month`); `compute_day` itself assumes a work day. The system counts it all as
+  from the balance (`evaluate_month`; still out when the problem days came in, 1405/09/25); `compute_day` itself assumes a work day. The system counts it all as
   overtime (1405/04/13–16, holidays, nine hours each → 9:00 overtime each). Follow it? Needs a decision.
 - `earliest_exit` with an evening leave already booked returns `None`; decide what Today shows then.
 - Was the 07:30–20:00 window ever applied by the system (its day results through 1405/07/20 didn't), and since when?
@@ -579,6 +594,114 @@ and use with git submodule?"):
   install asks for the computer's password (pkexec).
 - Android (shenavar-mobile): the same check against `android.json`; the APK is downloaded, its SHA-256 checked, and handed
   to Android's installer (which also checks it is signed with our key). iPhone: none (TestFlight / App Store).
+
+Decided by the user (1405/09/25, from a tester's problem report; spec
+`docs/superpowers/specs/2026-12-16-problem-days-late-entry-design.md`):
+
+- "If we come to the office after 10:00, we should take a day off no matter what": an entry after `core_start` is a
+  problem (`IssueKind::LateEntry`, rule above), fixed with «درخواست مرخصی». Asked back: the day's figure stays as the
+  rules compute it and a morning hourly leave doesn't clear it (both refined in round two, below), and the copy says «مرخصی», not «مرخصی روزانه» ("it seems
+  we can't get an hourly day-off of more than 4 hours"). Later that day: the copy doesn't mention the morning leave
+  ("just say that needs a day-off, and people choose that"): «این روز مرخصی می‌خواهد.», nothing more.
+- Answered later that day (round two of the spec):
+  - "If the day-off is the exact time that user enters, the problem goes away, but if it's before that, it has a
+    problem": an hourly leave reaching the entry clears `LateEntry`; one ending before it doesn't. "The hourly
+    day-off can't be more than 4 hours, make it configurable": `hourly_leave_max`, warned of, never refused. The
+    fix offered is the hourly leave from `float_start` to the entry when that fits the cap, else a whole-day leave.
+  - "We should take a day off for that, make this configurable too (make this default)": `late_entry_absent`, on.
+  - "For incomplete days, notify the user that [Shenavar] doesn't calculate incomplete days": the no-penalty
+    proposal stands, and تراز and the calendar say an incomplete day counts only its whole pairs, so the balance
+    isn't final until it is fixed.
+  - The report's entry that was an exit: "it's the system's own site, don't change anything, but warn the user":
+    a day with more than one entry without an exit (or more than one exit without an entry) says one was likely
+    recorded with the wrong direction, to be corrected on the system's site.
+- "In the balance, count the days that have problems too": the days with a missing entry or exit, and the days whose
+  hourly leave doesn't fit (rule above). Work on a day off stays out (still the open question below).
+- The screens name the missing side, «ورود ثبت نشده» or «خروج ثبت نشده», never «ورود یا خروج» (`DaySummary::unpaired`,
+  `IssueDto::unpaired`: the punches without a pair, `rules::unpaired`), and list an entry left open after the first
+  beside it («۷:۴۰ · ۱۶:۵۰»). The report's day had a late-afternoon punch the new system recorded as an **entry**
+  (`FinalRecordIOType` 1, and its own figure charged the whole day): Shenavar read it right and showed only the first
+  entry, so it was nowhere on screen. It is shown, never turned into an exit; the system's record is corrected there.
+- No core-hour penalty on an unpaired day (the system, on a day with a lone entry after a pair, counted only that
+  pair); `InvalidLeave` keeps it. Proposed by Claude, kept by the user's round-two answer.
+
+Decided by the user (1405/09/25, round three of the same spec; "even if we had more than 5 minute breaks … we should
+submit day-off … warn the user (configurable as always, and make it default). Also add a disclaimer … users should
+accept that, if they didn't, don't let them use shenavar", then "update simulator base on this configuration too,
+and add simulator to the mobile too. and make it fully, add day-off, and other things too"):
+
+- A break longer than `gap_free` needs an hourly leave: `IssueKind::LongGap` while `gap_needs_leave` (rule above;
+  Settings → قوانین), with its times (`IssueDto::gaps`), «درخواست مرخصی…» opening the hourly form over it, and
+  Today's `TimeNote::LongGap`.
+- **The disclaimer is a gate.** Before anything else, the login included, both apps show five points (independent
+  and unofficial, it can be wrong, the official system is the final reference, the decisions are the user's, report a mistake)
+  and go no further until they are accepted (config `disclaimer_accepted` ≥ `dto::DISCLAIMER_REVISION`, kept
+  through logout; `accept_disclaimer`, `StatusDto::disclaimer_accepted`; the phone keeps it in its prefs too, since
+  the demo's core is made fresh each time). Until then nothing syncs, notes or notifies: the desktop's poll loop
+  and tray wait, and its `sync`, `note_now` and `toggle_widget` commands do nothing (our title bar, drawn on the
+  gate, has the widget's button; the right-click menu there has only its edit rows); the phone neither syncs nor
+  schedules reminders, its quick actions don't note, and its home-screen widgets show the signed-out face. «درباره» repeats the text (`ui::disclaimer::POINTS`, the phone's
+  `lib/ui/disclaimer.dart`). A new revision of the text asks again.
+- **Reachable and «مزاحم نشو»** (asked 1405/09/28, the profile icon's dot in both apps): `StatusDto::reachable` is
+  whether the system answered the last call that went to it (`AppCore::contacted`: sign-in, sync, submit, withdraw,
+  `ping`): false only for `ProviderError::Network`, true for any answer (a refusal too), unchanged by a local error,
+  `None` before the first try and after logout. `ping` is the connection test of the saved address (no sign-in).
+  `do_not_disturb` (config, per install: the QR sign-in doesn't carry it; `set_do_not_disturb`) silences the apps'
+  own notifications; the core only keeps it.
+- The simulator is whole and on both apps: `simulate_day(SimDayDto)` (stays, hourly leaves, or a whole-day leave)
+  under the rules in effect, saying what Problems would raise and what the balance would take. The desktop's Help
+  «امتحان کن» (`pages::simulator::Playground`), the phone's «امتحان کن» page (`lib/ui/simulator.dart`).
+
+Proposed by Claude (1405/09/25, building round three), not yet confirmed by the user (change freely if they say
+otherwise):
+
+- Only the part of a break inside the floating hours (`float_start..float_end`) counts: a break before staying late
+  isn't a break in the working day. A break leaves the warning once the uncovered rest is `gap_free` or less, so a
+  leave a few minutes short still clears it. Being back and still in counts (today).
+- A long break is a warning, not a cost: the break was already deducted in full, and charging the day whole (as a
+  late entry does) wasn't asked.
+- The simulator judges the day as over and past (so a late entry's whole-day count and an incomplete day's count
+  show), on any weekday (its policy treats every day as a work day and none as remote). Up to 8 stays and 4 leaves.
+- A status error doesn't lock the desktop out (the gate shows only when the status says it isn't accepted).
+  Declining quits the desktop and Android after the user presses «بستن شناور»; iOS apps don't quit themselves, so
+  the phone stays on the declined screen there.
+
+Decided by the user (1405/09/25, after round three): the problems' count is red when one of them is critical and
+yellow when none is, wherever it shows, with Problems in the calendar (the desktop's experiment) or not, on both
+apps ("if it is the critical issue, show it with red color notification, and if it doesn't show it with yellow, do
+the same if it doesn't enabled too"). The desktop's problem report saves the zip where the user chooses and says
+where it is, for them to send; it no longer opens the mail client ("instead of sending email, just say, where to save
+… so people send that").
+
+Decided by the user (1405/09/25, the disclaimer again): «می‌پذیرم» opens after 10 seconds ("add a timer too when
+they accept disclaimer, for 10 seconds"), and the text merges a co-worker's draft with ours: Shenavar was built
+voluntarily, is unofficial and only an aid to calculation; the system and HR are the only official record; a problem
+is reported with the flag button ("برای بند آخر می‌تونی بگی اون آیکون پرچم رو بزنن"). Its wording says Shenavar "helps with your
+calculations" («در محاسباتت کمکت می‌کند», asked: "don't say چند حسابی"), and «محاسبات» throughout, not «حساب». `DISCLAIMER_REVISION` is 2
+for it. Proposed by Claude: the seconds count only while the gate is on screen (not hidden in the tray, not in the
+phone's background), going to «نمی‌پذیرم» and back doesn't start them over, the phone's last point says to shake the
+phone or use Settings' «گزارش مشکل» (it has no flag), and the copy keeps «تو» and «سامانه» for the attendance system.
+
+Decided by the user (1405/09/28, the disclaimer's text): the apps show the user's own text word for word, titled
+«پیش از استفاده از اطلاعات و محاسبات», in five points (independent and unofficial; it may be wrong; the official system
+is the final reference; checking and deciding are the user's; report a mistake), in its formal register («کنید», not
+«تو»): "for disclaimer use this text instead". The line under the old title is gone. Only the phone's last point
+differs (shake the phone or Settings' «گزارش مشکل», where the desktop's names the flag). `DISCLAIMER_REVISION` is 3.
+
+Proposed by Claude (1405/09/25, after round three), not yet confirmed by the user (change freely if they say
+otherwise):
+
+- Critical (`IssueKind::critical`, `IssueDto::critical` for the phone): a figure stays wrong until the user acts,
+  Shenavar's or the system's. UnpairedPunch, NoPunches, LateEntry, InvalidLeave, RejectedRequest and
+  RemoteNotEntered (the system has no punches for that day). Not critical: LongGap (deducted anyway, a warning),
+  DuplicateLeave (counted once), WorkOnDayOff, PendingRequest (never counted in the badge), Unknown. The count is all
+  open problems; the color says whether one of them is critical.
+- Where the count goes: the desktop's sidebar «مشکلات»; with Problems in the calendar, the sidebar's calendar item and
+  the calendar toolbar's problems button. The phone's Problems tab; with «مشکلات داخل امروز», the Today tab (the
+  phone has no problems in its calendar).
+- The report is made beside the logs and moved to the chosen path (`diagnostics::save`), so a file of the made name
+  already in that folder is never overwritten on the way. GitHub stays; `ReportVia::Email` stays for older windows.
+  The phone keeps its share sheet, which already lets the user save or send.
 
 Proposed by Claude (1405/09/17), not yet confirmed by the user (change freely if they say otherwise):
 

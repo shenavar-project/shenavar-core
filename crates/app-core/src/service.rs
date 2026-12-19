@@ -216,6 +216,8 @@ pub struct AppCore {
     utc_offset: std::sync::atomic::AtomicI32,
     account: RwLock<Option<Account>>,
     last_error: std::sync::Mutex<Option<String>>,
+    /// Whether the system answered the last call that went to it (`contacted`; `StatusDto::reachable`).
+    reachable: std::sync::Mutex<Option<bool>>,
     /// Decisions seen by syncs and not yet taken (`take_decisions`).
     decided: std::sync::Mutex<Vec<Decision>>,
     /// The QR code that signs a phone in, while one is shown (`pairing`).
@@ -268,6 +270,7 @@ impl AppCore {
             utc_offset: std::sync::atomic::AtomicI32::new(utc_offset),
             account: RwLock::new(account),
             last_error: std::sync::Mutex::new(None),
+            reachable: std::sync::Mutex::new(None),
             decided: std::sync::Mutex::new(Vec::new()),
             pairing: Default::default(),
         }
@@ -415,6 +418,47 @@ impl AppCore {
         Ok(acct)
     }
 
+    /// Notes whether a call that went to the system was answered: any answer, even a refusal, is
+    /// one; a network failure isn't; an error of Shenavar's own (not signed in, a bad request) says
+    /// nothing either way.
+    fn contacted<T>(&self, r: &Result<T>) {
+        let answered = match r {
+            Ok(_) => Some(true),
+            Err(AppError::Provider(ProviderError::Network(_))) => Some(false),
+            Err(AppError::Provider(_)) => Some(true),
+            Err(_) => None,
+        };
+        if let Some(a) = answered {
+            *self.reachable.lock().expect("not poisoned") = Some(a);
+        }
+    }
+
+    /// Whether the system answers now, between syncs (the profile's dot): the connection test of
+    /// the saved address, without signing in or looking the user up (one GET of the login page).
+    /// Returns the status, `reachable` updated. Signed out, it asks nothing.
+    pub async fn ping(&self) -> Result<StatusDto> {
+        let (base_url, signed_in) = {
+            let config = self.config.read().await;
+            (config.base_url.clone(), config.username.is_some())
+        };
+        if signed_in && !base_url.trim().is_empty() {
+            let t = self.connection_test(&base_url, "").await;
+            *self.reachable.lock().expect("not poisoned") = Some(t.reachable);
+        }
+        self.status().await
+    }
+
+    /// «مزاحم نشو»: while on, Shenavar shows no notification (the apps hold them back) and the
+    /// profile's dot is red.
+    pub async fn set_do_not_disturb(&self, on: bool) -> Result<StatusDto> {
+        {
+            let mut config = self.config.write().await;
+            config.do_not_disturb = on;
+            config.save(&self.paths.config)?;
+        }
+        self.status().await
+    }
+
     fn record<T>(&self, what: &str, r: Result<T>) -> Result<T> {
         let mut last = self.last_error.lock().expect("not poisoned");
         match &r {
@@ -536,6 +580,7 @@ impl AppCore {
             .login_with(password, force)
             .await
             .map_err(AppError::from);
+        self.contacted(&r);
         let session = self.record("login", r)?;
         tracing::info!(username, "logged in");
         acct.full_name = Some(session.full_name);
@@ -577,6 +622,7 @@ impl AppCore {
         };
         self.store.clear().await?;
         *self.last_error.lock().expect("not poisoned") = None;
+        *self.reachable.lock().expect("not poisoned") = None;
         if let Some(username) = username {
             tracing::info!(username, "logged out; cache cleared");
         }
@@ -627,6 +673,7 @@ impl AppCore {
     /// Returns the number of punch and leave changes.
     pub async fn sync(&self) -> Result<usize> {
         let r = self.sync_inner().await;
+        self.contacted(&r);
         self.record("sync", r)
     }
 
@@ -885,6 +932,7 @@ impl AppCore {
         let acct = self.account().await?;
         tracing::info!(?req, "submitting request");
         let r = acct.syncer.submit(req).await.map_err(AppError::from);
+        self.contacted(&r);
         let r = self.record("submit", r);
         if matches!(
             &r,
@@ -909,6 +957,7 @@ impl AppCore {
             })
             .await
             .map_err(AppError::from);
+        self.contacted(&r);
         let r = self.record("withdraw", r);
         if matches!(
             &r,
@@ -1060,9 +1109,12 @@ impl AppCore {
             women_day_remind_days: config.women_day_remind_days,
             utc_offset_minutes: config.utc_offset_minutes,
             tour_seen: config.tour_seen.clone(),
+            disclaimer_accepted: config.disclaimer_accepted >= dto::DISCLAIMER_REVISION,
             birthday_popup: config.birthday_popup,
             can_mission,
             remote_as_mission: config.remote_as_mission,
+            reachable: *self.reachable.lock().expect("not poisoned"),
+            do_not_disturb: config.do_not_disturb,
         })
     }
 
@@ -1085,6 +1137,30 @@ impl AppCore {
             config.save(&self.paths.config)?;
         }
         self.status().await
+    }
+
+    /// The user accepted the disclaimer of `revision` (`dto::DISCLAIMER_REVISION`): the apps open
+    /// up, sync and notify. A revision older than the current one is refused, so an old screen can't
+    /// accept a newer text it didn't show.
+    pub async fn accept_disclaimer(&self, revision: u32) -> Result<StatusDto> {
+        if revision < dto::DISCLAIMER_REVISION {
+            return Err(AppError::BadRequest(format!(
+                "disclaimer revision {revision} is older than {}",
+                dto::DISCLAIMER_REVISION
+            )));
+        }
+        {
+            let mut config = self.config.write().await;
+            config.disclaimer_accepted = config.disclaimer_accepted.max(revision);
+            config.save(&self.paths.config)?;
+        }
+        self.status().await
+    }
+
+    /// The current disclaimer is accepted: until it is, nothing syncs or notifies in the
+    /// background (the desktop's poll loop and tray).
+    pub async fn disclaimer_accepted(&self) -> bool {
+        self.config.read().await.disclaimer_accepted >= dto::DISCLAIMER_REVISION
     }
 
     /// The slides (welcome or news) of app version `version` were closed: they don't show again
@@ -1750,6 +1826,40 @@ impl AppCore {
         let (y, m) = self.current_period().await;
         let range = self.period_range(y, m).await?;
         self.with_inputs(range, |i| build::simulate(i, arrival, departure))
+            .await
+    }
+
+    /// A whole imagined day today (the simulator, asked 1405/09/25): several stays, hourly
+    /// leaves, or a whole-day leave. Never stored, never sent. At most 8 stays and 4 leaves, each
+    /// within the day, a leave and a closed stay ending after they start.
+    pub async fn simulate_day(&self, day: dto::SimDayDto) -> Result<dto::SimulationDto> {
+        let day_long = Minutes::ZERO..=Minutes::hm(24, 0);
+        if day.stays.len() > 8 || day.leaves.len() > 4 {
+            return Err(AppError::BadRequest("too many stays or leaves".into()));
+        }
+        for s in &day.stays {
+            if !day_long.contains(&s.start)
+                || s.end
+                    .is_some_and(|e| !day_long.contains(&e) || e <= s.start)
+            {
+                return Err(AppError::BadRequest(format!(
+                    "stay {}–{:?} out of range",
+                    s.start.0,
+                    s.end.map(|e| e.0)
+                )));
+            }
+        }
+        for l in &day.leaves {
+            if !day_long.contains(&l.start) || !day_long.contains(&l.end) || l.end <= l.start {
+                return Err(AppError::BadRequest(format!(
+                    "leave {}–{} out of range",
+                    l.start.0, l.end.0
+                )));
+            }
+        }
+        let (y, m) = self.current_period().await;
+        let range = self.period_range(y, m).await?;
+        self.with_inputs(range, |i| build::simulate_day(i, &day))
             .await
     }
 

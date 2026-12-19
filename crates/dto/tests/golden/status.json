@@ -69,14 +69,20 @@
     "women_days_per_period": 1,
     "sick_days_per_year": 3,
     "core_double": true,
-    "gap_free": 5
+    "gap_free": 5,
+    "hourly_leave_max": 240,
+    "late_entry_absent": true,
+    "gap_needs_leave": true
   },
   "women_day": true,
   "notify_women_day": true,
   "women_day_remind_days": 3,
   "utc_offset_minutes": 210,
   "tour_seen": "0.4.0",
+  "disclaimer_accepted": true,
   "birthday_popup": true,
   "can_mission": true,
-  "remote_as_mission": false
+  "remote_as_mission": false,
+  "reachable": true,
+  "do_not_disturb": false
 }

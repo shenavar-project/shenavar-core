@@ -54,6 +54,21 @@ pub struct Policy {
     /// deducted in full. `0:00` = every gap is deducted.
     #[serde(default = "gap_free", deserialize_with = "hhmm")]
     pub gap_free: Minutes,
+    /// The longest hourly leave (asked 1405/09/25: "it seems the hourly day-off can't be more than
+    /// 4 hours"). A longer one is only warned of when sent; `0:00` = no cap.
+    #[serde(default = "hourly_leave_max", deserialize_with = "hhmm")]
+    pub hourly_leave_max: Minutes,
+    /// A past day whose first entry is after `core_start` with no hourly leave reaching it
+    /// (`IssueKind::LateEntry`) counts the whole `required` until a leave is filed (asked
+    /// 1405/09/25, on by default). Off: its hours, as computed.
+    #[serde(default = "yes")]
+    pub late_entry_absent: bool,
+    /// A break longer than `gap_free` within the floating hours, not covered by an hourly leave,
+    /// needs one (`IssueKind::LongGap`, asked 1405/09/25: "even if we had more than 5 minute
+    /// breaks, we should submit a day-off", on by default). Only a warning: the gap is deducted
+    /// in full either way. Off: no warning.
+    #[serde(default = "yes")]
+    pub gap_needs_leave: bool,
 }
 
 fn yes() -> bool {
@@ -78,6 +93,10 @@ fn sick_days_per_year() -> u32 {
 
 fn gap_free() -> Minutes {
     Minutes(5)
+}
+
+fn hourly_leave_max() -> Minutes {
+    Minutes::hm(4, 0)
 }
 
 /// `count_from`/`count_until` that limit nothing.
@@ -128,6 +147,9 @@ impl Default for Policy {
             women_days_per_period: women_days_per_period(),
             sick_days_per_year: sick_days_per_year(),
             gap_free: gap_free(),
+            hourly_leave_max: hourly_leave_max(),
+            late_entry_absent: true,
+            gap_needs_leave: true,
         }
     }
 }

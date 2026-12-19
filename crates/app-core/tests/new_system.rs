@@ -66,7 +66,7 @@ async fn logs_in_syncs_and_computes_a_real_day() {
     // 1405/07/22: in 09:02, out 17:40 → 518 minutes worked, 22 short; the system said the same
     // (deficit 1:02, overtime 0:40).
     let day = app.day(j(1405, 7, 22)).await.unwrap();
-    let DayState::Complete { breakdown } = day.day.state else {
+    let DayState::Complete { breakdown, .. } = day.day.state else {
         panic!("{:?}", day.day.state)
     };
     assert_eq!(breakdown.worked, Minutes(518));

@@ -94,6 +94,9 @@ pub struct Config {
     pub theme: Theme,
     /// Notify when it's time to leave (the zero-deficit exit time).
     pub notifications: bool,
+    /// «مزاحم نشو» (asked 1405/09/28): while on, Shenavar shows no notification at all, and the
+    /// profile's dot is red. This install's only: the QR sign-in doesn't carry it.
+    pub do_not_disturb: bool,
     /// Also a heads-up this many minutes before it; 0 = none.
     pub notify_before_minutes: u32,
     /// Notify when the system approves or rejects a request (manual punch, leave, overtime).
@@ -159,6 +162,11 @@ pub struct Config {
     /// The app version whose slides (the welcome, or that version's news) were last closed; `None`
     /// before the first. A different version than the running one shows its news once.
     pub tour_seen: Option<String>,
+    /// The revision of the disclaimer the user accepted (`dto::DISCLAIMER_REVISION`; asked
+    /// 1405/09/25: "users should accept that, if they didn't, don't let them use shenavar"); 0
+    /// before any. Neither app is usable, nor syncs or notifies, until it is the current one.
+    /// Kept through logout: it is the app's, not the account's.
+    pub disclaimer_accepted: u32,
     /// The newest version a native notification already announced (the updater's, once per
     /// version, only while the window is out of view); `None` before the first.
     pub update_notified: Option<String>,
@@ -228,6 +236,9 @@ pub struct PolicyOverrides {
     pub women_days_per_period: Option<u32>,
     pub sick_days_per_year: Option<u32>,
     pub gap_free: Option<i32>,
+    pub hourly_leave_max: Option<i32>,
+    pub late_entry_absent: Option<bool>,
+    pub gap_needs_leave: Option<bool>,
 }
 
 impl PolicyOverrides {
@@ -247,6 +258,7 @@ impl Default for Config {
             annual_leave_quota_hours: None,
             theme: Theme::System,
             notifications: true,
+            do_not_disturb: false,
             notify_before_minutes: 15,
             notify_decisions: true,
             notify_sound: true,
@@ -272,6 +284,7 @@ impl Default for Config {
             title_bar: TitleBar::System,
             close_hint_shown: false,
             tour_seen: None,
+            disclaimer_accepted: 0,
             update_notified: None,
             period_start_day: 21,
             remote_weekdays: None,

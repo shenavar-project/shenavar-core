@@ -189,23 +189,43 @@ pub fn totals(summary: &MonthSummary) -> Totals {
         core_penalty: Minutes::ZERO,
     };
     for d in &summary.days {
-        match d.status {
-            DayStatus::Done(DayOutcome::Complete(b)) => {
-                t.counted_days += 1;
-                t.core_penalty += b.late + b.early;
-                if b.result > Minutes::ZERO {
-                    t.deficit_days += 1;
-                    t.gross_deficit += b.result;
-                } else if b.result < Minutes::ZERO {
-                    t.overtime_days += 1;
-                    t.gross_overtime += -b.result;
-                }
+        if matches!(d.status, DayStatus::Done(DayOutcome::Incomplete(_))) {
+            t.incomplete_days += 1;
+        }
+        // Complete days and past problem days: what the balance summed.
+        if let Some(b) = d.figure() {
+            t.counted_days += 1;
+            t.core_penalty += b.late + b.early;
+            if b.result > Minutes::ZERO {
+                t.deficit_days += 1;
+                t.gross_deficit += b.result;
+            } else if b.result < Minutes::ZERO {
+                t.overtime_days += 1;
+                t.gross_overtime += -b.result;
             }
-            DayStatus::Done(DayOutcome::Incomplete(_)) => t.incomplete_days += 1,
-            _ => {}
         }
     }
     t
+}
+
+/// The punches of `date` in `punches` (rejected ones already out) that don't pair, for the screens.
+fn unpaired_on(punches: &[Punch], date: Date) -> Vec<dto::PunchDto> {
+    let day: Vec<Punch> = punches.iter().filter(|p| p.date == date).copied().collect();
+    rules::unpaired(&day).iter().map(convert::punch).collect()
+}
+
+/// The breaks of `date` that need a leave (`rules::long_gaps`), for the screens.
+fn gaps_on(policy: &Policy, punches: &[Punch], leaves: &[Leave], date: Date) -> Vec<dto::SpanDto> {
+    let day: Vec<Punch> = punches.iter().filter(|p| p.date == date).copied().collect();
+    let hourly: Vec<HourlyLeave> = leaves
+        .iter()
+        .filter(|l| l.date == date)
+        .filter_map(Leave::as_hourly)
+        .collect();
+    rules::long_gaps(policy, &day, &hourly)
+        .into_iter()
+        .map(|(start, end)| dto::SpanDto { start, end })
+        .collect()
 }
 
 fn summaries(i: &Inputs, summary: &MonthSummary) -> Vec<DaySummary> {
@@ -232,7 +252,7 @@ fn summaries(i: &Inputs, summary: &MonthSummary) -> Vec<DaySummary> {
             jalali: e.date.jalali(),
             weekday: e.date.weekday(),
             kind: convert::day_kind(e.kind),
-            state: convert::day_state(&e.status),
+            state: convert::day_eval_state(e),
             is_today: e.date == i.today,
             provisional: i.provisional(e.date),
             issues: summary
@@ -248,12 +268,14 @@ fn summaries(i: &Inputs, summary: &MonthSummary) -> Vec<DaySummary> {
             noted: i.uses_noted(e.date),
             first_in: first(e.date, PunchKind::In),
             last_out: first(e.date, PunchKind::Out),
+            unpaired: unpaired_on(&counted, e.date),
             holiday: matches!(e.kind, rules::DayKind::Holiday | rules::DayKind::Weekend)
                 .then(|| domain::holidays::name(e.date))
                 .flatten(),
             leave: matches!(e.status, DayStatus::DailyLeave)
                 .then(|| whole_day_kind(i.leaves, e.date))
                 .flatten(),
+            late_absent: e.late_absent,
         })
         .collect()
 }
@@ -410,8 +432,8 @@ pub fn today(i: &Inputs) -> TodayDto {
         dto::DayState::Off => ExitState::DayOff,
         dto::DayState::DailyLeave => ExitState::DailyLeave,
         dto::DayState::Future => ExitState::NoPunchYet,
-        dto::DayState::Complete { breakdown } => ExitState::Done { breakdown },
-        dto::DayState::Incomplete { reason } => ExitState::Incomplete { reason },
+        dto::DayState::Complete { breakdown, .. } => ExitState::Done { breakdown },
+        dto::DayState::Incomplete { reason, .. } => ExitState::Incomplete { reason },
         dto::DayState::InProgress => {
             let last = rules::open_entry(&counted).expect("in progress means an open entry");
             let mut trial = counted.clone();
@@ -487,7 +509,37 @@ pub fn today(i: &Inputs) -> TodayDto {
         .find(|p| p.kind == PunchKind::Out)
         .map(|p| p.at)
         .filter(|_| matches!(exit, ExitState::Done { .. }));
-    let notes = time_notes(i.policy, (first_in, last_out), &exit, if_out_now);
+    let mut notes = time_notes(i.policy, (first_in, last_out), &exit, if_out_now);
+    // Entered after the core start with no leave reaching it: today needs a leave (1405/09/25).
+    if let Some(at) = first_in
+        && detail.day.issues.contains(&dto::IssueKind::LateEntry)
+    {
+        notes.insert(
+            0,
+            TimeNote::NeedsLeave {
+                at,
+                core_start: i.policy.core_start,
+            },
+        );
+    }
+    // A break today longer than the free gap with no leave over it needs one (1405/09/25).
+    if detail.day.issues.contains(&dto::IssueKind::LongGap)
+        && let Some(g) = gaps_on(i.policy, &counted, i.leaves, date).first()
+    {
+        notes.push(TimeNote::LongGap {
+            start: g.start,
+            end: g.end,
+        });
+    }
+    let unpaired = match exit {
+        ExitState::Incomplete {
+            reason: dto::IncompleteReason::UnpairedPunch,
+        } => rules::unpaired(&counted)
+            .iter()
+            .map(convert::punch)
+            .collect(),
+        _ => Vec::new(),
+    };
     TodayDto {
         version: dto::DTO_VERSION,
         date,
@@ -506,6 +558,7 @@ pub fn today(i: &Inputs) -> TodayDto {
         assumed_in: noted.then(|| i.noted_on(date, PunchKind::In)).flatten(),
         assumed_out: noted.then(|| i.noted_on(date, PunchKind::Out)).flatten(),
         notes,
+        unpaired,
     }
 }
 
@@ -619,24 +672,145 @@ pub fn time_notes(
 }
 
 /// Today, imagined with `arrival` and `departure` instead of whatever happened: its result
-/// under the rules, and what it does to the period's balance.
+/// under the rules, and what it does to the period's balance. One stay of `simulate_day`.
 pub fn simulate(i: &Inputs, arrival: Minutes, departure: Minutes) -> dto::SimulationDto {
+    simulate_day(
+        i,
+        &dto::SimDayDto {
+            stays: vec![dto::SimStayDto {
+                start: arrival,
+                end: Some(departure),
+            }],
+            ..dto::SimDayDto::default()
+        },
+    )
+}
+
+/// A whole imagined day (asked 1405/09/25: "make it fully, add day-off, and other things too"):
+/// its stays, hourly leaves or whole-day leave, through the same rules as a real day
+/// (`rules::evaluate_month`), as a work day that is over, so it raises what Problems would
+/// (an entry after the core start, a long break, a punch without a pair, a leave that doesn't
+/// fit) and `counted` is what the balance would take. Then what it does to the period's balance.
+pub fn simulate_day(i: &Inputs, day: &dto::SimDayDto) -> dto::SimulationDto {
+    let date = i.today;
     let punch = |at, kind| Punch {
-        date: i.today,
+        date,
         at,
         kind,
         status: ApprovalStatus::Approved,
         source: PunchSource::Device,
     };
-    let outcome = rules::compute_day(
-        i.policy,
-        &[
-            punch(arrival, PunchKind::In),
-            punch(departure, PunchKind::Out),
+    let whole = day.whole_day.and_then(|k| match k {
+        dto::LeaveKind::Daily => Some(LeaveKind::Daily),
+        dto::LeaveKind::Sick => Some(LeaveKind::Sick),
+        dto::LeaveKind::Women => Some(LeaveKind::Women),
+        dto::LeaveKind::Unpaid => Some(LeaveKind::Unpaid),
+        dto::LeaveKind::Hourly { .. } | dto::LeaveKind::Unknown => None,
+    });
+    let punches: Vec<Punch> = if whole.is_some() {
+        Vec::new()
+    } else {
+        day.stays
+            .iter()
+            .flat_map(|s| {
+                std::iter::once(punch(s.start, PunchKind::In))
+                    .chain(s.end.map(|e| punch(e, PunchKind::Out)))
+            })
+            .collect()
+    };
+    let hourly: Vec<HourlyLeave> = if whole.is_some() {
+        Vec::new()
+    } else {
+        day.leaves
+            .iter()
+            .map(|l| HourlyLeave {
+                start: l.start,
+                end: l.end,
+                status: ApprovalStatus::Approved,
+            })
+            .collect()
+    };
+    let mut leaves: Vec<Leave> = hourly
+        .iter()
+        .enumerate()
+        .map(|(n, l)| Leave {
+            id: format!("sim-{n}"),
+            date,
+            kind: LeaveKind::Hourly {
+                start: l.start,
+                end: l.end,
+            },
+            status: ApprovalStatus::Approved,
+        })
+        .collect();
+    if let Some(kind) = whole {
+        leaves.push(Leave {
+            id: "sim-day".into(),
+            date,
+            kind,
+            status: ApprovalStatus::Approved,
+        });
+    }
+    // A work day whatever today is, judged as if it were over: the rules in effect otherwise.
+    let policy = Policy {
+        work_days: vec![
+            Weekday::Saturday,
+            Weekday::Sunday,
+            Weekday::Monday,
+            Weekday::Tuesday,
+            Weekday::Wednesday,
+            Weekday::Thursday,
+            Weekday::Friday,
         ],
+        telework_days: Vec::new(),
+        ..i.policy.clone()
+    };
+    let one = DateRange {
+        start: date,
+        end: date,
+    };
+    let s = rules::evaluate_month(
+        &policy,
+        one,
+        &punches,
+        &leaves,
+        date.add_days(1),
         &[],
+        &[date],
     );
-    let earliest = rules::earliest_exit(i.policy, &[punch(arrival, PunchKind::In)], &[]);
+    let e = s.days.first().expect("one day");
+    let mut issues: Vec<dto::IssueKind> = Vec::new();
+    for x in &s.issues {
+        let k = convert::issue_kind(x.kind);
+        if !issues.contains(&k) {
+            issues.push(k);
+        }
+    }
+    let gaps = if issues.contains(&dto::IssueKind::LongGap) {
+        rules::long_gaps(&policy, &punches, &hourly)
+            .into_iter()
+            .map(|(start, end)| dto::SpanDto { start, end })
+            .collect()
+    } else {
+        Vec::new()
+    };
+    let cap = policy.hourly_leave_max;
+    let leave_over_cap = cap > Minutes::ZERO && hourly.iter().any(|l| l.end - l.start > cap);
+    // The exit with no deficit, from the last stay's entry (the earlier stays as they are).
+    let earliest = match day.stays.last() {
+        Some(last) if whole.is_none() => {
+            let mut open: Vec<Punch> = punches.clone();
+            if last.end.is_some() {
+                open.pop();
+            }
+            rules::earliest_exit(&policy, &open, &hourly)
+        }
+        _ => None,
+    };
+    let result = match e.status {
+        DayStatus::DailyLeave => Some(Minutes::ZERO),
+        _ => e.figure().map(|b| b.result),
+    };
     let (py, pm) = i.today.period(i.period_start_day);
     let period = DateRange::period(py, pm, i.period_start_day).unwrap_or(DateRange {
         start: i.today,
@@ -651,10 +825,12 @@ pub fn simulate(i: &Inputs, arrival: Minutes, departure: Minutes) -> dto::Simula
     } else {
         Minutes::ZERO
     };
-    let after = match outcome {
-        DayOutcome::Complete(b) => Some(before + b.result),
-        DayOutcome::Incomplete(_) => None,
-    };
+    // A stay that ends before it starts isn't a day: nothing to add to the balance.
+    let backwards = day
+        .stays
+        .iter()
+        .any(|s| s.end.is_some_and(|e| e <= s.start));
+    let after = result.filter(|_| !backwards).map(|r| before + r);
     // The days after today that are left to make up a deficit.
     let catch_up_after = after.filter(|a| *a > Minutes::ZERO).and_then(|a| {
         let ahead = DateRange {
@@ -686,16 +862,26 @@ pub fn simulate(i: &Inputs, arrival: Minutes, departure: Minutes) -> dto::Simula
             }
         })
     });
+    let first = day.stays.first();
     dto::SimulationDto {
         version: dto::DTO_VERSION,
-        arrival,
-        departure,
-        state: convert::day_state(&DayStatus::Done(outcome)),
+        arrival: first.map_or(Minutes::ZERO, |s| s.start),
+        departure: day
+            .stays
+            .last()
+            .and_then(|s| s.end)
+            .or(first.map(|s| s.start))
+            .unwrap_or(Minutes::ZERO),
+        state: convert::day_eval_state(e),
         earliest_exit: earliest,
         balance_before: before,
         balance_after: after,
         catch_up_after,
         policy: convert::policy(i.policy),
+        issues,
+        gaps,
+        leave_used: s.leave_used,
+        leave_over_cap,
     }
 }
 
@@ -745,6 +931,17 @@ pub fn issues(i: &Inputs, range: DateRange) -> IssuesDto {
                 last_out: first(date, PunchKind::Out),
                 leave_start: leave(date).map(|l| l.start),
                 leave_end: leave(date).map(|l| l.end),
+                unpaired: if kind == dto::IssueKind::UnpairedPunch {
+                    unpaired_on(&counted, date)
+                } else {
+                    Vec::new()
+                },
+                gaps: if kind == dto::IssueKind::LongGap {
+                    gaps_on(i.policy, &counted, i.leaves, date)
+                } else {
+                    Vec::new()
+                },
+                critical: kind.critical(),
             })
             .collect(),
     };
@@ -832,6 +1029,17 @@ pub fn quick_fill(
     let exit = exit.max(p.core_end).min(latest);
     let summary = i.evaluate(range);
     let may_arrive = last_office_day(i);
+    // A day entered after the core start needs a leave and, while `late_entry_absent`, counts the
+    // whole day whatever its times (1405/09/25): its missing punch is still proposed, but its times
+    // aren't stretched, and other days don't make up for it.
+    let absent_late = |date: Date| {
+        p.late_entry_absent
+            && date < i.today
+            && summary
+                .issues
+                .iter()
+                .any(|x| x.date == date && x.kind == rules::IssueKind::LateEntry)
+    };
     let mut props: Vec<Proposal> = Vec::new();
     let mut skipped: Vec<dto::QuickSkipDto> = Vec::new();
     let skip = |date: Date, why| dto::QuickSkipDto {
@@ -944,26 +1152,36 @@ pub fn quick_fill(
             at.is_none_or(|at| send_time(i, date, at, kind).why == dto::ImportCheck::Ok)
         };
         if lacks(prop.arrival, PunchKind::In) && lacks(prop.departure, PunchKind::Out) {
-            props.push(prop);
+            let fixed = absent_late(date);
+            props.push(Proposal {
+                move_in: prop.move_in && !fixed,
+                move_out: prop.move_out && !fixed,
+                ..prop
+            });
         } else {
             skipped.push(skip(date, dto::QuickSkip::Mixed));
         }
     }
 
-    // The last office day's result is held out of the target: its device punches are likely
-    // still on their way, and an empty day there costs the whole day for now.
+    // Held out of the target: the last office day's result (its device punches are likely still
+    // on their way, and an empty day there costs the whole day for now), and every problem day
+    // this doesn't fill (a punch without a pair, a leave that doesn't fit): the balance counts
+    // what those have, but other days' exits shouldn't stretch to make up for a missing punch.
+    // A late day counted as absent is held whether filled or not: its figure is the same either
+    // way, and a leave, not longer days, settles it.
+    let filled = |date: Date| props.iter().any(|p| p.date == date);
     let held = summary
         .days
         .iter()
         .filter(|d| {
-            skipped
-                .iter()
-                .any(|s| s.date == d.date && s.why == dto::QuickSkip::MayArrive)
+            absent_late(d.date)
+                || (!filled(d.date)
+                    && (d.counted.is_some()
+                        || skipped
+                            .iter()
+                            .any(|s| s.date == d.date && s.why == dto::QuickSkip::MayArrive)))
         })
-        .map(|d| match d.status {
-            DayStatus::Done(DayOutcome::Complete(b)) => b.result,
-            _ => Minutes::ZERO,
-        })
+        .filter_map(|d| d.figure().map(|b| b.result))
         .fold(Minutes::ZERO, |a, b| a + b);
     let balance = |props: &[Proposal]| {
         let extra = proposal_punches(props);
@@ -1192,6 +1410,26 @@ fn leave_limit_checks(i: &Inputs, requests: &[dto::RequestDto], checks: &mut [dt
     }
 }
 
+/// An hourly leave longer than `Policy::hourly_leave_max` gets a warning (`HourlyLeaveTooLong`,
+/// asked 1405/09/25), never a refusal: the system's approval decides. `0:00` = no cap.
+fn hourly_leave_checks(
+    policy: &Policy,
+    requests: &[dto::RequestDto],
+    checks: &mut [dto::ImportCheck],
+) {
+    use dto::{ImportCheck as C, RequestDto as R};
+    let cap = policy.hourly_leave_max;
+    for (r, check) in requests.iter().zip(checks.iter_mut()) {
+        if let R::HourlyLeave { start, end, .. } = r
+            && *check == C::Ok
+            && cap > Minutes::ZERO
+            && *end - *start > cap
+        {
+            *check = C::HourlyLeaveTooLong;
+        }
+    }
+}
+
 /// The (first) day a request is for.
 pub fn request_date(r: &dto::RequestDto) -> Option<Date> {
     use dto::RequestDto as R;
@@ -1395,6 +1633,7 @@ pub fn preview_requests(
         checks.push(check);
     }
     leave_limit_checks(i, requests, &mut checks);
+    hourly_leave_checks(i.policy, requests, &mut checks);
 
     // The inputs as they would be.
     let mut punches: Vec<Punch> = i
@@ -1525,7 +1764,7 @@ pub fn preview_requests(
                     state: s
                         .days
                         .first()
-                        .map_or(dto::DayState::Unknown, |d| convert::day_state(&d.status)),
+                        .map_or(dto::DayState::Unknown, convert::day_eval_state),
                 }
             })
             .collect(),

@@ -338,12 +338,19 @@ fn notes_explain_the_times() {
             float_start: hm(8, 0)
         }]
     );
+    // After the core start with no leave reaching it: the day needs a leave (1405/09/25).
     assert_eq!(
         day(hm(10, 20), None, hm(12, 0)),
-        vec![LateInCore {
-            late: hm(0, 20),
-            core_start: hm(10, 0)
-        }]
+        vec![
+            NeedsLeave {
+                at: hm(10, 20),
+                core_start: hm(10, 0)
+            },
+            LateInCore {
+                late: hm(0, 20),
+                core_start: hm(10, 0)
+            }
+        ]
     );
     assert_eq!(
         day(hm(8, 0), Some(hm(15, 30)), hm(16, 0)),
@@ -388,10 +395,10 @@ fn noted_times_count_until_the_system_has_them() {
     assert_eq!(cell(15).kind, DayKind::Telework, "a one-off remote date");
     assert!(cell(14).noted && cell(15).noted && cell(13).noted);
     assert!(
-        matches!(cell(14).state, DayState::Complete { breakdown } if breakdown.result == hm(0, 0))
+        matches!(cell(14).state, DayState::Complete { breakdown, .. } if breakdown.result == hm(0, 0))
     );
     assert!(
-        matches!(cell(13).state, DayState::Complete { breakdown } if breakdown.result == hm(0, 0)),
+        matches!(cell(13).state, DayState::Complete { breakdown, .. } if breakdown.result == hm(0, 0)),
         "a past office day with no punches in the system"
     );
     assert!(cell(14).issues.contains(&IssueKind::RemoteNotEntered));
@@ -423,7 +430,7 @@ fn noted_times_count_until_the_system_has_them() {
     assert_eq!(d.noted.len(), 2, "still listed");
     assert!(!d.day.issues.contains(&IssueKind::RemoteNotEntered));
     assert!(
-        matches!(d.day.state, DayState::Complete { breakdown } if breakdown.result == hm(0, 0)),
+        matches!(d.day.state, DayState::Complete { breakdown, .. } if breakdown.result == hm(0, 0)),
         "the system's arrival plus the noted exit"
     );
     // The same for a past office day.
@@ -433,7 +440,7 @@ fn noted_times_count_until_the_system_has_them() {
     assert!(d.can_note && !d.note_readonly && d.day.noted);
     assert_eq!(d.noted.len(), 2, "still listed");
     assert!(
-        matches!(d.day.state, DayState::Complete { breakdown } if breakdown.result == hm(0, 0))
+        matches!(d.day.state, DayState::Complete { breakdown, .. } if breakdown.result == hm(0, 0))
     );
 
     let future = build::day_detail(&i, mehr(21), None);
@@ -456,7 +463,7 @@ fn help_examples_are_the_required_cases() {
         .examples
         .iter()
         .map(|e| match e.state {
-            DayState::Complete { breakdown } => Some(breakdown.result),
+            DayState::Complete { breakdown, .. } => Some(breakdown.result),
             _ => None,
         })
         .collect();
@@ -505,6 +512,18 @@ fn today_unpaired_is_incomplete() {
             reason: IncompleteReason::UnpairedPunch
         }
     );
+    // Both entries are left without an exit: Today says the exit is missing (1405/09/25).
+    let left: Vec<_> = t.unpaired.iter().map(|p| (p.at, p.kind)).collect();
+    assert_eq!(
+        left,
+        vec![
+            (hm(8, 0), dto::PunchKind::In),
+            (hm(9, 0), dto::PunchKind::In)
+        ]
+    );
+    // Clocked in, nothing is missing yet.
+    let t = today_with(&p[..1], &[], hm(12, 0));
+    assert!(t.unpaired.is_empty());
 }
 
 #[test]
@@ -577,22 +596,46 @@ fn month_totals_are_the_sum_of_the_cells() {
     for name in PERSONAS {
         let m = month_of(&persona(name));
         assert_eq!(m.days.len(), 30, "{name}");
+        // Past problem days count what they have (asked 1405/09/25).
         let sum: Minutes = m
             .days
             .iter()
             .filter_map(|d| match d.state {
-                DayState::Complete { breakdown } => Some(breakdown.result),
+                // A late day counted as absent (1405/09/25): what the balance took.
+                DayState::Complete {
+                    counted: Some(b), ..
+                } => Some(b.result),
+                DayState::Complete { breakdown, .. } => Some(breakdown.result),
+                DayState::Incomplete {
+                    counted: Some(b), ..
+                } => Some(b.result),
                 _ => None,
             })
             .sum();
         assert_eq!(m.totals.balance, sum, "{name}");
+        if name == "late" {
+            assert!(
+                m.days.iter().any(|d| d.late_absent),
+                "the late-comer has such days"
+            );
+        }
         assert_eq!(
             m.totals.gross_deficit - m.totals.gross_overtime,
             m.totals.balance,
             "{name}"
         );
         for d in &m.days {
-            if let DayState::Complete { breakdown: b } = d.state {
+            // A complete day counted apart is a late one counted whole, and says so (1405/09/25).
+            if let DayState::Complete {
+                counted: Some(_), ..
+            } = d.state
+            {
+                assert!(d.late_absent, "{name} {}", d.jalali.day);
+            }
+            if d.late_absent {
+                assert!(d.issues.contains(&dto::IssueKind::LateEntry), "{name}");
+            }
+            if let DayState::Complete { breakdown: b, .. } = d.state {
                 assert_eq!(
                     b.worked,
                     b.presence + b.leave - b.late - b.early,
@@ -631,14 +674,30 @@ fn punctual_has_no_deficit() {
 fn missing_punch_is_an_issue_not_a_guess() {
     let m = month_of(&persona("missing"));
     assert!(m.totals.incomplete_days > 0);
-    assert!(m.days.iter().any(|d| {
-        matches!(
-            d.state,
-            DayState::Incomplete {
-                reason: IncompleteReason::UnpairedPunch
-            }
-        ) && d.issues.contains(&IssueKind::UnpairedPunch)
-    }));
+    let day = m
+        .days
+        .iter()
+        .find(|d| {
+            !d.is_today
+                && matches!(
+                    d.state,
+                    DayState::Incomplete {
+                        reason: IncompleteReason::UnpairedPunch,
+                        ..
+                    }
+                )
+        })
+        .expect("a past day with a punch missing");
+    assert!(day.issues.contains(&IssueKind::UnpairedPunch));
+    // It names the punch without a pair, and counts only what pairs (asked 1405/09/25).
+    assert!(!day.unpaired.is_empty());
+    assert!(matches!(
+        day.state,
+        DayState::Incomplete {
+            counted: Some(_),
+            ..
+        }
+    ));
 }
 
 #[test]
@@ -702,7 +761,7 @@ fn day_detail_carries_inputs_and_policy() {
         mehr(12),
         None,
     );
-    let DayState::Complete { breakdown } = d.day.state else {
+    let DayState::Complete { breakdown, .. } = d.day.state else {
         panic!("{:?}", d.day.state)
     };
     assert_eq!(breakdown.result, Minutes::ZERO);
@@ -849,18 +908,34 @@ fn simulating_a_day_shows_its_result_and_the_period_after() {
     ];
     let i = inputs(&policy, &p, &[], &[], hm(12, 0));
     let late = build::simulate(&i, hm(10, 20), hm(17, 0));
-    assert!(
-        matches!(late.state, DayState::Complete { breakdown } if breakdown.result == hm(4, 40))
-    );
+    // Its own figure, and (1405/09/25) the whole day in the balance until a leave is filed.
+    assert!(matches!(
+        late.state,
+        DayState::Complete { breakdown, counted: Some(c) }
+            if breakdown.result == hm(4, 40) && c.result == hm(9, 0)
+    ));
+    assert_eq!(late.issues, vec![IssueKind::LateEntry]);
     assert_eq!(
         late.earliest_exit, None,
         "a late entry's fixed day can't be filled today"
     );
     assert_eq!(late.balance_before, hm(1, 30));
-    assert_eq!(late.balance_after, Some(hm(6, 10)));
-    // After today: 20, 21, 22, 25–29 → 8 work days; 370 / 8 rounded up.
+    assert_eq!(late.balance_after, Some(hm(10, 30)));
+    // After today: 20, 21, 22, 25–29 → 8 work days; 630 / 8 rounded up.
     let c = late.catch_up_after.unwrap();
-    assert_eq!((c.days_left, c.per_day), (8, Minutes(47)));
+    assert_eq!((c.days_left, c.per_day), (8, Minutes(79)));
+    // With `late_entry_absent` off, its hours.
+    let hours = Policy {
+        late_entry_absent: false,
+        ..Policy::default()
+    };
+    let late = build::simulate(
+        &inputs(&hours, &p, &[], &[], hm(12, 0)),
+        hm(10, 20),
+        hm(17, 0),
+    );
+    assert_eq!(late.issues, vec![IssueKind::LateEntry]);
+    assert_eq!(late.balance_after, Some(hm(6, 10)));
 
     let long = build::simulate(&i, hm(8, 0), hm(18, 30));
     assert_eq!(long.balance_after, Some(hm(0, 0)));
@@ -869,6 +944,151 @@ fn simulating_a_day_shows_its_result_and_the_period_after() {
     let backwards = build::simulate(&i, hm(17, 0), hm(8, 0));
     assert!(matches!(backwards.state, DayState::Incomplete { .. }));
     assert_eq!(backwards.balance_after, None);
+}
+
+/// The whole simulator (asked 1405/09/25): breaks, hourly leaves, a whole-day leave, and what
+/// Problems would say, under the rules in effect.
+#[test]
+fn simulating_a_whole_day() {
+    use dto::{LeaveKind as K, SimDayDto, SimStayDto, SpanDto};
+    let policy = Policy::default();
+    let i = inputs(&policy, &[], &[], &[], hm(12, 0));
+    let stay = |a, b| SimStayDto {
+        start: a,
+        end: Some(b),
+    };
+    let leave = |a, b| SpanDto { start: a, end: b };
+    // An hour out at noon: deducted in full, and it needs a leave.
+    let lunch = build::simulate_day(
+        &i,
+        &SimDayDto {
+            stays: vec![stay(hm(8, 0), hm(12, 0)), stay(hm(13, 0), hm(18, 0))],
+            ..SimDayDto::default()
+        },
+    );
+    assert_eq!(lunch.issues, vec![IssueKind::LongGap]);
+    assert_eq!(lunch.gaps, vec![leave(hm(12, 0), hm(13, 0))]);
+    assert!(
+        matches!(lunch.state, DayState::Complete { breakdown, counted: None } if breakdown.result == Minutes::ZERO)
+    );
+    assert_eq!((lunch.arrival, lunch.departure), (hm(8, 0), hm(18, 0)));
+    // A leave over it clears the warning and counts for the gap; it uses quota.
+    let covered = build::simulate_day(
+        &i,
+        &SimDayDto {
+            stays: vec![stay(hm(8, 0), hm(12, 0)), stay(hm(13, 0), hm(17, 0))],
+            leaves: vec![leave(hm(12, 0), hm(13, 0))],
+            ..SimDayDto::default()
+        },
+    );
+    assert_eq!(covered.issues, vec![]);
+    assert!(
+        matches!(covered.state, DayState::Complete { breakdown, .. } if breakdown.result == Minutes::ZERO && breakdown.leave == hm(1, 0))
+    );
+    assert_eq!(covered.leave_used, hm(1, 0));
+    // A morning leave up to a late entry clears it; one longer than the cap is warned of.
+    let morning = build::simulate_day(
+        &i,
+        &SimDayDto {
+            stays: vec![stay(hm(10, 30), hm(17, 0))],
+            leaves: vec![leave(hm(8, 0), hm(10, 30))],
+            ..SimDayDto::default()
+        },
+    );
+    assert_eq!(morning.issues, vec![]);
+    assert!(!morning.leave_over_cap);
+    let long = build::simulate_day(
+        &i,
+        &SimDayDto {
+            stays: vec![stay(hm(12, 30), hm(17, 0))],
+            leaves: vec![leave(hm(8, 0), hm(12, 30))],
+            ..SimDayDto::default()
+        },
+    );
+    assert!(long.leave_over_cap, "4:30 is past the 4:00 cap");
+    // A leave that doesn't fit: the day without it, and the issue.
+    let stray = build::simulate_day(
+        &i,
+        &SimDayDto {
+            stays: vec![stay(hm(10, 30), hm(17, 0))],
+            leaves: vec![leave(hm(9, 0), hm(10, 0))],
+            ..SimDayDto::default()
+        },
+    );
+    assert!(stray.issues.contains(&IssueKind::InvalidLeave));
+    // A whole-day leave: 0, and a daily one uses `daily_leave` of quota; sick leave none.
+    let off = build::simulate_day(
+        &i,
+        &SimDayDto {
+            stays: vec![stay(hm(8, 0), hm(17, 0))],
+            whole_day: Some(K::Daily),
+            ..SimDayDto::default()
+        },
+    );
+    assert_eq!(off.state, DayState::DailyLeave);
+    assert_eq!(off.issues, vec![]);
+    assert_eq!(off.leave_used, policy.daily_leave);
+    assert_eq!(off.balance_after, Some(off.balance_before));
+    let sick = build::simulate_day(
+        &i,
+        &SimDayDto {
+            whole_day: Some(K::Sick),
+            ..SimDayDto::default()
+        },
+    );
+    assert_eq!(sick.leave_used, Minutes::ZERO);
+    // The break warning follows the rules: off, nothing is raised.
+    let quiet = Policy {
+        gap_needs_leave: false,
+        ..Policy::default()
+    };
+    let lunch = build::simulate_day(
+        &inputs(&quiet, &[], &[], &[], hm(12, 0)),
+        &SimDayDto {
+            stays: vec![stay(hm(8, 0), hm(12, 0)), stay(hm(13, 0), hm(18, 0))],
+            ..SimDayDto::default()
+        },
+    );
+    assert_eq!(lunch.issues, vec![]);
+}
+
+/// A break longer than the free gap is a problem with its times, and Today says so too.
+#[test]
+fn a_long_break_is_listed_with_its_times() {
+    let policy = Policy::default();
+    let d = mehr(18);
+    let p = [
+        punch(d, hm(8, 0), PunchKind::In),
+        punch(d, hm(12, 0), PunchKind::Out),
+        punch(d, hm(12, 40), PunchKind::In),
+        punch(d, hm(17, 40), PunchKind::Out),
+        punch(mehr(19), hm(8, 0), PunchKind::In),
+        punch(mehr(19), hm(11, 0), PunchKind::Out),
+        punch(mehr(19), hm(11, 30), PunchKind::In),
+    ];
+    let i = inputs(&policy, &p, &[], &[], hm(14, 0));
+    let range = domain::DateRange::jalali_month(1405, 7).unwrap();
+    let issues = build::issues(&i, range);
+    let gap = issues
+        .issues
+        .iter()
+        .find(|x| x.date == d && x.kind == IssueKind::LongGap)
+        .expect("a long break");
+    // Only a warning: its badge is yellow (1405/09/25).
+    assert!(!gap.critical);
+    assert_eq!(
+        gap.gaps,
+        vec![dto::SpanDto {
+            start: hm(12, 0),
+            end: hm(12, 40)
+        }]
+    );
+    // Today, back in after half an hour out.
+    let t = build::today(&i);
+    assert!(t.notes.contains(&dto::TimeNote::LongGap {
+        start: hm(11, 0),
+        end: hm(11, 30)
+    }));
 }
 
 #[test]
@@ -1004,11 +1224,33 @@ fn quick_fill_completes_the_period_without_a_deficit() {
         noted(mehr(14), hm(8, 30), PunchKind::In),
         noted(mehr(14), hm(18, 15), PunchKind::Out),
     ];
+    use dto::QuickWhy as W;
+    // The default: 13 was entered after 10:00, so it needs a leave and counts 9:00 whatever its
+    // exit (1405/09/25). Its exit is proposed at the default and no day stretches for it.
     let i = quick_inputs(&policy, &punches, &noted, &known);
     let q = build::quick_fill(&i, mehr_range(11, 19), hm(8, 0), hm(17, 0));
-    use dto::QuickWhy as W;
-    // 12 and 13 take what the period lacks (13's late entry doubles its fixed day's shortage),
-    // five minutes at a time, the earliest exit first.
+    assert_eq!(
+        quick_times(&q),
+        [
+            (12, Some(hm(8, 0)), Some(hm(17, 0)), W::NoPunches),
+            (13, None, Some(hm(17, 0)), W::NoExit),
+            (14, Some(hm(8, 30)), Some(hm(18, 15)), W::Remote),
+            (15, Some(hm(8, 0)), None, W::NoEntry),
+        ]
+    );
+    // After: 13's and 18's 9:00 are left, both held out of the target; 14 is 0:45 over.
+    assert_eq!(q.balance_before, hm(35, 15));
+    assert_eq!(q.balance_after, hm(17, 15));
+    assert_eq!(q.shortfall, Minutes::ZERO);
+
+    // Late days counted by their hours: 12 and 13 take what the period lacks (13's late entry
+    // doubles its fixed day's shortage), five minutes at a time, the earliest exit first.
+    let policy = Policy {
+        late_entry_absent: false,
+        ..Policy::default()
+    };
+    let i = quick_inputs(&policy, &punches, &noted, &known);
+    let q = build::quick_fill(&i, mehr_range(11, 19), hm(8, 0), hm(17, 0));
     assert_eq!(
         quick_times(&q),
         [
@@ -1025,9 +1267,9 @@ fn quick_fill_completes_the_period_without_a_deficit() {
             .collect::<Vec<_>>(),
         [(18, dto::QuickSkip::MayArrive)]
     );
-    // Before: 12 and 18 cost 9:00 each, 14 gives 0:45. After: only 18's 9:00 is left, held
-    // out of the target.
-    assert_eq!(q.balance_before, hm(17, 15));
+    // Before: 12, 18 and the problem days 13 and 15 (no whole pair: what they have is nothing)
+    // cost 9:00 each, 14 gives 0:45. After: only 18's 9:00 is left, held out of the target.
+    assert_eq!(q.balance_before, hm(35, 15));
     assert_eq!(q.balance_after, hm(9, 0));
     assert_eq!(q.shortfall, Minutes::ZERO);
     // Each day's entry before its exit; the remote day says so.
@@ -1138,13 +1380,13 @@ fn preview_counts_the_requests_and_refuses_doubles() {
             C::Ok
         ]
     );
-    // Before: 11, 12, 14, 15, 18 empty (9:00 each; 13 incomplete). After: 12 gives 0:30, 13 is
-    // complete at 0, 15 is a daily leave.
-    assert_eq!(p.periods[0].before, hm(45, 0));
+    // Before: 11, 12, 14, 15, 18 empty, and 13 a problem day with no whole pair (9:00 each).
+    // After: 12 gives 0:30, 13 is complete at 0, 15 is a daily leave.
+    assert_eq!(p.periods[0].before, hm(54, 0));
     assert_eq!(p.periods[0].after, hm(27, 0) - hm(0, 30));
     let day12 = p.days.iter().find(|d| d.date == mehr(12)).unwrap();
     assert!(
-        matches!(day12.state, DayState::Complete { breakdown } if breakdown.result == -hm(0, 30))
+        matches!(day12.state, DayState::Complete { breakdown, .. } if breakdown.result == -hm(0, 30))
     );
 }
 
@@ -1226,7 +1468,9 @@ fn preview_checks_order_against_the_days_own_punches_and_trusts_the_requests_pag
     assert_eq!(loose.checks, [C::Ok, C::Ok]);
     let day = loose.days.iter().find(|d| d.date == mehr(13)).unwrap();
     // 9:00–12:00 and 13:00–18:00: 8:00 of presence, no core penalty: 1:00 short.
-    assert!(matches!(day.state, DayState::Complete { breakdown } if breakdown.result == hm(1, 0)));
+    assert!(
+        matches!(day.state, DayState::Complete { breakdown, .. } if breakdown.result == hm(1, 0))
+    );
     // Strict (the import, «ثبت سریع»): the approved entry and exit aren't doubled.
     let strict = build::preview_requests(&i, &[((1405, 7), range)], &pair, true);
     assert_eq!(strict.checks, [C::Approved, C::Approved]);
@@ -1253,7 +1497,7 @@ fn preview_counts_a_mission_as_the_days_presence() {
     assert_eq!(p.checks, [C::Ok]);
     let day = p.days.iter().find(|d| d.date == mehr(14)).unwrap();
     assert!(
-        matches!(day.state, DayState::Complete { breakdown } if breakdown.result == Minutes::ZERO)
+        matches!(day.state, DayState::Complete { breakdown, .. } if breakdown.result == Minutes::ZERO)
     );
     // 13 has an entry in the system: a mission would stand over it.
     let p = build::preview_requests(&i, &[((1405, 7), range)], &[mission(13)], true);
@@ -1466,6 +1710,35 @@ fn leave_limits_warn_past_the_womens_day_and_the_sick_days() {
     };
     let p = build::preview_requests(&i, &[((1405, 7), range)], &[women(13), women(14)], false);
     assert_eq!(p.checks, [C::Ok, C::WomenDayTaken]);
+}
+
+/// An hourly leave longer than the cap (4:00 by default, asked 1405/09/25) is only warned of;
+/// `0:00` is no cap.
+#[test]
+fn an_hourly_leave_past_the_cap_is_warned_of() {
+    use dto::{ImportCheck as C, RequestDto as R};
+    let hourly = |d: u8, from: Minutes, to: Minutes| R::HourlyLeave {
+        date: mehr(d),
+        start: from,
+        end: to,
+        note: String::new(),
+    };
+    let reqs = [
+        hourly(12, hm(8, 0), hm(12, 0)),
+        hourly(13, hm(8, 0), hm(12, 1)),
+    ];
+    let range = mehr_range(1, 30);
+    let policy = Policy::default();
+    let i = inputs(&policy, &[], &[], &[], hm(14, 12));
+    let p = build::preview_requests(&i, &[((1405, 7), range)], &reqs, false);
+    assert_eq!(p.checks, [C::Ok, C::HourlyLeaveTooLong]);
+    let policy = Policy {
+        hourly_leave_max: Minutes::ZERO,
+        ..Policy::default()
+    };
+    let i = inputs(&policy, &[], &[], &[], hm(14, 12));
+    let p = build::preview_requests(&i, &[((1405, 7), range)], &reqs, false);
+    assert_eq!(p.checks, [C::Ok, C::Ok]);
 }
 
 /// In 10:00 and out 10:18 as manual requests, back in at 10:18 by the device (asked 1405/09/18: Today
