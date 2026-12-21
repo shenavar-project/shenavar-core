@@ -92,6 +92,10 @@ after_window = "خروج {at} بعد از {count_until} است؛ تا {count_unt
 needs_leave = "ورود {at} بعد از {core_start} است؛ امروز مرخصی می‌خواهد."
 long_gap = "از {start} تا {end} بیرون بودی؛ این وقفه مرخصی ساعتی می‌خواهد."
 
+# Sent to the system as the note on a remote day's manual punches (the day panel, problems)
+[request]
+telework_note = "دورکاری"
+
 # One request in words, as the confirm dialog lists it. {day} is «یکشنبه ۱۹ مهر»; {days} is a day
 # or «از {from} تا {until}» (range).
 [request.desktop]

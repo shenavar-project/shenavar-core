@@ -1,0 +1,263 @@
+# The day panel («جزئیات روز»): a day of the calendar, beside it (desktop) or as a sheet (phone).
+# What the day came to and where that comes from, its problems, the timeline, noted times, the
+# formula, the system's own figures, what the system has for the day, and requests for it.
+
+# The panel's title, and its close button
+title = "جزئیات روز"
+close = "بستن"
+
+[desktop]
+# The close button's name for screen readers
+close_label = "بستن جزئیات"
+
+# The big line under the date: what the day came to, or its state
+[state]
+# A day still to come (the phone: the line under it)
+future = "هنوز نرسیده"
+
+[state.desktop]
+# Late with no leave: the day's own result, then what the balance takes for it
+counted = "{result} · در تراز {counted}"
+# {reason} is why the day is incomplete (common.toml: [reason], [missing])
+incomplete = "ناقص: {reason}"
+# {name} is a whole-day leave's name (common.toml: [whole_day])
+daily_leave = "مرخصی {name}"
+in_progress = "در جریان"
+unknown = "نامشخص"
+
+# The line under it: where the day's figures come from
+[source.desktop]
+noted = "از یادداشت خودت؛ سامانه هنوز تردد این روز را ندارد"
+pending = "تردد تأییدنشده دارد؛ حساب شده و فقط تأیید سرپرست مانده"
+approved = "از ترددهای سامانه، تأییدشده"
+rejected = "ترددهای این روز در سامانه رد شده‌اند"
+
+[source.phone]
+daily_leave = "مرخصی {name} · کل روز"
+noted = "از ساعت‌های یادداشت‌شده · در سامانه نیست"
+# Entered after the core start with no leave: until one, the balance takes the whole day
+absent = "در تراز: {result}، تا مرخصی بگیری"
+# An incomplete past day: what the balance took for it
+counted_without_leave = "در تراز: {result}، بدون این مرخصی"
+counted_pairs = "در تراز: {result}، فقط با جفت‌های کامل"
+# A work day with nothing punched
+rejected = "ترددهای این روز رد شده‌اند · روز کاری بی‌تردد"
+no_punches = "بدون تردد · روز کاری بی‌تردد"
+# Otherwise: where the punches came from ({from}), then their approval (common.toml: [approval])
+device = "از تردد دستگاه"
+manual = "از درخواست دستی"
+punches = "{from}، {approval}"
+punches_core_deficit = "کسری ساعت ثابت · {from}، {approval}"
+
+# The day's problems (desktop: «مشکلات»; their lines are common.toml's [issue])
+[issues.desktop]
+title = "مشکلات"
+late_entry = "ورود {at} بعد از {core_start} است: این روز مرخصی می‌خواهد."
+
+# Two entries or two exits: a box of its own (phone; its text is common.toml's [wrong_side])
+[wrong_side.phone]
+title = "جهت یک تردد"
+
+# An entry after the core start: a box of its own (phone), then what the leave must cover
+[late.phone]
+title = "ورود بعد از {core_start}"
+text = "ورودت {at} بود. ورود بعد از {core_start} یعنی این روز مرخصی می‌خواهد."
+ask_leave = "درخواست مرخصی…"
+
+# The timeline: the day's hours, presence, leaves and what was taken off
+[timeline]
+# {from} and {until} are whole hours: «تایم‌لاین ۸ تا ۱۸»
+title = "تایم‌لاین {from} تا {until}"
+# Over the bar: the floating hours either side of the core hours
+float = "شناور"
+
+[timeline.desktop]
+# The bar's name for screen readers
+label = "حضور در طول روز"
+core = "ساعت ثابت"
+# The core hours, when a shortage in them counts twice
+core_double = "ساعت ثابت · کسری دو برابر"
+# Tooltips: before and after the hours that count, a presence, a leave, what was taken off
+before = "پیش از {count_from} حساب نمی‌شود"
+after = "پس از {count_until} حساب نمی‌شود"
+presence = "{start} تا {end}"
+presence_pending = "{start} تا {end} · تأییدنشده، حساب شده"
+leave = "مرخصی {start} تا {end}"
+late = "تأخیر L {span}"
+early = "زودرفتن E {span}"
+unpaired = "تردد بی‌جفت"
+
+[timeline.phone]
+core = "ساعت ثابت · دو بار"
+
+# Under the bar: what each colour is
+[timeline.legend.desktop]
+presence = "حضور"
+hourly_leave = "مرخصی ساعتی"
+core_deficit = "کسری ساعت ثابت"
+unapproved = "تأییدنشده (حساب شده)"
+unpaired = "بی‌جفت"
+
+[timeline.legend.phone]
+presence = "حضور {start} تا {end}"
+presence_noted = "حضور از یادداشت {start} تا {end}"
+deficit = "کسری"
+# {hour} is the core start's hour
+late = "تأخیر بعد از {hour}"
+leave = "مرخصی"
+leave_invalid = "مرخصی حساب‌نشده"
+
+# Noted times: an arrival and a departure kept on this device until the system has the day's
+[noted]
+title = "ساعت‌های یادداشت‌شده"
+
+[noted.desktop]
+# The editor's label: a remote day, today, another day
+label_telework = "ورود و خروج این روز دورکاری؛ وقتی به سامانه وصل شدی، از همین‌جا بفرستشان"
+label_today = "ورود و خروج امروز، تا ترددت به سامانه برسد"
+label = "ورود و خروج این روز، برای وقتی سامانه ترددی برایش ندارد"
+# The system has the day's punches now
+superseded = "سامانه ترددهای این روز را دارد؛ این ساعت‌ها دیگر حساب نمی‌شوند."
+# A remote day noted in and out goes to the system as two manual punches: the line, the confirm
+# dialog's title, the button
+not_sent = "دورکاری در سامانه ثبت نشده."
+send_title = "ثبت دورکاری در سامانه"
+send = "ثبت در سامانه…"
+
+[noted.phone]
+# The section's title while nothing is noted
+title_empty = "یادداشت ساعت"
+none = "یادداشت نشده"
+noted = "یادداشت خودت"
+# The time picker: its title ({date} is «۱۹ مهر») and its note
+pick_entry = "ساعت ورود {date}"
+pick_exit = "ساعت خروج {date}"
+pick_note = "فقط روی همین گوشی می‌ماند و به سامانه نمی‌رود."
+# Noted, and the system has nothing for the day: a remote day, another day
+not_sent_telework = "دورکاری در سامانه ثبت نشده. تا ثبت نشود، فقط در شناور حساب است."
+not_sent = "این روز در سامانه ترددی ندارد. تا ثبت نشود، فقط در شناور حساب است."
+send = "ثبت این ساعت‌ها در سامانه…"
+# The day's line in the confirm sheet
+send_note = "از یادداشتت · سامانه برای این روز ترددی ندارد"
+clear = "پاک کردن یادداشت این روز"
+
+# The formula («محاسبه»): how the day's result comes out
+[calc]
+title = "محاسبه"
+
+[calc.desktop]
+# An incomplete past day: what the balance counted ({reason}: why it is incomplete)
+counted_without_leave = "تا درست شود، این روز بدون مرخصی‌ای که جور نیست در تراز است"
+counted_pairs = "{reason}؛ تا درست شود فقط جفت‌های کامل حساب می‌شوند. ترددی که جفت ندارد چیزی اضافه نمی‌کند و تأخیر و تعجیل حدس زده نمی‌شود."
+# Presence, with the hours that count when they are limited ({window} is the next)
+presence = "حضور (از هر ورود تا خروجش)"
+presence_window = "حضور (از هر ورود تا خروجش، {window})"
+window = "{from} تا {until}"
+outside = "بیرون از {window} (حساب نشد)"
+outside_tip = "ورود پیش از شروع یا خروج پس از پایان این بازه حساب نمی‌شود"
+bridged = "شامل فاصله‌های کوتاه (تا {gap_free}، حضور حساب شد)"
+bridged_tip = "رفتن و برگشتن در این مدت حساب نمی‌شود؛ جزو حضور است"
+leave = "+ مرخصی ساعتی (حضور حساب می‌شود)"
+late = "− تأخیر بعد از {core_start} (L، دوباره کم می‌شود)"
+early = "− خروج قبل از {core_end} (E، دوباره کم می‌شود)"
+worked = "= کارکرد"
+doubled = "+ کسری ساعت ثابت، دوباره"
+doubled_tip = "بعد از شروع ساعت ثابت آمده‌ای یا پیش از پایانش رفته‌ای"
+result = "لازم − کارکرد = {required} − {worked}"
+result_doubled = "لازم − کارکرد + کسری دوباره = {required} − {worked} + {doubled}"
+# Entered after the core start with no leave: the whole day, in the balance
+absent = "در تراز: ورود بعد از {core_start} بدون مرخصی، کل روز"
+absent_tip = "تا مرخصی بگیری، این روز مثل روز غایب حساب می‌شود (تنظیمات ← قوانین)"
+# The shortage as the system counts it
+deficit = "کسری"
+deficit_tip = "حضور بین {float_start} تا {float_end} از کارکرد لازم کمتر است؛ اضافه‌کار بیرون این بازه پوششش نمی‌دهد"
+
+[calc.phone]
+presence = "حضور"
+presence_span = "حضور ({first} تا {last})"
+leave = "مرخصی"
+bridged = "فاصله‌ی کوتاه، حضور حساب شد"
+outside = "بیرون از {from} تا {until}، حساب نشد"
+late = "تأخیر بعد از {core_start} (L)"
+early = "تعجیل قبل از {core_end} (E)"
+worked = "کارکرد"
+required = "لازم"
+doubled = "کسری ساعت ثابت، دو برابر"
+result = "نتیجه"
+counted_partly = "در تراز، تا کامل شود"
+absent = "در تراز، تا مرخصی بگیری"
+# Under the formula: an hourly leave that doesn't count, an incomplete day, a day counted whole
+invalid_leave = "مرخصی ساعتی حساب نشد: مرخصی صبح فقط از {float_start} تا ساعت ورود معتبر است."
+unpaired = "یک تردد جفت ندارد"
+counted_pairs = "{missing}؛ تا درست شود، فقط جفت‌های کامل حساب می‌شوند: ترددی که جفت ندارد چیزی اضافه نمی‌کند و تأخیر و تعجیل حدس زده نمی‌شود."
+absent_note = "«نتیجه» حساب خود روز است؛ تا مرخصی نگیری، تراز کل روز را کسری می‌گذارد."
+
+# Shenavar's result against the system's own for the day, under the formula
+[compare]
+same = "یکسان"
+
+[compare.desktop]
+ours = "شناور: "
+system = "سامانه: "
+no_data = "داده‌ای نیست"
+# They differ: a pending request explains it, or they differ, or one side has no figure
+pending = "در انتظار تأیید"
+differs = "فرق دارد"
+no_system = "سامانه هنوز حساب نکرده"
+no_ours = "شناور حساب نکرده"
+report_hint = "اگر فکر می‌کنی شناور اشتباه کرده، گزارش بفرست."
+report = "ارسال گزارش…"
+
+[compare.phone]
+ours = "شناور "
+system = " · سامانه "
+no_data = "هنوز ندارد"
+no_system = "منتظر سامانه"
+differs = "متفاوت"
+
+# The system's own figures for the day (desktop)
+[system.desktop]
+title = "جزئیات سامانه"
+presence = "حضور"
+leave = "مرخصی"
+mission = "مأموریت"
+overtime = "اضافه‌کار"
+deficit = "کسری"
+net = "خالص (کسری − اضافه‌کار)"
+
+# What the system has for the day: its punches and leaves, each with its approval
+[inputs.desktop]
+title = "ترددها و مرخصی‌ها در سامانه"
+# After a punch's direction and time
+manual = " · دستی"
+unlisted = " · دستی، در گزارش سامانه نیست"
+mission = " · ماموریت دورکاری"
+unlisted_note = "درخواست این تردد در بایگانی «تأییدشده» است، ولی در گزارش تردد سامانه نیست. شاید سامانه عوضش کرده یا حذفش کرده؛ یک بار خودت در سامانه نگاهش کن. تا وقتی در گزارش نیاید، در انتظار حساب می‌شود."
+hourly_leave = "مرخصی ساعتی {start} تا {end}"
+whole_day_leave = "مرخصی {name}"
+unknown_leave = "مرخصی نامشخص"
+# A pending request's buttons, and the confirm dialog's title for withdrawing it
+edit = "ویرایش"
+withdraw = "حذف"
+withdraw_title = "حذف درخواست از سامانه"
+
+[inputs.phone]
+title = "در سامانه"
+# Under a punch: where it came from
+device = "دستگاه"
+mission = "ماموریت"
+manual = "درخواست دستی"
+# A pending manual punch's sheet title, before the date
+manual_entry = "ورود دستی"
+manual_exit = "خروج دستی"
+
+# New requests for the day
+[requests]
+title = "درخواست برای این روز"
+
+[requests.desktop]
+punch = "ورود و خروج دستی"
+# The pull-down of leave kinds: its name for screen readers, and its button
+leave_label = "مرخصی برای این روز"
+leave = "مرخصی"
+overtime = "مجوز اضافه‌کار"

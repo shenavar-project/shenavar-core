@@ -205,10 +205,10 @@ def match(literal, values):
     """"whole": the literal is a catalog value, its placeholders standing for the value's (a piece
     the code joined being a whole sentence's start or end there); "part": only somewhere inside one
     (a short word is easily inside another text, so a part is listed for a look by eye); None."""
-    pieces = [JOINER.sub("", p) for p in literal.split(ARG)]
-    whole = re.compile("^" + ".*?".join(re.escape(p) for p in pieces) + "$", re.S)
-    if any(whole.search(v) for v in values):
-        return "whole"
+    for pieces in (literal.split(ARG), [JOINER.sub("", p) for p in literal.split(ARG)]):
+        whole = re.compile("^" + ".*?".join(re.escape(p) for p in pieces) + "$", re.S)
+        if any(whole.search(v) for v in values):
+            return "whole"
     part = re.compile(".*?".join(re.escape(p) for p in pieces if p), re.S)
     return "part" if any(part.search(v) for v in values) else None
 
