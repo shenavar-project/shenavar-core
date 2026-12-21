@@ -1,0 +1,10 @@
+[package]
+name = "text"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+# Every text the apps show, as constants and functions made from `core/text/*.toml` at build time
+# (`text-gen`). No dependencies: the desktop's wasm UI uses it as is.
+[build-dependencies]
+text-gen = { path = "../text-gen" }

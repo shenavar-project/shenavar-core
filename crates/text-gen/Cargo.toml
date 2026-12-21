@@ -1,0 +1,11 @@
+[package]
+name = "text-gen"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+# The text catalog (`core/text/*.toml`) read, checked and written out as code: Rust for the `text`
+# crate's build script, Dart for the phone (`text-gen dart`). Host only; nothing here runs in an app.
+[dependencies]
+toml.workspace = true
+thiserror.workspace = true

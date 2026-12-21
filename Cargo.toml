@@ -3,7 +3,7 @@
 # through crates/mobile-ffi) both run. Each app has it as its `core/` submodule.
 [workspace]
 resolver = "3"
-members = ["crates/app-core", "crates/dev-api", "crates/domain", "crates/dto", "crates/io", "crates/mock-elmosanat", "crates/mobile-ffi", "crates/pair", "crates/provider", "crates/provider-elmosanat", "crates/provider-es", "crates/rules", "crates/secrets", "crates/store", "crates/sync"]
+members = ["crates/app-core", "crates/dev-api", "crates/domain", "crates/dto", "crates/io", "crates/mock-elmosanat", "crates/mobile-ffi", "crates/pair", "crates/provider", "crates/provider-elmosanat", "crates/provider-es", "crates/rules", "crates/secrets", "crates/store", "crates/sync", "crates/text", "crates/text-gen"]
 
 [workspace.package]
 version = "1.1.1"
@@ -13,6 +13,7 @@ edition = "2024"
 domain = { path = "crates/domain" }
 dto = { path = "crates/dto" }
 rules = { path = "crates/rules" }
+text = { path = "crates/text" }
 provider = { path = "crates/provider" }
 async-trait = "0.1"
 serde_json = "1"

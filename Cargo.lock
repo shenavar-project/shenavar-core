@@ -4229,6 +4229,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "text"
+version = "1.1.1"
+dependencies = [
+ "text-gen",
+]
+
+[[package]]
+name = "text-gen"
+version = "1.1.1"
+dependencies = [
+ "thiserror",
+ "toml",
+]
+
+[[package]]
 name = "thiserror"
 version = "2.0.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"

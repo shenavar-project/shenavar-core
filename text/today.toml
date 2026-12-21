@@ -1,0 +1,203 @@
+# Today («امروز»): when you can leave, the ring of the day, today's punches, the hours and the
+# balance, this week. The words for a punch, an approval or a kind of day are in common.toml.
+
+# The screen's title (the toolbar; the phone's tab)
+title = "امروز"
+
+[desktop]
+# The toolbar's button that opens the widget: its name, and its tooltip
+widget = "ویجت امروز"
+widget_tip = "ویجت امروز: یک پنجره‌ی کوچک همیشه رو"
+
+# The line over the headline: «یکشنبه ۱۹ مهر ۱۴۰۵ · حضوری», then these when they apply
+[date_line]
+from_note = "از یادداشت خودت"
+
+[date_line.desktop]
+unapproved = "با تردد تأییدنشده"
+
+# The headline (big), and the line under it (_sub)
+[headline]
+# Still in, time still owed; past it, «از ساعت …»
+leave_at = "ساعت {time} می‌توانی بروی"
+leave_from = "از ساعت {time} می‌توانی بروی"
+# Under it, two parts joined by « · »: where the day counts from, then what is left
+since_noted = "از ورود {time} (یادداشت خودت)"
+since = "از ورود {time}"
+left = "هنوز {span} مانده"
+no_deficit_after = "از {time} به بعد بدون کسری هستی"
+# The system has no entry for today yet
+no_punch_yet = "ورودت هنوز نرسیده"
+# An hourly leave reaches the evening: its start, or this
+evening_leave = "مرخصی عصر ثبت شده"
+evening_leave_sub = "مرخصی عصری از وقتی بروی تا آخر ساعت شناور حساب می‌شود."
+# Came too late to reach zero today
+out_of_reach = "امروز به صفر نمی‌رسی؛ تا {until} هم {left} کسری می‌ماند"
+out_of_reach_sub = "بعد از ساعت {until} حساب نمی‌شود. کسری را روزهای دیگر جبران کن یا با مرخصی ساعتی پرش کن."
+# Gone for the day: {result} is «۰:۲۴ کسری» or «۰:۱۲ اضافه‌کار»
+done = "امروز تمام شد · {result}"
+done_sub = "کارکرد {worked}"
+day_off = "امروز تعطیل است"
+daily_leave = "امروز مرخصی هستی"
+# Under it, the side the day lacks (common.toml's missing and reason)
+incomplete = "ترددهای امروز ناقص است"
+unknown = "وضعیت امروز معلوم نیست"
+
+[headline.desktop]
+no_punch_yet_sub = "تردد دستگاه معمولاً یک روز بعد به سامانه می‌رسد. ساعت ورودت را پایین یا از منوی نوار سیستم بنویس تا بتوانیم ساعت رفتنت را حساب کنیم."
+
+[headline.phone]
+no_punch_yet_sub = "تردد دستگاه معمولاً یک روز بعد به سامانه می‌رسد. ساعت ورودت را پایین بنویس تا ساعت رفتنت را حساب کنیم."
+day_off_sub = "خوش بگذره."
+daily_leave_sub = "این روز بدون کسری حساب می‌شود."
+
+# While still in, two exit times side by side under the headline: zero for today alone, and the
+# time that brings the period's balance to zero
+[exits.desktop]
+today = "بدون کسری امروز"
+today_sub = "فقط با ترددهای امروز"
+with_balance = "با تراز {period}"
+# Under the second time, two parts joined by « · »: the balance so far, then how long or when
+balance_zero = "تراز {period} تا دیروز صفر است"
+balance = "تراز {period} تا دیروز: {result}"
+more = "{span} دیگر"
+from_now = "از همین حالا"
+not_today = "امروز به صفر نمی‌رسد"
+not_today_sub = "حتی تا آخر امروز {span} کم می‌ماند"
+
+# The ring: time credited so far out of the required day; past it, a second lap of overtime
+[ring]
+# In its middle, under the hours worked
+under = "از {required} · {percent}٪"
+over = "{percent}٪ · {overtime} اضافه‌کار"
+# The key under it, while there are two laps
+overtime = "اضافه‌کار"
+
+[ring.desktop]
+# What a screen reader says for the ring
+label = "{credited} از {required}"
+worked = "کارکرد تا این لحظه"
+
+[ring.phone]
+label = "{credited} از {required}، {percent} درصد"
+label_over = "{credited} از {required}، {percent} درصد، {overtime} اضافه‌کار"
+worked = "کارکرد"
+
+# Today's punches, noting your own times, today's leaves
+[punches]
+title = "ترددهای امروز"
+
+[punches.desktop]
+# The field for your own times, while the system has none for today
+noted_label = "ورود و خروج امروز، تا ترددت به سامانه برسد"
+
+[punches.phone]
+# Where a time came from, beside it
+device = "دستگاه"
+noted = "یادداشت خودت"
+# Under «خروج», while there is none yet
+early_exit = "رفتن قبل از {time} دو بار کم می‌شود."
+punch_or_note = "خروجت را بزن یا اینجا یادداشت کن."
+punch_it = "خروجت را با دستگاه بزن."
+# The buttons that note now, or another time
+note_entry = "یادداشت ورود · {time}"
+note_exit = "یادداشت خروج · {time}"
+noting = "در حال یادداشت…"
+other_time = "ساعت دیگر"
+entry_time = "ساعت ورود"
+exit_time = "ساعت خروج"
+picker_note = "فقط روی همین گوشی می‌ماند و به سامانه نمی‌رود."
+clear = "پاک کردن یادداشت امروز"
+foot = "تا تردد دستگاه برسد، شناور با همین ساعت‌ها حساب می‌کند. یادداشت فقط روی همین گوشی می‌ماند و به سامانه نمی‌رود."
+# The toast after noting, and its button
+noted_entry_at = "ورود {time} یادداشت شد"
+noted_exit_at = "خروج {time} یادداشت شد"
+noted_entry = "ورود یادداشت شد"
+noted_exit = "خروج یادداشت شد"
+undo = "برگرداندن"
+
+# Beside the leave time: a late entry needs a leave, a long break needs one, a punch may have the
+# wrong side (common.toml's wrong_side)
+[warnings.phone]
+late = "ورودت {at} بود، بعد از {core_start}: امروز مرخصی می‌خواهد."
+late_absent = "ورودت {at} بود، بعد از {core_start}: امروز مرخصی می‌خواهد. وگرنه کل روز کسری حساب می‌شود."
+gap = "از {start} تا {end} بیرون بودی، بیش از {minutes} دقیقه: مرخصی ساعتی می‌خواهد."
+ask_leave = "درخواست مرخصی…"
+
+# The hours and the balance
+[times]
+balance_until_yesterday = "تراز {period} تا دیروز"
+
+[times.desktop]
+title = "ساعت‌ها و تراز"
+core_left = "تا پایان ساعت ثابت ({time})"
+if_out_now = "اگر الان ({time}) بروی"
+# Leaving later by the period's catch-up share clears its deficit by the end
+catch_up = "برای جبران کسری دوره (روزی {span} بیشتر)"
+catch_up_exit = "خروج {time}"
+# The formula under «اگر الان بروی», its terms joined by + − =
+presence = "حضور {span}"
+leave = "مرخصی {span}"
+late = "تأخیر بعد از {time} {span}"
+early = "زودتر از {time} {span}"
+worked = "کارکرد {span}"
+
+[times.phone]
+if_out_now = "اگر الان بروی ({time})"
+presence = "{span} حضور"
+leave = "{span} مرخصی"
+late = "{span} تأخیر بعد از {time}"
+early = "{span} زودتر از {time}"
+worked = "{span} کارکرد"
+doubled = "کسری ساعت ثابت دو برابر"
+# {span} is bold
+catch_up = "روزی {span} بیشتر بمان تا تراز دوره صفر شود"
+
+# This week, Saturday to Wednesday
+[week]
+title = "این هفته"
+
+[week.desktop]
+# Today's day in the list: «یکشنبه ۱۹ · امروز»
+today = "{weekday} {day} · امروز"
+# A day's word in place of its hours
+in_progress = "در جریان"
+leave = "مرخصی"
+incomplete = "ناقص"
+telework = "دورکاری"
+# The last row, to Balance
+balance = "تراز {period}"
+# Under the list
+now = "امروز {date} · ساعت {time}"
+
+[week.phone]
+today = "امروز"
+
+# What needs you today, a line each (only when it applies)
+[alerts.phone]
+update = "نسخه {version} آمده"
+update_page = "تازه‌هایش را ببین؛ فایلش در صفحه‌ی انتشار است"
+update_install = "تازه‌هایش را ببین و نصبش کن"
+occasion = "مناسبت امروز، طبق سامانه"
+birthday = "تولدت مبارک!"
+birthday_sub = "جشن کوچکت اینجاست."
+colleagues = "تولد {names}"
+colleagues_sub = "یک پیام آماده برای تبریک"
+upcoming = "تولدهای پیش رو"
+upcoming_tomorrow = "{name}، فردا"
+upcoming_in = "{name}، {days} روز دیگر"
+women_day = "روز بانوان این دوره مانده"
+women_day_last = "دوره امروز تمام می‌شود."
+women_day_left = "{days} روز تا پایان دوره."
+later = "بعداً"
+request = "درخواست"
+remote_one = "یک روز دورکاری در سامانه نیست"
+remote_many = "{count} روز دورکاری در سامانه نیست"
+remote_sub = "از یادداشتت به سامانه بفرست."
+
+# The period's problems on Today (experiment «مشکلات داخل امروز»)
+[issues.phone]
+title = "مشکلات دوره"
+all_clear = "همه چیز مرتب است"
+all_count = "همه‌ی مشکلات ({count})"
+all = "همه‌ی مشکلات و درخواست‌ها"

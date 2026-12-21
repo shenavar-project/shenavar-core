@@ -47,6 +47,8 @@ crates/
   dto/                 the versioned types the apps read (golden files in tests/golden)
   mobile-ffi/          AppCore for the phone, one C function; the demo runs the mock in-process
   dev-api/             AppCore over HTTP, to look at the DTOs with curl (development only)
+  text/, text-gen/     every text the apps show, as code made from the catalog (Rust, and Dart for the phone)
+text/                  the text catalog: every text both apps show, a file per screen (TOML, Persian)
 fixtures/              captured answers of both systems (names and ids replaced), mock personas
 docs/                  what is known about both systems; every config.toml and policy.toml field
 policy.toml            the default rules

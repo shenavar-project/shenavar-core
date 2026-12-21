@@ -63,6 +63,10 @@ crates/
   mobile-ffi/  the core on the phone: `AppCore` behind `shenavar_call(method, json)`; the demo runs
                `mock-elmosanat` in-process on loopback. Built with `--profile mobile`
   dev-api/     AppCore over HTTP, for inspecting DTOs with curl (dev only)
+  text/        every text the apps show, as code made from the catalog `text/*.toml` at build time
+  text-gen/    reads and checks the catalog, writes it as Rust (`text`'s build script) or Dart (`text-gen dart`,
+               the phone's `make text`)
+text/          the text catalog: every text both apps show, a file per screen and `common.toml`, Persian
 fixtures/      sanitized sample responses (no real names, no cookies, no passwords)
   mehr-1405/         persona data generated from the mock
   elmosanat-html/    pages captured at the office + index.json (attendance times moved, see below)
@@ -688,6 +692,22 @@ is the final reference; checking and deciding are the user's; report a mistake),
 «تو»): "for disclaimer use this text instead". The line under the old title is gone. Only the phone's last point
 differs (shake the phone or Settings' «گزارش مشکل», where the desktop's names the flag). `DISCLAIMER_REVISION` is 3.
 
+Decided by the user (1405/09/30; "for all texts, I want to use i18n, for both mobile and desktop version, and
+readable from a toml file", then "I want to read all texts and change them for better ux writing, and ui design";
+spec `docs/superpowers/specs/2026-12-21-text-catalog-design.md`):
+
+- Every text either app shows lives in one catalog, `text/*.toml` (a file per screen, `common.toml` for the shared
+  words), in Persian only: asked back, the goal is one place to read and reword, not a second language and not
+  editing at run time. `crates/text` is it as Rust; the phone's `make text` writes it as Dart (`lib/core/text.g.dart`).
+  What one app says alone, or differently, is in that table's `[desktop]` or `[phone]`. A text with two or more
+  placeholders takes them by name, so a rewrite that moves them can't swap two values.
+- Texts move in byte for byte (`scripts/text-moved.py` checks a move against the commit before it); rewording comes
+  after, in its own commits with their CHANGELOG lines. Moved first: the shared words (`ui/src/status.rs`, part of
+  `lib/ui/words.dart`) and Today in both apps; then a screen at a time. A moved file keeps no Persian literal
+  (`ui/tests/no_persian.rs`, the phone's `test/text_test.dart`).
+- Not in the catalog: the servers' own wording (the adapters, the mock), logs and internal errors, tests, Persian
+  digits and the calendar's names (formatting), and the platforms' app names and permission texts.
+
 Proposed by Claude (1405/09/25, after round three), not yet confirmed by the user (change freely if they say
 otherwise):
 
@@ -957,6 +977,7 @@ page (national code, …) are never read.
 - Every user-visible change gets a line in the app's `CHANGELOG.md` (Persian, under «نسخه بعد»; each app
   shows it on its «تغییرات» screen): a change here that either app shows goes into that app's.
 
+- A text the apps show goes into the catalog (`text/*.toml`), never into code as a literal.
 - Never store passwords, cookies or tokens in SQLite, config files, logs or fixtures.
 - Never auto-register punches. The app reads data and submits only requests the system itself offers (manual
   in/out, hourly/daily/sick leave, overtime permit, and on the new system a telework mission), and only from each

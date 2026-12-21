@@ -1,0 +1,127 @@
+# Words many screens share: what a day, a punch, a request or a problem is called.
+#
+# How to read this catalog (every file here):
+# - A table is a part of a screen; a key's comment says where it shows.
+# - {name} is filled in by the app: a time («۸:۰۵»), a span («۱:۳۰»), a date, a name.
+# - [….desktop] and [….phone] hold what only that app says, or what it says differently.
+# Change a text here, not in the code; both apps are built from this.
+
+# Between the items of a list: «علی، مریم»
+list_comma = "، "
+
+# A punch's direction, as a row or a column names it
+[punch]
+entry = "ورود"
+exit = "خروج"
+# A punch the day doesn't have yet (Today's exit row)
+not_recorded = "ثبت نشده"
+
+# A punch's or a request's approval, beside its dot
+[approval]
+approved = "تأییدشده"
+pending = "در انتظار تأیید"
+rejected = "ردشده"
+unknown = "نامشخص"
+
+# The kind of a day: Today's date line, the day panel, the calendar
+[day_kind]
+work = "حضوری"
+telework = "دورکاری"
+weekend = "تعطیل آخر هفته"
+holiday = "تعطیل رسمی"
+
+# Why a day is incomplete
+[reason]
+no_punches = "بدون تردد"
+unpaired_punch = "تردد بی‌جفت"
+invalid_leave = "مرخصی ساعتی با ترددها جور نیست"
+unknown = "ناقص"
+
+# Which side an incomplete day lacks, in place of «تردد بی‌جفت» (asked 1405/09/25: never «ورود یا خروج»)
+[missing]
+entry_and_exit = "ورود و خروج ثبت نشده"
+exit = "خروج ثبت نشده"
+entry = "ورود ثبت نشده"
+
+# Two entries without an exit, or two exits without an entry: the system likely recorded one the
+# wrong way round (Today, the day panel)
+[wrong_side]
+two_entries = "سامانه {time} را ورود ثبت کرده، نه خروج. اگر خروج بوده، اصلاحش را از سامانه بخواه؛ خروج تازه از شناور این روز را کامل نمی‌کند."
+two_exits = "سامانه {time} را خروج ثبت کرده، نه ورود. اگر ورود بوده، اصلاحش را از سامانه بخواه؛ ورود تازه از شناور این روز را کامل نمی‌کند."
+
+# A problem in a line: Problems, the day panel
+[issue]
+unpaired_punch = "تردد ناقص"
+late_entry = "ورود بعد از ساعت ثابت؛ مرخصی بگیر"
+long_gap = "وقفه‌ی بلند بی‌مرخصی؛ مرخصی ساعتی بگیر"
+no_punches = "روز کاری بدون تردد"
+invalid_leave = "مرخصی ساعتی با ترددها جور نیست"
+work_on_day_off = "کار در روز تعطیل، بیرون از تراز"
+pending_request = "درخواست در انتظار تأیید"
+rejected_request = "درخواست ردشده"
+remote_not_entered = "دورکاری در سامانه ثبت نشده"
+duplicate_leave = "مرخصی در سامانه دو بار ثبت شده"
+unknown = "مورد نامشخص"
+
+[issue.desktop]
+# An incomplete day's problem with the side it lacks: «تردد ناقص: خروج ثبت نشده»
+unpaired_punch_side = "تردد ناقص: {side}"
+
+# A whole-day leave's name, after «مرخصی»
+[whole_day]
+daily = "روزانه"
+sick = "استعلاجی"
+# The women's day off on the old system, and on the new one
+women = "استعلاجی خانم‌ها"
+women_es = "بانوان"
+unpaid = "بدون حقوق"
+
+# A leave's time, under its name in a list (Today's punches)
+[leave.phone]
+hours = "{start} تا {end} · {span}"
+whole_day = "کل روز"
+
+# A remark on an arrival or departure time: Today, the day panel
+[note.desktop]
+before_float = "ورود {at} پیش از {float_start} است؛ همه‌اش حساب می‌شود."
+late_in_core = "بعد از {core_start} آمدی؛ {late} تأخیر دو برابر کم می‌شود."
+early_in_core = "پیش از {core_end} رفتی؛ {early} زودتر رفتن دو برابر کم می‌شود."
+overtime = "{overtime} اضافه‌کار."
+before_window = "ورود {at} پیش از {count_from} است؛ از {count_from} حساب می‌شود."
+after_window = "خروج {at} بعد از {count_until} است؛ تا {count_until} حساب می‌شود."
+needs_leave = "ورود {at} بعد از {core_start} است؛ امروز مرخصی می‌خواهد."
+long_gap = "از {start} تا {end} بیرون بودی؛ این وقفه مرخصی ساعتی می‌خواهد."
+
+# One request in words, as the confirm dialog lists it. {day} is «یکشنبه ۱۹ مهر»; {days} is a day
+# or «از {from} تا {until}» (range).
+[request.desktop]
+range = "از {from} تا {until}"
+manual_entry = "ورود دستی {day} · ساعت {time}"
+manual_exit = "خروج دستی {day} · ساعت {time}"
+hourly_leave = "مرخصی ساعتی {day} · {start} تا {end}"
+daily_leave = "مرخصی روزانه {days}"
+sick_leave = "مرخصی استعلاجی {days}"
+women_leave = "استعلاجی خانم‌ها {days}"
+unpaid_sick_leave = "مرخصی استعلاجی بدون حقوق {days}"
+unpaid_leave = "مرخصی بدون حقوق {days}"
+overtime_permit = "مجوز اضافه‌کار {day} · {start} تا {end}"
+mission = "ماموریت دورکاری {day} · {start} تا {end}"
+withdraw_entry = "حذف درخواست ورود دستی {day} · ساعت {time}"
+withdraw_exit = "حذف درخواست خروج دستی {day} · ساعت {time}"
+# A leave of several days is withdrawn whole: {id} is its sheet's number
+withdraw_leave_range = "حذف مرخصی برگه {id} ({from} تا {until}، همه روزها)"
+withdraw_leave = "حذف مرخصی برگه {id} (از {day}، همه روزها)"
+withdraw_mission = "حذف ماموریت دورکاری {day} · {start} تا {end}"
+# An edit: the request it replaces, then the new one
+edit = "ویرایش {before} ← {after}"
+leave_sheet = "مرخصی برگه {id} (از {day})"
+previous = "درخواست قبلی"
+unknown = "درخواست نامشخص"
+
+# The sync state under a page's title (phone)
+[sync.phone]
+syncing = "در حال همگام‌سازی…"
+demo = "نسخه نمایشی · داده‌های {month} {year}"
+offline = "بیرون از شبکه دفتر · {error}"
+synced = "همگام‌شده {time} · در شبکه دفتر"
+never = "هنوز همگام نشده"
