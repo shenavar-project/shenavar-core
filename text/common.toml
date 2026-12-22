@@ -129,3 +129,48 @@ demo = "نسخه نمایشی · داده‌های {month} {year}"
 offline = "بیرون از شبکه دفتر · {error}"
 synced = "همگام‌شده {time} · در شبکه دفتر"
 never = "هنوز همگام نشده"
+
+# A result: a day's, or a period's balance («۲:۴۰ کسری»). The desktop's narrow calendar cells
+# keep the figure and show + or − for the word.
+[result]
+deficit = "{span} کسری"
+overtime = "{span} اضافه‌کار"
+even = "بدون کسری"
+
+# A period: a month, or one that starts mid-month, «دوره مهر ۱۴۰۵» ({month} is «مهر ۱۴۰۵»)
+[period]
+title = "دوره {month}"
+
+[period.desktop]
+# For «تراز این …»: a whole month, or a period that starts mid-month
+word_month = "ماه"
+word_period = "دوره"
+
+# A leave balance in days and the rest (desktop): «۱۴ روز و ۳:۱۵», «۲ روز»
+[duration.desktop]
+days = "{days} روز"
+days_and = "{days} روز و {span}"
+
+# A length of time for screen readers (phone): «۵ ساعت و ۵۲ دقیقه»
+[duration.phone]
+minutes = "{minutes} دقیقه"
+hours = "{hours} ساعت"
+hours_and = "{hours} ساعت و {minutes} دقیقه"
+
+[date]
+# From one date to another: «۲۱ شهریور تا ۲۰ مهر»
+range = "{from} تا {until}"
+
+[date.desktop]
+# The next birthday: «امروز», «فردا», «۲۵ روز دیگر», then the age it brings
+today = "امروز"
+tomorrow = "فردا"
+in_days = "{days} روز دیگر"
+birthday = "{when}، {age} سالگی"
+
+# How long ago (desktop): «همین الان», «۲ دقیقه پیش»
+[ago.desktop]
+now = "همین الان"
+minutes = "{n} دقیقه پیش"
+hours = "{n} ساعت پیش"
+days = "{n} روز پیش"

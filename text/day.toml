@@ -14,15 +14,15 @@ close_label = "بستن جزئیات"
 [state]
 # A day still to come (the phone: the line under it)
 future = "هنوز نرسیده"
+in_progress = "در جریان"
+# {name} is a whole-day leave's name (common.toml: [whole_day])
+daily_leave = "مرخصی {name}"
 
 [state.desktop]
 # Late with no leave: the day's own result, then what the balance takes for it
 counted = "{result} · در تراز {counted}"
 # {reason} is why the day is incomplete (common.toml: [reason], [missing])
 incomplete = "ناقص: {reason}"
-# {name} is a whole-day leave's name (common.toml: [whole_day])
-daily_leave = "مرخصی {name}"
-in_progress = "در جریان"
 unknown = "نامشخص"
 
 # The line under it: where the day's figures come from
@@ -63,6 +63,11 @@ title = "جهت یک تردد"
 title = "ورود بعد از {core_start}"
 text = "ورودت {at} بود. ورود بعد از {core_start} یعنی این روز مرخصی می‌خواهد."
 ask_leave = "درخواست مرخصی…"
+# After it (Problems too): the hourly leave must reach the entry, or it is over the cap; then what
+# the balance takes meanwhile
+needs_hourly = "مرخصی ساعتی باید از {from} تا ورودت باشد؛ کوتاه‌ترش کافی نیست."
+needs_whole_day = "از {from} تا ورودت بیشتر از {max} است، سقف مرخصی ساعتی؛ پس کل روز."
+meanwhile = "تا مرخصی نگیری، کل روز کسری حساب می‌شود."
 
 # The timeline: the day's hours, presence, leaves and what was taken off
 [timeline]
