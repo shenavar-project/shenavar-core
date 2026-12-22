@@ -7,10 +7,12 @@ requests = "درخواست‌ها"
 chart = "نمودار"
 
 [period]
+range = "{from} تا {until}"
 title = "دوره {month} {year} ({range})"
 title_short = "دوره {month} {year}"
 
 [day_kind]
+telework = "دورکاری"
 work = "حضوری"
 weekend = "تعطیل هفتگی"
 holiday = "تعطیل رسمی"
@@ -48,6 +50,8 @@ balance = "تراز"
 balance_note = "دقیقه: مثبت = کسری، منفی = اضافه‌کار"
 
 [column]
+entry = "ورود"
+exit = "خروج"
 date = "تاریخ"
 jalali = "تاریخ شمسی"
 day = "روز"
@@ -62,9 +66,17 @@ late = "تأخیر ساعت ثابت (L)"
 early = "زودرفتن ساعت ثابت (E)"
 
 [missing]
+entry_and_exit = "ورود و خروج ثبت نشده"
+entry = "ورود ثبت نشده"
+exit = "خروج ثبت نشده"
+unpaired_punch = "تردد بی‌جفت"
+invalid_leave = "مرخصی ساعتی با ترددها جور نیست"
 no_punches = "بدون ورود و خروج"
 
 [leave]
+sick = "استعلاجی"
+women = "استعلاجی خانم‌ها"
+unpaid = "بدون حقوق"
 hourly = "ساعتی {from} تا {until}"
 daily = "روزانه"
 waiting = "{leave} (در انتظار تأیید)"
@@ -89,6 +101,13 @@ balance_note = "اضافه‌کار منهای کسری روزهای کامل"
 average = "میانگین"
 
 [request]
+hourly_leave = "مرخصی ساعتی"
+daily_leave = "مرخصی روزانه"
+sick_leave = "استعلاجی"
+women_leave = "استعلاجی خانم‌ها"
+unpaid_leave = "مرخصی بدون حقوق"
+manual_entry = "ورود دستی"
+manual_exit = "خروج دستی"
 kind = "نوع"
 details = "جزئیات"
 status = "وضعیت"

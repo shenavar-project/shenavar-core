@@ -57,7 +57,7 @@ fn weekday_fa(w: Weekday) -> &'static str {
 fn kind_fa(k: DayKind) -> &'static str {
     match k {
         DayKind::Work => words::day_kind::WORK,
-        DayKind::Telework => text::balance::legend::TELEWORK,
+        DayKind::Telework => words::day_kind::TELEWORK,
         DayKind::Weekend => words::day_kind::WEEKEND,
         DayKind::Holiday => words::day_kind::HOLIDAY,
     }
@@ -289,7 +289,7 @@ fn write_summary(sheet: &mut Worksheet, e: &Export, bold: &Format) -> Result<()>
             .write_string(
                 1,
                 1,
-                text::common::date::Range {
+                words::period::Range {
                     from: jalali(first.date),
                     until: jalali(last.date),
                 }
@@ -447,8 +447,8 @@ const DAY_HEADERS: [&str; 15] = [
     words::column::JALALI,
     words::column::DAY,
     words::column::DAY_KIND,
-    text::calendar::table::column::ENTRY,
-    text::calendar::table::column::EXIT,
+    words::column::ENTRY,
+    words::column::EXIT,
     words::column::WORKED,
     words::column::OVERTIME,
     words::column::DEFICIT,
@@ -479,9 +479,9 @@ fn missing_fa(punches: &[Punch], date: domain::Date) -> &'static str {
     let no_exit = left.iter().any(|p| p.kind == PunchKind::In);
     let no_entry = left.iter().any(|p| p.kind == PunchKind::Out);
     match (no_entry, no_exit) {
-        (true, true) => text::common::missing::ENTRY_AND_EXIT,
-        (true, false) => text::common::missing::ENTRY,
-        (false, true) => text::common::missing::EXIT,
+        (true, true) => words::missing::ENTRY_AND_EXIT,
+        (true, false) => words::missing::ENTRY,
+        (false, true) => words::missing::EXIT,
         (false, false) => reason_fa(IncompleteReason::UnpairedPunch),
     }
 }
@@ -489,8 +489,8 @@ fn missing_fa(punches: &[Punch], date: domain::Date) -> &'static str {
 fn reason_fa(r: IncompleteReason) -> &'static str {
     match r {
         IncompleteReason::NoPunches => words::missing::NO_PUNCHES,
-        IncompleteReason::UnpairedPunch => text::common::reason::UNPAIRED_PUNCH,
-        IncompleteReason::InvalidLeave => text::common::reason::INVALID_LEAVE,
+        IncompleteReason::UnpairedPunch => words::missing::UNPAIRED_PUNCH,
+        IncompleteReason::InvalidLeave => words::missing::INVALID_LEAVE,
     }
 }
 
@@ -614,9 +614,9 @@ fn write_days(
                     }
                     .to_string(),
                     LeaveKind::Daily => words::leave::DAILY.into(),
-                    LeaveKind::Sick => text::common::whole_day::SICK.into(),
-                    LeaveKind::Women => text::common::whole_day::WOMEN.into(),
-                    LeaveKind::Unpaid => text::common::whole_day::UNPAID.into(),
+                    LeaveKind::Sick => words::leave::SICK.into(),
+                    LeaveKind::Women => words::leave::WOMEN.into(),
+                    LeaveKind::Unpaid => words::leave::UNPAID.into(),
                 };
                 if l.status == ApprovalStatus::Pending {
                     words::leave::waiting(what)
@@ -696,9 +696,9 @@ fn write_days(
                 .iter()
                 .map(|p| {
                     let kind = if p.kind == PunchKind::In {
-                        text::calendar::table::column::ENTRY
+                        words::column::ENTRY
                     } else {
-                        text::calendar::table::column::EXIT
+                        words::column::EXIT
                     };
                     format!("{kind} {}", clock(p.at))
                 })
@@ -824,8 +824,8 @@ fn write_requests(sheet: &mut Worksheet, e: &Export, bold: &Format) -> Result<()
             LeaveKind::Hourly { start, end } => (
                 l.date,
                 start,
-                text::day::timeline::legend::HOURLY_LEAVE,
-                text::common::date::Range {
+                words::request::HOURLY_LEAVE,
+                words::period::Range {
                     from: clock(start),
                     until: clock(end),
                 }
@@ -835,28 +835,28 @@ fn write_requests(sheet: &mut Worksheet, e: &Export, bold: &Format) -> Result<()
             LeaveKind::Daily => (
                 l.date,
                 Minutes::ZERO,
-                text::requests::kind::DAILY_LEAVE,
+                words::request::DAILY_LEAVE,
                 String::new(),
                 l.status,
             ),
             LeaveKind::Sick => (
                 l.date,
                 Minutes::ZERO,
-                text::common::whole_day::SICK,
+                words::request::SICK_LEAVE,
                 String::new(),
                 l.status,
             ),
             LeaveKind::Women => (
                 l.date,
                 Minutes::ZERO,
-                text::common::whole_day::WOMEN,
+                words::request::WOMEN_LEAVE,
                 String::new(),
                 l.status,
             ),
             LeaveKind::Unpaid => (
                 l.date,
                 Minutes::ZERO,
-                text::common::leave_name::UNPAID,
+                words::request::UNPAID_LEAVE,
                 String::new(),
                 l.status,
             ),
@@ -868,9 +868,9 @@ fn write_requests(sheet: &mut Worksheet, e: &Export, bold: &Format) -> Result<()
             .filter(|p| p.source == PunchSource::Manual && in_range(p.date))
             .map(|p| {
                 let kind = if p.kind == PunchKind::In {
-                    text::day::inputs::MANUAL_ENTRY
+                    words::request::MANUAL_ENTRY
                 } else {
-                    text::day::inputs::MANUAL_EXIT
+                    words::request::MANUAL_EXIT
                 };
                 (p.date, p.at, kind, clock(p.at), p.status)
             }),

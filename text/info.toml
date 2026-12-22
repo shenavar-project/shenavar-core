@@ -2,6 +2,7 @@
 # with the colors, the day's calculation and the gestures.
 
 [today]
+leave_title = "ساعت رفتن"
 lead = "ساعت رفتن و کارکرد امروزت، تا همین حالا."
 core_title = "ساعت ثابت"
 missing_title = "ترددت نیامده؟"

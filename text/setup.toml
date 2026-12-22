@@ -1,5 +1,7 @@
 # Signing in: the desktop's first screen, the phone's sign-in
 
+password = "رمز"
+
 [desktop]
 title = "اتصال به سامانه حضور"
 heading = "به سامانه‌ی حضور و غیاب وصل شو"
@@ -16,6 +18,7 @@ personnel_example = "مثلاً ۱۲۳۴۵"
 password_note_phone = "رمزت فقط روی همین گوشی می‌ماند، قفل‌شده با کلید گوشی. سامانه فقط از شبکه اداره جواب می‌دهد."
 
 [button]
+sign_in = "ورود"
 test = "تست اتصال"
 
 [button.desktop]

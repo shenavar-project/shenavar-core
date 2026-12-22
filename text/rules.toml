@@ -42,6 +42,8 @@ reset_all = "همه پیش‌فرض"
 save = "ذخیره قوانین"
 
 [state.phone]
+on = "روشن"
+off = "خاموش"
 reset_to = "بازگشت به پیش‌فرض ({value})"
 change = "تغییر"
 saved_phone = "قوانین ذخیره شد"

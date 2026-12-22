@@ -2491,7 +2491,7 @@ fn range_title(r: DateRange) -> String {
         let j = d.jalali();
         format!("{}/{:02}/{:02}", j.year, j.month, j.day)
     };
-    text::common::date::Range {
+    text::excel::period::Range {
         from: day(r.start),
         until: day(r.end),
     }

@@ -1,5 +1,8 @@
 # The phone's lock
 
+# The button that asks for the phone's lock
+open = "باز کردن"
+
 [phone]
 title = "شناور قفل است"
 text = "با قفل گوشی‌ات بازش کن."

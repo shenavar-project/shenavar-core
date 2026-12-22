@@ -17,6 +17,7 @@ has_punches = "سامانه ترددهای امروز را دارد؛ یاددا
 exit_after_entry = "خروج باید بعد از ورودت باشد؛ یک دقیقه دیگر دوباره بزن."
 
 [noted.desktop]
+failed = "ثبت نشد"
 entry_first = "اول ورودت را یادداشت کن، از همین منو یا «امروز»."
 leave_at = "ساعت رفتن بدون کسری: {time}"
 deficit = "امروز {time} کسری."
@@ -56,6 +57,9 @@ now = "وقت رفتن است"
 now_text = "از ساعت {time} بدون کسری هستی."
 
 [birthday.desktop]
+title_one = "تولد همکار"
+title_many = "تولد همکاران"
+names_and = "{names} و {last}"
 in_a_week = "یک هفته دیگر"
 ahead_one = "{when} تولد همکار"
 ahead_many = "{when} تولد همکاران"

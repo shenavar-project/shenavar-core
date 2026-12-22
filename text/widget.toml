@@ -34,3 +34,7 @@ period_balance = "تراز دوره {balance}"
 no_problems = "مشکلی نیست"
 problem_days = "{days} روز مشکل‌دار"
 demo = "نمایشی · {name}"
+
+# The figures: what was worked, out of the day's hours
+[figure]
+of = "از {required}"

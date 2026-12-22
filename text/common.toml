@@ -6,6 +6,12 @@
 # - [….desktop] and [….phone] hold what only that app says, or what it says differently.
 # Change a text here, not in the code; both apps are built from this.
 
+# A button that takes away a row or a time kept here (not a request: day.inputs.withdraw)
+remove = "حذف"
+
+# The app's own name
+app_name = "شناور"
+
 # Between the items of a list: «علی، مریم»
 list_comma = "، "
 # Between two of them: «۷:۴۰ و ۱۶:۵۰»

@@ -70,6 +70,7 @@ picked_before = "نمونه است؛ "
 picked_after = " انتخاب شد و چیزی ثبت نشد."
 
 [sample.phone]
+leave_title = "ساعت رفتن"
 entry_time = "۰۸:۰۰"
 exit_time = "۱۷:۰۰"
 leave_time = "۱۵:۰۰ تا ۱۷:۰۰"

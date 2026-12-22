@@ -41,3 +41,7 @@ failed = "ثبت سریع آماده نشد. دوباره امتحان کن؛ ا
 not_today = "امروز را ثبت سریع پر نمی‌کند، چون هنوز تمام نشده."
 days_and = "{days} و {last}"
 other_kind = "ثبت سریع فقط ورود و خروج جاافتاده را پر می‌کند. مشکل {days} از این جنس نیست؛ در «مشکلات» ببینش.{note}"
+
+# What «ثبت سریع» writes in a request: sent to the system with a telework day's punches
+[request]
+telework_note = "دورکاری"
