@@ -8,6 +8,12 @@
 
 # Between the items of a list: «علی، مریم»
 list_comma = "، "
+# Between two of them: «۷:۴۰ و ۱۶:۵۰»
+list_and = " و "
+
+[desktop]
+# In place of a time that isn't known
+unknown_time = "؟"
 
 # A punch's direction, as a row or a column names it
 [punch]

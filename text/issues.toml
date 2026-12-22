@@ -1,0 +1,206 @@
+# Problems («مشکلات»): what keeps the period's balance from being complete, in two groups, each with
+# what is there, what is missing and the one thing to do. The short names of a problem are in
+# common.toml ([issue], [missing]); a late entry's leave is in day.toml ([late]).
+
+# The screen's title (the toolbar; the phone's tab)
+title = "مشکلات"
+
+# The count beside «مشکلات»: what its color means (tooltips)
+[badge.desktop]
+critical = "دست‌کم یکی از این مشکل‌ها حساب را ناقص یا نادرست نگه می‌دارد"
+warning = "فقط هشدارند؛ حساب را عوض نمی‌کنند"
+
+# Over the list
+[header]
+open = "{count} مورد نیاز به اقدام دارد"
+
+[header.desktop]
+none = "مشکلی نیست"
+# The line under it; {days} is «۱۲ مهر، ۱۳ مهر و ۱۴ مهر» (days_and)
+none_sub = "همه روزهای این دوره حساب شده‌اند."
+open_sub = "تا این‌ها حل نشوند، تراز دوره کامل نیست."
+open_days_sub = "تا این‌ها حل نشوند، تراز دوره کامل نیست؛ {days} هنوز حساب نشده."
+days_and = "{days} و {last}"
+
+[header.phone]
+none = "چیزی نیاز به اقدام ندارد"
+
+# The two groups' headings (the desktop's filter has them too)
+[group]
+punches = "ترددها"
+requests = "درخواست‌ها"
+
+[group.phone]
+# Problems of one kind on one card: how many days
+days = "{count} روز"
+
+[filter.desktop]
+label = "فیلتر"
+all = "همه"
+
+# Nothing to fix
+[empty.desktop]
+title = "همه‌چیز مرتب است"
+text = "این دوره تردد ناقص، مرخصی نامعتبر یا درخواست ردشده ندارد."
+
+[empty.phone]
+title = "همه چیز مرتب است"
+text = "روزی ناقص یا درخواست ردشده‌ای در این دوره نیست."
+
+# The buttons, one a problem
+[action]
+show_day = "نمایش روز"
+ask_leave = "درخواست مرخصی…"
+# A remote day's noted times
+send = "ثبت در سامانه…"
+
+[action.desktop]
+add_entry = "ثبت ورود دستی…"
+add_exit = "ثبت خروج دستی…"
+ask_for_day = "درخواست برای این روز…"
+fix_leave = "اصلاح درخواست…"
+send_again = "ارسال دوباره…"
+
+[action.phone]
+ask_entry = "درخواست ورود دستی…"
+ask_exit = "درخواست خروج دستی…"
+ask_punches = "درخواست ورود و خروج…"
+ask_again = "درخواست دوباره…"
+
+# An entry without an exit, or an exit without an entry. {times} is «۸:۰۵» or «۷:۴۰ و ۱۶:۵۰».
+[unpaired]
+# Two entries and no exit
+entries = "ورود {times} هست، خروج نیست"
+# Both sides
+both = "خروج {exits} ورود ندارد و ورود {entries} خروج"
+
+[unpaired.desktop]
+# Two entries, two exits: one was likely recorded the wrong way round
+entries_text = "سامانه {time} را ورود ثبت کرده، نه خروج. اگر خروج بوده، اصلاحش را در سایت سامانه بخواه؛ خروجی که از شناور بفرستی این روز را کامل نمی‌کند. تا درست شود، فقط جفت‌های کامل این روز در تراز است."
+exits = "خروج {times} هست، ورود نیست"
+exits_text = "سامانه {time} را خروج ثبت کرده، نه ورود. اگر ورود بوده، اصلاحش را در سایت سامانه بخواه؛ ورودی که از شناور بفرستی این روز را کامل نمی‌کند. تا درست شود، فقط جفت‌های کامل این روز در تراز است."
+no_exit = "خروج {date} ثبت نشده"
+no_exit_text = "ورود {times} هست، خروجش نه. تا ثبت شود، فقط جفت‌های کامل این روز در تراز است."
+no_entry = "ورود {date} ثبت نشده"
+no_entry_text = "خروج {times} هست، ورودش نه. تا ثبت شود، فقط جفت‌های کامل این روز در تراز است."
+one = "یک تردد {date} جفت ندارد"
+both_text = "از {first} تا {last} ترددها جفت نمی‌شوند. در جزئیات روز ببین کدام کم است؛ تا درست شود، فقط جفت‌های کامل در تراز است."
+
+[unpaired.phone]
+no_exit = "ورود {time} هست، خروجش نیست"
+no_exit_text = "تا خروج ثبت شود، فقط جفت‌های کامل این روز در تراز است. شناور ساعت گمشده را حدس نمی‌زند."
+no_entry = "خروج {times} هست، ورودش نیست"
+no_entry_text = "تا ورود ثبت شود، فقط جفت‌های کامل این روز در تراز است. شناور ساعت گمشده را حدس نمی‌زند."
+# After common.toml's [wrong_side]
+until_fixed = "تا درست شود، فقط جفت‌های کامل در تراز است."
+mismatch = "ورود و خروج با هم جور نیستند"
+both_text = "تا درست شود، فقط جفت‌های کامل این روز در تراز است. در جزئیات روز ببین کدام کم است."
+
+# An entry after the core start with no leave
+[late]
+kind = "ورود بعد از {core_start}"
+
+[late.desktop]
+title = "ورود {date} {time} بود"
+# Its text: the first, then the others when they apply
+text = "این روز مرخصی می‌خواهد."
+over_cap = "مرخصی ساعتی از {from} تا ورود از سقفش ({max}) بلندتر است؛ مرخصی روزانه بگیر."
+counted = "تا بگیری، در تراز کل روز کسری است."
+
+[late.phone]
+title = "ورود {time}"
+title_unknown = "ورود دیر"
+text = "ورود بعد از {core_start} یعنی این روز مرخصی می‌خواهد."
+
+# A long break with no leave over it
+[gap]
+kind = "وقفه‌ی بلند"
+# {spans} is one or more of span, joined by « و »
+title = "از {spans} بیرون بودی"
+span = "{start} تا {end}"
+text = "بیرون رفتن بیش از {minutes} دقیقه در ساعت شناور مرخصی ساعتی می‌خواهد. حساب روز عوض نمی‌شود؛ این مدت در هر حال از کارکرد کم می‌شود."
+over_cap = "این وقفه از سقف مرخصی ساعتی ({max}) بلندتر است."
+
+[gap.desktop]
+title_unknown = "وقفه‌ی {date} مرخصی ندارد"
+
+[gap.phone]
+title_unknown = "وقفه‌ی این روز مرخصی ندارد"
+
+# A work day with nothing punched
+[no_punches.desktop]
+title = "{date} هیچ ترددی ندارد"
+text = "نه ترددی دارد نه مرخصی، پس مثل سامانه کل روز کسری است. سر کار بودی تردد دستی بفرست؛ نبودی، مرخصی روزانه."
+
+[no_punches.phone]
+title = "این روز ترددی ندارد"
+text = "روز کاری بی‌تردد {required} کسری حساب می‌شود. سر کار بودی؟ ورود و خروج بخواه؛ نبودی؟ مرخصی."
+
+# A remote day noted here, not in the system
+[remote.desktop]
+text = "یادداشت کردی {entry} تا {exit}. تا در سامانه ثبت نشود، فقط شناور حسابش می‌کند."
+
+[remote.phone]
+kind = "دورکاری در سامانه نیست"
+title = "یادداشتت: {entry} تا {exit}"
+title_unknown = "یادداشتت در سامانه نیست"
+text = "این روز فقط در شناور حساب است تا در سامانه ثبت شود."
+
+[day_off]
+kind = "کار در روز تعطیل"
+
+[day_off.desktop]
+title = "{date} تعطیل است و تردد دارد"
+text = "سامانه این را اضافه‌کار حساب می‌کند؛ شناور هنوز آن را در تراز نمی‌آورد."
+
+[day_off.phone]
+title = "{entry} تا {exit}"
+title_unknown = "تردد در روز تعطیل"
+text = "بیرون از تراز حساب شده؛ سامانه آن را اضافه‌کار می‌شمارد."
+
+# An hourly leave that doesn't fit the punches
+[invalid_leave]
+kind = "مرخصی نامعتبر"
+
+[invalid_leave.desktop]
+title = "مرخصی ساعتی {start} تا {end} حساب نمی‌شود"
+title_unknown = "مرخصی ساعتی حساب نمی‌شود"
+text = "مرخصی صبح از {float_start} تا ورود ({entry}) حساب می‌شود و مرخصی عصر از خروج تا {float_end}. تا درست نشود، این روز بدون این مرخصی در تراز است."
+# In place of the two times, while they aren't known
+float_start = "شروع ساعت شناور"
+float_end = "پایان ساعت شناور"
+
+[invalid_leave.phone]
+title = "مرخصی ساعتی {start} تا {end} حساب نشد"
+title_unknown = "مرخصی ساعتی حساب نشد"
+text = "مرخصی صبح فقط از {float_start} تا ورود ({entry}) معتبر است. تا درست شود، این روز بدون این مرخصی در تراز است."
+text_no_entry = "مرخصی صبح فقط از {float_start} تا ورود معتبر است. تا درست شود، این روز بدون این مرخصی در تراز است."
+
+[rejected.desktop]
+title = "درخواستی برای {date} رد شد"
+text = "در تراز نیامده. اگر هنوز لازم است، دوباره بفرست."
+
+[rejected.phone]
+kind = "درخواست رد شد"
+title = "درخواستی برای این روز رد شد"
+text = "این روز بدون آن حساب می‌شود."
+text_result = "این روز بدون آن حساب شد: {result}."
+
+# One leave filed twice
+[duplicate.desktop]
+kind = "مرخصی تکراری"
+title = "مرخصی {date} دو بار در سامانه ثبت شده"
+text = "وقفه‌ی سامانه گاهی یک مرخصی را دو بار ثبت می‌کند. شناور یک بار حسابش کرده؛ در «درخواست‌های من» یکی را حذف کن تا سامانه هم یکی ببیند."
+
+[duplicate.phone]
+kind = "مرخصی دو بار ثبت شده"
+title = "یک مرخصی دو بار در سامانه است"
+text = "شناور یکی را حساب می‌کند؛ دومی را در سامانه پس بگیر."
+
+[pending.desktop]
+title = "درخواست {date} هنوز تأیید نشده"
+text = "شناور از همین حالا حسابش کرده؛ فقط تأیید سرپرست مانده."
+
+[pending.phone]
+title = "درخواست این روز هنوز تأیید نشده"
+text = "حساب شده، فقط تأیید مدیرت مانده."

@@ -48,7 +48,7 @@ balance_tip = "تراز و میانگین ورود و خروج این دوره"
 # With requests in the calendar: the button, and with requests waiting in the queue
 requests = "درخواست‌ها"
 requests_queued = "درخواست‌ها، {count} درخواست در صف"
-# Proposes the period's missing times; while it gets them ready
+# Proposes the period's missing times (Problems has it too); while it gets them ready
 quick = "ثبت سریع"
 quick_busy = "در حال آماده‌سازی…"
 
