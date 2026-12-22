@@ -452,6 +452,119 @@ fn requests() {
     );
 }
 
+/// The fields left out while they are empty, filled in: the phone's `test/golden_test.dart` checks
+/// that every key it reads is in one of these files, so an optional one has to be somewhere.
+#[test]
+fn optional_fields() {
+    let d = date(1405, 7, 18);
+    check(
+        "days_optional",
+        &[
+            DaySummary {
+                state: DayState::Incomplete {
+                    reason: IncompleteReason::UnpairedPunch,
+                    counted: Some(breakdown()),
+                },
+                issues: vec![IssueKind::UnpairedPunch],
+                last_out: Some(Minutes::hm(16, 50)),
+                unpaired: vec![punch(8, PunchKind::In)],
+                ..day()
+            },
+            DaySummary {
+                state: DayState::DailyLeave,
+                issues: vec![],
+                first_in: None,
+                holiday: Some("عاشورا".into()),
+                leave: Some(LeaveKind::Sick),
+                ..day()
+            },
+        ],
+    );
+    check(
+        "today_unpaired",
+        &TodayDto {
+            version: DTO_VERSION,
+            date: d,
+            jalali: d.jalali(),
+            weekday: d.weekday(),
+            kind: DayKind::Work,
+            now: Minutes::hm(14, 12),
+            first_in: Some(Minutes::hm(8, 0)),
+            punches: vec![punch(8, PunchKind::In), punch(12, PunchKind::In)],
+            leaves: vec![leave()],
+            exit: ExitState::Incomplete {
+                reason: IncompleteReason::UnpairedPunch,
+            },
+            if_out_now: None,
+            balance_exit: None,
+            month_balance: Minutes::hm(1, 15),
+            provisional: true,
+            assumed_in: None,
+            assumed_out: Some(Minutes::hm(17, 5)),
+            notes: vec![],
+            unpaired: vec![punch(12, PunchKind::In)],
+        },
+    );
+}
+
+/// The requests `requests.json` doesn't have: unpaid leave, the withdrawals and an edit.
+#[test]
+fn requests_on_a_pending_one() {
+    let d = date(1405, 7, 26);
+    let until = Some(date(1405, 7, 27));
+    check(
+        "requests_pending",
+        &[
+            RequestDto::UnpaidLeave {
+                date: d,
+                until,
+                note: String::new(),
+                sick: true,
+            },
+            RequestDto::WithdrawPunch {
+                date: d,
+                at: Minutes::hm(8, 30),
+                kind: PunchKind::Out,
+            },
+            RequestDto::WithdrawLeave {
+                id: "1234".into(),
+                date: d,
+                until,
+            },
+            RequestDto::WithdrawMission {
+                date: d,
+                start: Minutes::hm(8, 0),
+                end: Minutes::hm(17, 0),
+            },
+            RequestDto::Edit {
+                old: WithdrawalDto::Leave {
+                    id: "1234".into(),
+                    date: d,
+                },
+                new: Box::new(RequestDto::HourlyLeave {
+                    date: d,
+                    start: Minutes::hm(15, 0),
+                    end: Minutes::hm(16, 30),
+                    note: String::new(),
+                }),
+            },
+            RequestDto::Edit {
+                old: WithdrawalDto::Mission {
+                    date: d,
+                    start: Minutes::hm(8, 0),
+                    end: Minutes::hm(17, 0),
+                },
+                new: Box::new(RequestDto::Mission {
+                    date: d,
+                    start: Minutes::hm(9, 0),
+                    end: Minutes::hm(17, 0),
+                    note: String::new(),
+                }),
+            },
+        ],
+    );
+}
+
 #[test]
 fn profile() {
     check(

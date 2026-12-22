@@ -946,6 +946,42 @@ fn simulating_a_day_shows_its_result_and_the_period_after() {
     assert_eq!(backwards.balance_after, None);
 }
 
+/// Both doubling switches reach the simulator, whole day and slider alike: in 10:03, out 17:00 is
+/// 2:03 short; the fixed day doubled 4:06, only the lateness doubled 2:06.
+#[test]
+fn simulating_follows_the_doubling_switches() {
+    use dto::{SimDayDto, SimStayDto};
+    for (fixed, core, want) in [
+        (true, true, hm(4, 6)),
+        (true, false, hm(4, 6)),
+        (false, true, hm(2, 6)),
+        (false, false, hm(2, 3)),
+    ] {
+        let policy = Policy {
+            fixed_shortage_double: fixed,
+            core_double: core,
+            ..Policy::default()
+        };
+        let i = inputs(&policy, &[], &[], &[], hm(12, 0));
+        let day = SimDayDto {
+            stays: vec![SimStayDto {
+                start: hm(10, 3),
+                end: Some(hm(17, 0)),
+            }],
+            ..SimDayDto::default()
+        };
+        for s in [
+            build::simulate(&i, hm(10, 3), hm(17, 0)),
+            build::simulate_day(&i, &day),
+        ] {
+            let DayState::Complete { breakdown, .. } = s.state else {
+                panic!("{:?}", s.state);
+            };
+            assert_eq!(breakdown.result, want, "fixed={fixed} core={core}");
+        }
+    }
+}
+
 /// The whole simulator (asked 1405/09/25): breaks, hourly leaves, a whole-day leave, and what
 /// Problems would say, under the rules in effect.
 #[test]

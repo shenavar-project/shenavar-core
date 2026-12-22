@@ -1169,6 +1169,59 @@ async fn rules_set_in_settings_change_today_and_go_back() {
     assert!(!saved.contains("[policy]"));
 }
 
+/// The doubling switches saved in Settings are the simulator's too, at once and after a restart.
+#[tokio::test]
+async fn the_simulator_follows_the_rules_set_in_settings() {
+    let dir = tempfile::tempdir().unwrap();
+    let base = spawn_mock().await;
+    let app = core(&dir, &base).await;
+    app.login("punctual", "demo").await.unwrap();
+    let day = dto::SimDayDto {
+        stays: vec![dto::SimStayDto {
+            start: Minutes::hm(10, 3),
+            end: Some(Minutes::hm(17, 0)),
+        }],
+        ..dto::SimDayDto::default()
+    };
+    let result = |s: dto::SimulationDto| match s.state {
+        dto::DayState::Complete { breakdown, .. } => breakdown.result,
+        other => panic!("{other:?}"),
+    };
+    let on = app.rules().await.rules;
+    assert!(on.fixed_shortage_double, "on by default");
+    assert_eq!(
+        result(app.simulate_day(day.clone()).await.unwrap()),
+        Minutes::hm(4, 6)
+    );
+    let mut off = on.clone();
+    off.fixed_shortage_double = false;
+    app.set_rules(&off).await.unwrap();
+    assert_eq!(
+        result(app.simulate_day(day.clone()).await.unwrap()),
+        Minutes::hm(2, 6)
+    );
+    // Started again, from the saved config.
+    let config = Config::load_or_default(&app.paths().config).unwrap();
+    drop(app);
+    let app = AppCore::from_parts(Parts {
+        paths: Paths::in_dir(dir.path()),
+        config,
+        policy: Policy::default(),
+        store: Store::in_memory().await.unwrap(),
+        secrets: Arc::new(MemoryStore::default()),
+        clock: Clock::Fixed(mehr(19), Minutes::hm(14, 12)),
+    });
+    assert_eq!(
+        result(app.simulate_day(day.clone()).await.unwrap()),
+        Minutes::hm(2, 6)
+    );
+    app.set_rules(&on).await.unwrap();
+    assert_eq!(
+        result(app.simulate_day(day).await.unwrap()),
+        Minutes::hm(4, 6)
+    );
+}
+
 /// A big workbook (three sheets, 20,000 rows on one): its sheets are listed without reading
 /// rows, and the preview of the big sheet answers with a bounded number of rows (the rest only
 /// counted), so the window never receives or renders the whole sheet.

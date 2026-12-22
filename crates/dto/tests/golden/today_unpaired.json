@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "date": "2026-10-10",
+  "jalali": {
+    "year": 1405,
+    "month": 7,
+    "day": 18
+  },
+  "weekday": "saturday",
+  "kind": "work",
+  "now": 852,
+  "first_in": 480,
+  "punches": [
+    {
+      "at": 480,
+      "kind": "in",
+      "status": "approved",
+      "source": "device"
+    },
+    {
+      "at": 720,
+      "kind": "in",
+      "status": "approved",
+      "source": "device"
+    }
+  ],
+  "leaves": [
+    {
+      "id": "1234",
+      "date": "2026-10-11",
+      "jalali": {
+        "year": 1405,
+        "month": 7,
+        "day": 19
+      },
+      "kind": {
+        "type": "hourly",
+        "start": 900,
+        "end": 1020
+      },
+      "status": "pending"
+    }
+  ],
+  "exit": {
+    "state": "incomplete",
+    "reason": "unpaired_punch"
+  },
+  "if_out_now": null,
+  "balance_exit": null,
+  "month_balance": 75,
+  "provisional": true,
+  "assumed_in": null,
+  "assumed_out": 1025,
+  "notes": [],
+  "unpaired": [
+    {
+      "at": 720,
+      "kind": "in",
+      "status": "approved",
+      "source": "device"
+    }
+  ]
+}

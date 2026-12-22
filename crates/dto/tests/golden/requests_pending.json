@@ -1,0 +1,58 @@
+[
+  {
+    "type": "unpaid_leave",
+    "date": "2026-10-18",
+    "until": "2026-10-19",
+    "note": "",
+    "sick": true
+  },
+  {
+    "type": "withdraw_punch",
+    "date": "2026-10-18",
+    "at": 510,
+    "kind": "out"
+  },
+  {
+    "type": "withdraw_leave",
+    "id": "1234",
+    "date": "2026-10-18",
+    "until": "2026-10-19"
+  },
+  {
+    "type": "withdraw_mission",
+    "date": "2026-10-18",
+    "start": 480,
+    "end": 1020
+  },
+  {
+    "type": "edit",
+    "old": {
+      "type": "leave",
+      "id": "1234",
+      "date": "2026-10-18"
+    },
+    "new": {
+      "type": "hourly_leave",
+      "date": "2026-10-18",
+      "start": 900,
+      "end": 990,
+      "note": ""
+    }
+  },
+  {
+    "type": "edit",
+    "old": {
+      "type": "mission",
+      "date": "2026-10-18",
+      "start": 480,
+      "end": 1020
+    },
+    "new": {
+      "type": "mission",
+      "date": "2026-10-18",
+      "start": 540,
+      "end": 1020,
+      "note": ""
+    }
+  }
+]
