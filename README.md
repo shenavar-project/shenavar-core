@@ -54,7 +54,8 @@ docs/                  what is known about both systems; every config.toml and p
 policy.toml            the default rules
 ```
 
-[CLAUDE.md](CLAUDE.md) holds every attendance rule and product decision of both apps.
+[CLAUDE.md](CLAUDE.md) holds every attendance rule of both apps; [docs/decisions.md](docs/decisions.md) is the log of the
+decisions behind them.
 
 ## Working on it
 
