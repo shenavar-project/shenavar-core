@@ -1,0 +1,34 @@
+# The desktop's «درباره»
+
+[desktop]
+subtitle = "همراه سامانه حضور و غیاب"
+version = "نسخه {version} · {system}"
+
+[system.desktop]
+windows = "ویندوز"
+mac = "مک"
+linux = "لینوکس"
+
+[what.desktop]
+title = "شناور چه می‌کند"
+leave = "امروز کی بی‌کسری می‌توانم بروم؟"
+balance = "تراز این دوره چقدر است و هر عدد از کجا آمده؟"
+fix = "چه چیزی باید درست شود؟ (تردد ناقص، مرخصی نامعتبر)"
+note = "خودش هیچ‌وقت تردد ثبت نمی‌کند؛ هر درخواست فقط با تأیید تو می‌رود. رمز فقط در مخزن کلید سیستم می‌ماند."
+
+[links]
+open = "باز کردن"
+
+[links.desktop]
+maker = "سازنده"
+trouble = "مشکلی دیدی؟"
+all_changes = "همه تغییرات"
+
+[files.desktop]
+title = "فایل‌ها روی این رایانه"
+data = "داده‌ها"
+logs = "لاگ‌ها"
+
+[made.desktop]
+title = "ساخته شده با"
+text = "Tauri، Leptos و Rust؛ قلم وزیرمتن (Vazirmatn، مجوز OFL)."

@@ -1,0 +1,123 @@
+# «امتحان کن»: an imagined day under your rules (the desktop's Help, the phone's own page)
+
+title = "امتحان کن"
+
+[desktop]
+intro = "یک روز فرضی بساز: ورود و خروج، بیرون رفتن وسط روز، مرخصی ساعتی یا کل روز. با قانون‌های تنظیمات حساب می‌شود، انگار روز تمام شده؛ چیزی ذخیره یا فرستاده نمی‌شود."
+
+[phone]
+intro_phone = "با قانون‌های «تنظیمات ← قوانین» حساب می‌شود، انگار روز تمام شده. چیزی ذخیره یا فرستاده نمی‌شود."
+
+# What kind of day
+[day]
+work = "روز کاری"
+
+# Ready-made days
+[sample]
+usual = "۸:۲۰ تا ۱۷:۲۰"
+late = "ورود ۱۰:۲۰"
+morning_leave = "مرخصی صبح"
+hour_out = "یک ساعت بیرون"
+evening_leave = "مرخصی عصر"
+early = "۷:۰۰ تا ۱۶:۰۰"
+
+[sample.desktop]
+title = "نمونه‌ها:"
+
+[times]
+title = "ساعت‌ها"
+remove = "حذف {what}"
+out = "بیرون"
+add_out = "+ بیرون رفتن وسط روز"
+add_morning = "+ صبح، تا ورود"
+add_evening = "+ عصر، از خروج"
+add_over_gap = "+ روی بیرون رفتن"
+
+[times.desktop]
+out_example = "۱۲:۰۰"
+back_example = "۱۳:۰۰"
+from = "{what}، {from}"
+
+[times.phone]
+change = "تغییر"
+on_the_line = "روی محور روز"
+
+# The day's result
+[headline]
+leave = "این روز مرخصی است: نه کسری، نه اضافه‌کار"
+late_absent = "در تراز: کل روز کسری ({span}) تا مرخصی بگیری"
+deficit = "این روز {span} کسری می‌آورد"
+overtime = "این روز {span} اضافه‌کار می‌آورد"
+even = "این روز بدون کسری تمام می‌شود"
+incomplete = "حساب نمی‌شود: {reason}"
+working = "در حال محاسبه…"
+
+# Under it
+[line]
+doubled = "از ساعت ثابت ({from} تا {until}) گذشتی، پس کسری روز دو برابر شد"
+zero_from = "با این ورود، از {time} بدون کسری هستی"
+
+[line.desktop]
+core_twice = "{span} از آن غیبت در ساعت ثابت ({from} تا {until}) است و دو برابر کم می‌شود"
+
+[line.phone]
+core_twice_short = "{span} از آن غیبت در ساعت ثابت است و دو برابر کم می‌شود"
+
+# What Problems would say
+[issues]
+title = "در «مشکلات»"
+none = "این روز مشکلی ندارد."
+long_gap = "بیرون بودن {spans} بیش از {minutes} دقیقه است: مرخصی ساعتی می‌خواهد. حساب روز عوض نمی‌شود."
+invalid_leave = "مرخصی ساعتی با ترددها جور نیست: صبح فقط از {float_start} تا ورود، عصر از خروج تا {float_end}، یا وسط روز روی بیرون رفتن. بدون آن حساب شد."
+unpaired = "ورود یا خروجی جفت ندارد."
+over_cap = "مرخصی ساعتی بیشتر از {max} است؛ پیش از ارسال هشدار می‌گیری و سامانه شاید نپذیرد."
+
+[issues.desktop]
+late_counted = "ورود بعد از {core_start}: این روز مرخصی می‌خواهد، و تا بگیری کل روز کسری است. مرخصی ساعتی از {float_start} تا ورود مشکل را برمی‌دارد."
+late = "ورود بعد از {core_start}: این روز مرخصی می‌خواهد. مرخصی ساعتی از {float_start} تا ورود مشکل را برمی‌دارد."
+
+[issues.phone]
+late_with = "ورود بعد از {core_start}: این روز مرخصی می‌خواهد{counted}. مرخصی ساعتی از {float_start} تا ورود مشکل را برمی‌دارد."
+late_counted_part = "، و تا بگیری کل روز کسری است"
+
+[timeline.desktop]
+title = "تایم‌لاین"
+label = "حضور و مرخصی در روز فرضی"
+core = "ساعت ثابت {from} تا {until}"
+
+[timeline.phone]
+presence = "حضور"
+out_of_core = "نبودن در ساعت ثابت ({from} تا {until})"
+out_of_float = "نبودن در ساعت شناور"
+
+# The formula, line by line
+[calc]
+title = "این روز"
+worked = "= کارکرد"
+doubled = "+ کسری ساعت ثابت، دوباره"
+counted = "در تراز: بی‌مرخصی، کل روز"
+
+[calc.desktop]
+outside = "بیرون از {from} تا {until} (حساب نشد)"
+late = "− تأخیر بعد از {core_start} (L)"
+early = "− خروج پیش از {core_end} (E)"
+result = "نتیجه ({required} − کارکرد)"
+whole_day_leave = "مرخصی کل روز: نتیجه صفر"
+
+[calc.phone]
+outside_short = "بیرون از {from} تا {until}"
+bridged_short = "فاصله‌های کوتاه، حضور حساب شد"
+leave_short = "+ مرخصی ساعتی"
+late_short = "− تأخیر بعد از {core_start}"
+early_short = "− خروج پیش از {core_end}"
+whole_day_leave_short = "مرخصی کل روز"
+
+# What the day does to the period
+[period]
+title = "تراز دوره"
+before = "پیش از این روز"
+after = "پس از این روز"
+quota = "از سهمیه مرخصی"
+nothing = "هیچ"
+to_zero = "برای صفر شدن در {days} روز کاری بعد"
+per_day = "روزی {span} بیشتر"

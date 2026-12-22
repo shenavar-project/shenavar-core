@@ -4,6 +4,7 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
+text.workspace = true
 domain.workspace = true
 dto.workspace = true
 rules.workspace = true

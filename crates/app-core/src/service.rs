@@ -365,9 +365,7 @@ impl AppCore {
     /// reminders and the tray follow it at once.
     pub async fn set_utc_offset(&self, minutes: Option<i32>) -> Result<StatusDto> {
         if minutes.is_some_and(|m| !crate::clock::UTC_OFFSETS.contains(&m)) {
-            return Err(AppError::BadRequest(
-                "اختلاف با UTC باید بین −۱۲:۰۰ و +۱۴:۰۰ باشد".into(),
-            ));
+            return Err(AppError::BadRequest(text::errors::rules::UTC_OFFSET.into()));
         }
         {
             let mut config = self.config.write().await;
@@ -1232,9 +1230,8 @@ impl AppCore {
     pub async fn set_request_reason(&self, text: &str) -> Result<StatusDto> {
         let reason = text.split_whitespace().collect::<Vec<_>>().join(" ");
         if reason.chars().count() > store::MAX_REQUEST_REASON {
-            return Err(AppError::BadRequest(format!(
-                "علت درخواست باید حداکثر {} نویسه باشد",
-                store::MAX_REQUEST_REASON
+            return Err(AppError::BadRequest(text::errors::core::reason_too_long(
+                store::MAX_REQUEST_REASON,
             )));
         }
         {
@@ -1906,7 +1903,12 @@ impl AppCore {
         let title = if range.start.jalali().day == 1 {
             format!("{name} {year}")
         } else {
-            format!("دوره {name} {year} ({})", range_title(range))
+            text::excel::period::Title {
+                month: name,
+                year,
+                range: range_title(range),
+            }
+            .to_string()
         };
         self.export(range, &title, path, xlsx::Sheets::default())
             .await
@@ -2485,11 +2487,15 @@ pub fn range_file(range: DateRange) -> String {
 
 /// `1405/06/21 تا 1405/07/20`.
 fn range_title(r: DateRange) -> String {
-    let (s, e) = (r.start.jalali(), r.end.jalali());
-    format!(
-        "{}/{:02}/{:02} تا {}/{:02}/{:02}",
-        s.year, s.month, s.day, e.year, e.month, e.day
-    )
+    let day = |d: Date| {
+        let j = d.jalali();
+        format!("{}/{:02}/{:02}", j.year, j.month, j.day)
+    };
+    text::common::date::Range {
+        from: day(r.start),
+        until: day(r.end),
+    }
+    .to_string()
 }
 
 /// ISO `2026-10-04`, or Jalali `1405/07/12`. An ISO year before 1900 is refused: `1405-07-12`

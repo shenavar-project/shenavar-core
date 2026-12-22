@@ -1,0 +1,206 @@
+# The confirm dialog: every request goes from here, after you have seen what is sent and where to. Its rows
+# in one line each are common.toml's [request].
+
+# Why a batch can't go at all
+[refused.desktop]
+cannot_submit = "این سامانه هنوز درخواست از شناور نمی‌گیرد؛ درخواست را در خود سامانه ثبت کن"
+cannot_withdraw = "سامانه جدید هنوز درخواست را از شناور پس نمی‌گیرد؛ برای حذف یا ویرایش، در خود سامانه انجامش بده"
+still_sending = "ارسال قبلی هنوز در پس‌زمینه است؛ از دکمه پایین صفحه ببینش"
+
+# A time changed in a row
+[problem.desktop]
+mission_start = "شروع ماموریت را مثل ۰۸:۳۰ بنویس"
+mission_end = "پایان ماموریت را مثل ۱۷:۰۰ بنویس"
+exit = "ساعت خروج را مثل ۱۷:۰۰ بنویس"
+mission_order = "پایان ماموریت باید بعد از شروعش باشد"
+
+# What the check says about one request
+[check]
+approved = "این ساعت در سامانه تأیید شده است"
+in_system = "سامانه برای این روز تردد یا ماموریت دارد"
+pending_same = "همین درخواست در انتظار تأیید است"
+pending_other = "درخواستی با ساعت دیگر در انتظار است"
+day_off = "روز تعطیل است"
+women_day_taken = "استعلاجی خانم‌های این دوره پیش‌تر گرفته شده؛ سامانه شاید نپذیرد"
+sick_days_used = "استعلاجی امسال از سقفش می‌گذرد؛ سامانه شاید نپذیرد"
+later_than_now = "این ساعت هنوز نرسیده"
+not_synced = "این روز هنوز از سامانه گرفته نشده"
+duplicate = "این روز دو بار آمده"
+
+[check.desktop]
+hourly_leave_too_long = "مرخصی ساعتی از سقفش بلندتر است؛ سامانه شاید نپذیرد"
+
+# A day's row
+[row]
+punches = "ورود و خروج"
+
+[row.desktop]
+withdraw_entry = "حذف ورود قبلی"
+withdraw_exit = "حذف خروج قبلی"
+mission = "ماموریت"
+replaces = "به جای {was} در انتظار"
+mission_hours = "ماموریت دورکاری {start} تا {end}"
+note = "توضیح: {note}"
+put_back = "برگرداندن"
+leave_out = "کنار گذاشتن این روز"
+leave_out_date = "کنار گذاشتن {date}"
+left_out = "فرستاده نمی‌شود"
+costs_a_day = "یک روز از سهمیه مرخصی کم می‌شود"
+after_new = "فقط پس از ثبت درخواست تازه"
+
+[row.phone]
+make_leave = "مرخصی روزانه به جایش"
+make_mission = "ماموریت دورکاری به جایش"
+skip_day = "نفرستادن این روز"
+as_leave = "به جای ورود و خروج، مرخصی روزانه"
+as_mission = "به جای ورود و خروج، ماموریت"
+change_day = "تغییر این روز"
+change_time = "تغییر ساعت"
+
+# What became of a request
+[result]
+ready = "آماده"
+sending = "در حال ارسال…"
+not_sent = "فرستاده نشد"
+
+[result.desktop]
+withdrawn = "حذف شد"
+filed = "ثبت شد"
+sheet = " · برگه {id}"
+unknown = "نامعلوم"
+not_withdrawn = "حذف نشد"
+not_filed = "ثبت نشد"
+
+[result.phone]
+withdrawn_phone = "پس گرفته شد"
+unconfirmed = "فرستاده شد ولی در بایگانی پیدا نشد. پیش از ارسال دوباره، در سامانه نگاه کن."
+found_pending = "در سامانه پیدا شد · در انتظار تأیید"
+waits_for_new = "نرفت، چون درخواست تازه نرسید"
+
+# The whole batch: the title when it ends, and the notification
+[done.desktop]
+one_filed = "درخواست ثبت شد"
+filed = "{n} درخواست ثبت شد"
+ok = "{n} ثبت شد"
+bad = "{n} ثبت نشد"
+unclear = "{n} نامعلوم"
+where_to_look = "وضعیت درخواست‌ها را در «فهرست درخواست‌ها» هم می‌بینی. تا تأیید نشده‌اند، از همان‌جا ویرایش یا حذفشان کن."
+all_waiting = "همه به سامانه رسید و منتظر تأیید سرپرست است."
+open_app = "شناور را باز کن و نتیجه هر درخواست را ببین؛ آن‌هایی که نرسیدند را از همان‌جا دوباره بفرست."
+
+[done.phone]
+partly = "بخشی فرستاده شد"
+all = "فرستاده شد"
+unreachable = "سامانه در دسترس نیست"
+offline = "سامانه فقط از شبکه اداره در دسترس است. {done}"
+none_sent = "هیچ درخواستی فرستاده نشد."
+some_sent = "{done} درخواست رسید و بقیه نه."
+demo = "به سامانه‌ی آزمایشی روی همین گوشی رفت؛ به سامانه‌ی واقعی چیزی نرفت."
+waiting = "در انتظار تأیید مدیرت است. تا آن موقع، این روز مثل تأییدشده حساب می‌شود."
+
+# Under the dialog's title
+[intro.desktop]
+one = "یک درخواست"
+requests = "{n} درخواست"
+text = "{what} به سامانه می‌رود و منتظر تأیید سرپرست می‌ماند.{edit}"
+edit_hint = " پیش از ارسال، ساعتی را عوض کن، روزی را مرخصی کن یا کنار بگذار."
+
+[intro.phone]
+count = "{days} روز · {total} درخواست"
+
+[warning.desktop]
+unclear = "معلوم نیست «{request}» ثبت شد یا نه. پیش از ارسال دوباره، در سامانه نگاه کن تا دو بار ثبت نشود."
+fix_red = "ردیف‌های قرمز را درست کن یا کنار بگذار"
+
+[warning.phone]
+cannot_withdraw = "این سامانه هنوز درخواست را پس نمی‌گیرد؛ این دسته فرستاده نمی‌شود."
+fix_all = "تا همه‌ی ردیف‌ها درست نشوند، چیزی نمی‌رود."
+
+# Where it goes to
+[server]
+to_system = "ارسال به سامانه"
+name = "سامانه"
+
+[server.desktop]
+test = "سرور آزمایشی"
+system = "سامانه حضور و غیاب"
+test_note = "برای امتحان است؛ چیزی به سامانه نمی‌رود"
+
+[server.phone]
+no_answer = "از این شبکه جواب نمی‌دهد"
+demo = "سامانه‌ی آزمایشی"
+demo_note = "سامانه‌ی آزمایشی روی همین گوشی؛ چیزی بیرون نمی‌رود."
+note = "درخواست‌ها برای تأیید مدیرت می‌روند."
+
+# Remote days as a mission in place of an entry and an exit
+[remote]
+as_mission = "ارسال دورکاری به‌صورت ماموریت"
+
+[remote.desktop]
+one_day = "روز دورکاری یک درخواست ماموریت می‌شود، به جای ورود و خروج"
+days = "{days} روز دورکاری، هر کدام یک درخواست ماموریت به جای ورود و خروج"
+off = "ورود و خروج روزهای دورکاری جدا فرستاده می‌شوند"
+
+[remote.phone]
+note = "روزهای دورکاری، به جای ورود و خروج"
+
+[section.desktop]
+left_out = "روزهایی که کنار ماند ({n})"
+
+[button]
+checking = "در حال بررسی…"
+resend = "ارسال دوباره"
+send_n = "ارسال {n} درخواست"
+
+[button.desktop]
+checking_system = "در حال بررسی با سامانه…"
+resend_note = "فقط آن‌هایی که به سامانه نرسیدند"
+resend_n = "ارسال دوباره ({n})"
+background_note = "ارسال ادامه پیدا می‌کند؛ نتیجه را پایین صفحه می‌بینی"
+background = "ادامه در پس‌زمینه"
+sending = "در حال ارسال {n} از {total}"
+see_requests = "دیدن درخواست‌ها"
+
+[button.phone]
+send_one = "ارسال ۱ درخواست"
+resend_office = "در اداره، «ارسال دوباره» را بزن. شناور خودش چیزی نمی‌فرستد."
+only_one = "فقط همین یک درخواست فرستاده می‌شود."
+only_these = "فقط همین {n} درخواست فرستاده می‌شوند."
+
+# The note that goes only when it is ticked
+[description]
+title = "فرستادن توضیح به سامانه"
+
+[description.phone]
+text = "توضیح: «{text}»"
+
+# The queue's pill at the window's foot
+[queue_pill.desktop]
+open = "باز کردن پنجرهٔ ارسال"
+title = "{items} در صف · {requests} درخواست"
+text = "برای ارسال همه، اینجا بزن"
+
+# The phone, while it sends
+[progress.phone]
+title = "{done} از {total} فرستاده شد"
+title_done = "{done} از {total} رسید{read_again}"
+read_again = " · بایگانی سامانه دوباره خوانده شد"
+
+# A day's result once the request is in
+[after.desktop]
+core_double = " · کسری ساعت ثابت دو برابر حساب می‌شود"
+result = "پس از ارسال: {result}"
+daily_leave = "پس از ارسال: مرخصی روزانه"
+incomplete = "پس از ارسال هم ناقص: {reason}"
+
+# The period's balance, before and after
+[balance]
+title = "تراز {period}"
+
+[balance.desktop]
+if_all = "تراز، اگر همه ثبت شود"
+label = "تراز دوره پس از ارسال"
+
+[balance.phone]
+counted = "این ساعت‌ها از قبل در شناور حساب شده‌اند."
+if_approved = "با همین درخواست‌ها، اگر تأیید شوند."

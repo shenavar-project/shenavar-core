@@ -4,6 +4,7 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
+text.workspace = true
 domain.workspace = true
 rules.workspace = true
 rust_xlsxwriter = "0.94"

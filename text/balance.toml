@@ -1,0 +1,109 @@
+# Balance («تراز»): the period's result, how it was made, and each day's hours
+
+title = "تراز"
+
+[desktop]
+back = "برگشت به تقویم این دوره"
+
+# Under the figure: what is left of the period. The short one, then the tooltip.
+[pill]
+not_started = "هنوز شروع نشده"
+per_day = "روزی +{span}"
+unreachable = "با ماندن به صفر نمی‌رسد"
+days_left = "{days} روز مانده"
+closed = "بسته شد"
+no_days = "روز کاری نمانده"
+
+[pill.desktop]
+not_started_long = "این دوره هنوز شروع نشده"
+per_day_long = "برای صفر شدن، روزی {span} بیشتر بمان"
+unreachable_long = "روزی {span} بیشتر هم جا نمی‌شود: با ماندن به صفر نمی‌رسد"
+days_left_long = "{days} روز کاری مانده، با امروز"
+closed_long = "این دوره بسته شد"
+no_days_long = "تا آخر دوره روز کاری نمانده"
+
+[pill.phone]
+per_day_stay = "روزی {span} بیشتر بمان"
+
+# After the figure
+[word]
+zero = "صفر"
+
+# The chart's
+[legend]
+complete = "کامل"
+core_deficit = "کسری ساعت ثابت"
+telework = "دورکاری"
+
+[legend.desktop]
+incomplete = "ناقص یا از یادداشت"
+incomplete_long = "روزهای ناقص یا از یادداشت خودت"
+pending_long = "تأییدنشده، ولی حساب‌شده"
+
+[legend.phone]
+not_counted = "حساب‌نشده"
+noted = "از یادداشت"
+
+[ring.desktop]
+label = "تراز {balance}، {word}"
+up_to_today = "تا امروز حساب شده"
+
+[ring.phone]
+label_period = "تراز دوره {balance}، {word}"
+counted_to = "حساب‌شده تا {date}"
+up_to = "تا {date}"
+
+# The figures beside it
+[tiles]
+of = "{done} از {required}"
+days_times = "{days} روز × {day}"
+
+[tiles.desktop]
+worked_label = "کارکرد و مرخصی {done} از {required}"
+worked = "کارکرد و مرخصی"
+core_on = "تأخیر و زودرفتن در ساعت ثابت، دو برابر"
+core_off = "دو برابر شدنش خاموش است"
+twice = "× ۲"
+once = "× ۱"
+leave_long = "مرخصی استفاده‌شده از سهمیه سالانه"
+leave = "از سهمیه"
+incomplete_long = "روز ناقص گذشته تا درست شود فقط با جفت‌های کاملش در تراز است"
+incomplete = "روز، تا درست شود"
+average_long = "میانگین ورود و خروج، از {in_days} و {out_days} روز کامل"
+average = "میانگین"
+in_out = "ورود – خروج"
+
+[tiles.phone]
+worked_label_days = "کارکرد و مرخصی {done} از {required}، {days} روز هر روز {day}"
+core = "{span} ساعت ثابت"
+
+# Over the figures, while a day needs fixing
+[unsettled.desktop]
+incomplete = "این دوره {days} روز ناقص دارد. شناور روز ناقص را کامل حساب نمی‌کند: فقط جفت‌های کاملش در تراز است، بی‌تأخیر و تعجیل."
+late = "{days} روز بعد از ساعت ثابت آمدی و مرخصی نداری؛ تا بگیری، کل آن روز کسری است."
+see_problems = "دیدن مشکلات"
+
+# Each day's hours
+[chart]
+title = "کارکرد روزانه"
+day_off_leave = "{date} · مرخصی {leave}"
+
+[chart.desktop]
+label = "کارکرد هر روز"
+day_late = "{date} · {worked} · {result} · ورود بعد از ساعت ثابت بدون مرخصی، در تراز {counted}"
+day_leave = "{date} · {worked} · {result} · مرخصی ساعتی {leave}"
+day_incomplete = "{date} · {reason} · در تراز {counted}"
+
+[chart.phone]
+counted_until_leave = " · در تراز {result} تا مرخصی"
+today_so_far = "{day} · امروز {worked} تا الان"
+until_leave = " تا مرخصی"
+goal = "هدف {hours}{remote}"
+goal_remote = " · دورکاری"
+goal_only = "هدف {hours}"
+
+# The phone's period picker
+[period.phone]
+which = "کدام دوره؟"
+now = " · اکنون"
+pick = "انتخاب دوره"

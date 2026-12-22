@@ -1,0 +1,17 @@
+# The box for your own entry and exit (Today and the day panel), while the system hasn't them yet
+
+cancel = "انصراف"
+
+[desktop]
+entry_example = "ساعت ورود را مثل ۰۸:۴۵ بنویس"
+exit_later = "این ساعت خروج هنوز نرسیده"
+from_system = "(سامانه)"
+# The exit's label, then a note beside it
+exit = "خروج "
+exit_note = "(اگر رفته‌ای)"
+entry = "ورود "
+yours = "(یادداشت خودت)"
+none = "یادداشت نشده"
+local_only = "فقط روی همین رایانه می‌ماند و به سامانه نمی‌رود."
+save = "حساب کن"
+change = "تغییر"

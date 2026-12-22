@@ -1,0 +1,293 @@
+# Requests («درخواست تازه» and «درخواست‌های من»): the form, the queue, and the period's requests. A request
+# in one line is in common.toml ([request]); the confirm dialog is send.toml.
+
+# The sidebar's and the phone's title
+title = "درخواست‌ها"
+new_request = "درخواست تازه"
+
+[desktop]
+# The period's requests, a screen of its own on the desktop
+mine = "درخواست‌های من"
+# Its toolbar icon
+mine_list = "فهرست درخواست‌ها"
+# Its tooltip
+mine_tip = "فهرست درخواست‌های این دوره"
+# The same icon while requests wait in the queue
+new_queued = "درخواست تازه، {n} درخواست در صف"
+
+# What can be asked for (the form's first choice, the lists)
+[kind]
+daily_leave = "مرخصی روزانه"
+mission = "ماموریت دورکاری"
+
+[kind.phone]
+# The phone's
+punch_short = "ورود یا خروج دستی"
+
+# The leave types, in «نوع مرخصی» and the lists
+[leave_type]
+# On the new system, as it names them
+entitled_hourly = "استحقاقی ساعتی"
+entitled_daily = "استحقاقی روزانه"
+sick_paid = "استعلاجی با حقوق"
+sick_unpaid = "استعلاجی بدون حقوق"
+# On the old system
+hourly = "ساعتی"
+entitled = "استحقاقی"
+
+[leave_type.desktop]
+
+# Under each type in the drop-down: what it costs
+[leave_hint]
+hourly = "ساعت‌هایش از سهمیه کم می‌شود"
+daily = "از سهمیه مرخصی کم می‌شود"
+sick = "سهمیه را کم نمی‌کند؛ سقف سالانه دارد"
+women = "سهمیه را کم نمی‌کند؛ دوره‌ای یک روز"
+unpaid = "سهمیه را کم نمی‌کند؛ این روزها حقوق ندارند"
+
+[leave_hint.desktop]
+mission = "ساعت‌هایش حضور حساب می‌شود"
+
+[form]
+edit_title = "ویرایش درخواست"
+kind = "نوع درخواست"
+leave_type = "نوع مرخصی"
+note = "توضیح"
+add_to_queue = "افزودن به صف"
+waiting = "در انتظار"
+from = "از"
+to = "تا"
+
+[form.desktop]
+title = "ارسال درخواست"
+# The buttons' long names, for screen readers and tooltips
+send_edit = "ویرایش درخواست در سامانه"
+send = "ارسال درخواست به سامانه"
+send_queue = "ارسال صف · {n} درخواست"
+intro = "از همین‌جا به سامانه می‌فرستی. پیش از ارسال، دقیقاً می‌بینی چه می‌رود و خودت تأییدش می‌کنی."
+# Over an edit: the request it stands in for
+replaces = "به جای «{was}». اول درخواست تازه ثبت می‌شود، بعد قبلی حذف می‌شود."
+cancel_edit = "انصراف از ویرایش"
+# The new system has set up no leave for this account
+no_leave_types = "سامانه‌ی جدید برای حساب تو نوع مرخصی‌ای تعریف نکرده؛ از کارگزینی بپرس."
+from_date = "از تاریخ"
+date_example = "۱۴۰۵/۰۷/۲۲"
+entry_example = "۰۸:۳۰"
+exit_example = "۱۷:۳۰"
+one_time_is_enough = "یکی از دو ساعت کافی است؛ برای روز دورکاری هر دو را بنویس."
+mission_start = "شروع ماموریت"
+from_time = "از ساعت"
+start_example = "۱۵:۰۰"
+mission_end = "پایان ماموریت"
+to_time = "تا ساعت"
+end_example = "۱۷:۰۰"
+# Then the note beside it
+to_date = "تا تاریخ "
+to_date_note = "(اگر بیش از یک روز است)"
+to_date_example = "۱۴۰۵/۰۷/۲۴"
+sick_document = "مدرک پزشکی را طبق روال اداره بده."
+# The new system doesn't take overtime permits from Shenavar
+no_overtime_es = "سامانه جدید هنوز مجوز اضافه‌کار را از شناور نمی‌گیرد؛ آن را در خود سامانه ثبت کن."
+women_warning = "اگر این دوره گرفته باشی، پیش از ارسال هشدار می‌بینی."
+over_cap = "مرخصی ساعتی بیشتر از {cap} است؛ سامانه شاید نپذیرد. برای این مدت مرخصی روزانه بگیر."
+overtime_note = "مجوز اضافه‌کار در تراز شناور اثری ندارد؛ با وضعیتش در فهرست زیر می‌آید."
+note_example = "مثلاً: دورکاری"
+queue_note = "«افزودن به صف» درخواست را نگه می‌دارد تا چند درخواست را با هم بفرستی؛ «بررسی و ارسال» همان حالا می‌فرستد. هر درخواست تا تأیید سرپرست در انتظار می‌ماند."
+review_edit = "بررسی و ارسال ویرایش"
+review = "بررسی و ارسال…"
+
+[form.phone]
+edit_title_long = "ویرایش درخواست در انتظار"
+note_hint = "اختیاری، مثلاً کار شخصی"
+note_not_sent = "توضیح فقط وقتی به سامانه می‌رود که در برگه‌ی ارسال روشنش کنی."
+review = "بازبینی و ارسال…"
+# The phone's rows and pickers
+choose = "انتخاب"
+choose_day = "انتخاب روز"
+# The time picker's button
+this_time = "همین ساعت"
+which = "کدام"
+start_of = "شروع {what}"
+end_of = "پایان {what}"
+same_day = "همان روز"
+
+# What stops the form from being sent
+[problem]
+exit_before_entry = "خروج باید بعد از ورود باشد"
+future = "این روز هنوز نرسیده"
+
+[problem.desktop]
+unchanged = "این همان درخواست قبلی است؛ چیزی را عوض کن یا آن را حذف کن"
+date = "تاریخ را مثل ۱۴۰۵/۰۷/۲۲ بنویس"
+start = "ساعت شروع را مثل ۱۵:۰۰ بنویس"
+end = "ساعت پایان را مثل ۱۷:۰۰ بنویس"
+end_before_start = "پایان باید بعد از شروع باشد"
+entry = "ساعت ورود را مثل ۰۸:۳۰ بنویس"
+exit = "ساعت خروج را مثل ۱۷:۳۰ بنویس"
+no_time = "ساعت ورود، خروج یا هر دو را بنویس"
+until = "تاریخ پایان را مثل ۱۴۰۵/۰۷/۲۴ بنویس"
+until_before_date = "تاریخ پایان نمی‌تواند پیش از شروع باشد"
+too_long = "حداکثر یک ماه را یک‌جا بفرست"
+
+[problem.phone]
+end_before_start = "ساعت پایان باید بعد از شروع باشد"
+fix_times = "ساعت‌ها را درست کن."
+
+# Under the form: what the request does to the balance and the quota
+[effect.desktop]
+none = "در تراز شناور اثری ندارد"
+length = "مدت {span} · {what}"
+no_quota = "{days} روز · از سهمیه مرخصی کم نمی‌شود"
+no_quota_women = "{days} روز · از سهمیه مرخصی کم نمی‌شود · هر دوره یک روز"
+no_quota_unpaid = "{days} روز · از سهمیه مرخصی کم نمی‌شود · بدون حقوق"
+quota = "{days} روز · از سهمیه مرخصی کم می‌شود"
+
+# The phone's note under the form: a title, then the rule
+[explain.phone]
+hourly_title = "مرخصی ساعتی · {from}"
+hourly_over_cap = "بیشتر از {max}، سقف مرخصی ساعتی است و سامانه شاید نپذیرد. برای بیشتر، مرخصی روزانه بگیر."
+evening_title = "مرخصی عصر · {from}"
+evening = "از خروجت تا {float_end} حضور حساب می‌شود و تعجیل را صفر می‌کند."
+morning_title = "مرخصی صبح · {from}"
+morning = "از {float_start} تا ورودت حضور حساب می‌شود و تأخیر را صفر می‌کند. فقط از {float_start} تا ساعت ورود معتبر است."
+midday_title = "مرخصی وسط روز · {from}"
+midday = "فقط فاصله‌ی بین ترددهای آن روز را پر می‌کند؛ بیشترش حساب نمی‌شود."
+overtime_title = "اضافه‌کار · {from}"
+overtime = "اجازه‌ی کار بیشتر برای آن ساعت‌ها؛ مدیرت تأییدش می‌کند."
+mission = "ساعت‌هایش حضور حساب می‌شود، با همان قانون‌های روز."
+whole_day_title = "{kind} · کل روز"
+daily = "آن روز بدون کسری حساب می‌شود و {quota} از سهمیه کم می‌شود."
+# {more} is one of the two below, or nothing
+no_quota = "آن روز بدون کسری حساب می‌شود و سهمیه کم نمی‌شود.{more}"
+sick_used = " امسال {used} از {allowed} روز گرفته‌ای."
+women_used = " این دوره {used} از {allowed} روز."
+unpaid = "آن روز بدون کسری حساب می‌شود و سهمیه کم نمی‌شود؛ حقوق ندارد."
+entry_title = "ورود دستی · {time}"
+exit_title = "خروج دستی · {time}"
+late_entry = "ورود بعد از {core_start} تأخیر ساعت ثابت است و دو برابر کم می‌شود."
+early_exit = "خروج پیش از {core_end} دو برابر کم می‌شود."
+approval = "برای تأیید پیش مدیرت می‌رود."
+left_after = "مانده پس از آن: {days}"
+
+# The day's punches over the form
+[timeline.desktop]
+title = "محور تردد این روز"
+label = "تردد این روز"
+failed = "محور تردد نیامد: {error}"
+# {note} is the next text, or nothing
+stay = "{start} تا {end}{note}"
+stay_pending = " · تأییدنشده"
+asked = "درخواست تو: {start} تا {end}"
+empty = "سامانه برای این روز ترددی ندارد."
+legend_asked = "ساعت درخواست"
+legend_pending = "تأییدنشده"
+
+# Requests put aside to go together
+[queue.desktop]
+title = "در صف ارسال · {count}"
+text = "هر وقت خواستی همه را یک‌جا بفرست."
+waiting = "{n} درخواست در انتظار ارسال است."
+remove = "برداشتن از صف"
+# A row that holds several
+many = "{count} درخواست با هم"
+clear = "خالی کردن صف"
+send = "ارسال صف ({n})"
+added = "به صف اضافه شد · {n} در انتظار ارسال"
+
+[queue.phone]
+remove = "برداشتن"
+send = "ارسال صف…"
+added_count = "به صف اضافه شد · {count} درخواست در صف"
+title_count = "صف ارسال · {count} درخواست"
+swipe_note = "صف فقط تا وقتی شناور باز است می‌ماند. برای برداشتن، به چپ بکش."
+
+# The leaves with a cap
+[limits.desktop]
+title = "سقف مرخصی‌های خاص"
+sick = "استعلاجی سال {year}"
+left = "{days} روز دیگر مانده"
+full = "سقفش پر است"
+over = "از سقف گذشته؛ سامانه شاید نپذیرد"
+used = "{used} از {allowed}"
+only_seen = "فقط آنچه شناور تا حالا دیده؛ بعد از همگام‌سازی کامل می‌شود"
+women_free = "هنوز در این دوره نگرفته‌ای"
+women_taken = "این دوره گرفته‌ای"
+women_used = "استفاده‌شده در {range}: {day} (طبق شناور)"
+
+# The leave balance
+[balance.desktop]
+title = "مانده مرخصی استحقاقی"
+to_year_end = "تا پایان سال"
+to_year_end_note = "{hours} ساعت · طبق سامانه"
+to_last_period = "تا پایان دوره قبل"
+by_system = "طبق سامانه"
+left = "مانده"
+unknown = "هنوز از سامانه نیامده"
+this_period = "این دوره"
+day_is = "هر روز = {span} ساعت"
+
+[balance.phone]
+title_year = "مانده مرخصی {year}"
+unknown_short = "سامانه نگفته"
+used = "استفاده‌شده این دوره {span}"
+pending = "در انتظار تأیید {span}"
+sick = "استعلاجی امسال {used} از {allowed} روز"
+# A balance below zero
+minus = "منفی {span}"
+
+# The period's requests
+[lists]
+kind = "نوع"
+days = "{days} روز"
+
+[lists.desktop]
+leaves = "مرخصی‌ها"
+length = "مدت"
+no_leaves = "این دوره مرخصی نداری."
+on_hours = "{date} · {start} تا {end}"
+withdraw_leave = "حذف مرخصی {kind} {from} تا {until}، هر {days} روز با هم"
+missions = "ماموریت‌های دورکاری"
+withdraw_mission_title = "حذف ماموریت از سامانه"
+overtime = "مجوزهای اضافه‌کار"
+no_overtime = "این دوره مجوز اضافه‌کار نداری."
+
+[lists.phone]
+withdraw = "پس گرفتن"
+withdraw_title = "پس گرفتن درخواست در انتظار"
+hours = "{start} تا {end} · {span}"
+days_no_quota = "{days} روز · از سهمیه کم نمی‌شود"
+days_quota = "{days} روز · {quota} از سهمیه"
+mission_on = "ماموریت دورکاری · {date}"
+mission_hours = "{start} تا {end} · حضور حساب می‌شود"
+overtime_on = "مجوز اضافه‌کار · {date}"
+tap_hint = "برای ویرایش یا پس گرفتن، روی درخواست بزن."
+empty = "در این دوره درخواستی نیست. با «+» یکی بساز."
+# The system can't edit or withdraw
+cannot_change = "این سامانه هنوز درخواست را ویرایش یا پس نمی‌گیرد؛ از خود سامانه این کار را بکن."
+
+# The manual entries and exits, a table with a search
+[punches]
+rejected = "ردشده"
+time = "ساعت"
+
+[punches.desktop]
+count = "{total} درخواست"
+empty = "این دوره ورود یا خروج دستی نفرستاده‌ای."
+search = "جستجو در ورود و خروج‌ها"
+search_hint = "جستجو: ۱۲ آبان، ۰۸:۳۰، خروج، ردشده…"
+# The archive calls it approved, the day's record lacks it
+not_in_report = "در گزارش نیست"
+not_in_report_tip = "در بایگانی «تأییدشده» است ولی در گزارش تردد سامانه نیست؛ شاید سامانه تغییرش داده یا حذفش کرده"
+no_match = "با این فیلترها چیزی نیست."
+not_found = "چیزی با «{query}» پیدا نشد."
+
+# The phone's names of a withdrawal and an edit, in the confirm sheet
+[phone_title.phone]
+withdraw_entry = "پس گرفتن ورود"
+withdraw_exit = "پس گرفتن خروج"
+withdraw_leave = "پس گرفتن مرخصی"
+withdraw_mission = "پس گرفتن ماموریت"
+edit = "ویرایش {title}"
+hourly_too_long = "مرخصی ساعتی از سقفش بیشتر است؛ سامانه شاید نپذیرد"
+telework_noted = "دورکاری از یادداشتت"
+to_complete = "نیاز به تکمیل"

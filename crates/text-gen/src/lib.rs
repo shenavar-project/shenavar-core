@@ -13,6 +13,8 @@
 //!   placeholders named when there are two or more. Named, so rewording a text that moves its
 //!   placeholders can't swap the values: a wrong or missing name fails the build.
 
+pub mod scan;
+
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
 use std::path::Path;

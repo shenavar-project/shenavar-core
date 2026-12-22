@@ -9,6 +9,7 @@ publish = false
 # a sealed hello, and gets the credentials back sealed with it. Both ends are here, so they are
 # tested together; `app-core` drives them, the Tauri app shows the QR, `mobile-ffi` joins.
 [dependencies]
+text.workspace = true
 chacha20poly1305 = "0.10"
 getrandom = "0.3"
 base64 = "0.22"

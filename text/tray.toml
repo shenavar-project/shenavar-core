@@ -1,0 +1,17 @@
+# The desktop's tray: its lines and its menu
+
+# What the tray says about today
+[line.desktop]
+balance = "تراز دوره تا دیروز: {sign}{balance}"
+leave_at = "ساعت رفتن: {time}"
+past = "از {time} بدون کسری هستی"
+no_entry = "ورود امروز هنوز نیامده"
+out_of_reach = "تا {until} هم کسری {left} می‌ماند"
+
+[menu.desktop]
+entry_now_at = "ورودم: الان ({time})"
+exit_now_at = "خروجم: الان ({time})"
+other_time = "ساعت دیگری…"
+show = "نمایش شناور"
+quit = "خروج از برنامه"
+widget_title = "ویجت شناور"

@@ -50,8 +50,10 @@ punches = "{from}، {approval}"
 punches_core_deficit = "کسری ساعت ثابت · {from}، {approval}"
 
 # The day's problems (desktop: «مشکلات»; their lines are common.toml's [issue])
-[issues.desktop]
+[issues]
 title = "مشکلات"
+
+[issues.desktop]
 late_entry = "ورود {at} بعد از {core_start} است: این روز مرخصی می‌خواهد."
 
 # Two entries or two exits: a box of its own (phone; its text is common.toml's [wrong_side])
@@ -96,9 +98,11 @@ unpaired = "تردد بی‌جفت"
 core = "ساعت ثابت · دو بار"
 
 # Under the bar: what each colour is
+[timeline.legend]
+hourly_leave = "مرخصی ساعتی"
+
 [timeline.legend.desktop]
 presence = "حضور"
-hourly_leave = "مرخصی ساعتی"
 core_deficit = "کسری ساعت ثابت"
 unapproved = "تأییدنشده (حساب شده)"
 unpaired = "بی‌جفت"
@@ -231,6 +235,14 @@ deficit = "کسری"
 net = "خالص (کسری − اضافه‌کار)"
 
 # What the system has for the day: its punches and leaves, each with its approval
+[inputs]
+# A pending request's buttons, and the confirm dialog's title for withdrawing it
+edit = "ویرایش"
+withdraw = "حذف"
+# A pending manual punch's sheet title, before the date
+manual_entry = "ورود دستی"
+manual_exit = "خروج دستی"
+
 [inputs.desktop]
 title = "ترددها و مرخصی‌ها در سامانه"
 # After a punch's direction and time
@@ -241,9 +253,6 @@ unlisted_note = "درخواست این تردد در بایگانی «تأیید
 hourly_leave = "مرخصی ساعتی {start} تا {end}"
 whole_day_leave = "مرخصی {name}"
 unknown_leave = "مرخصی نامشخص"
-# A pending request's buttons, and the confirm dialog's title for withdrawing it
-edit = "ویرایش"
-withdraw = "حذف"
 withdraw_title = "حذف درخواست از سامانه"
 
 [inputs.phone]
@@ -252,17 +261,19 @@ title = "در سامانه"
 device = "دستگاه"
 mission = "ماموریت"
 manual = "درخواست دستی"
-# A pending manual punch's sheet title, before the date
-manual_entry = "ورود دستی"
-manual_exit = "خروج دستی"
 
 # New requests for the day
 [requests]
 title = "درخواست برای این روز"
+punch = "ورود و خروج دستی"
+overtime = "مجوز اضافه‌کار"
 
 [requests.desktop]
-punch = "ورود و خروج دستی"
 # The pull-down of leave kinds: its name for screen readers, and its button
 leave_label = "مرخصی برای این روز"
 leave = "مرخصی"
-overtime = "مجوز اضافه‌کار"
+
+# Between the calendar and the day's panel
+[divider.desktop]
+label = "پهنای جزئیات روز"
+tip = "برای تغییر اندازه بکش؛ با دو بار کلیک به اندازه اول برمی‌گردد"

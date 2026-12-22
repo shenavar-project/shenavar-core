@@ -1,0 +1,23 @@
+# The desktop's file dialogs, and what is wrong with a file picked
+
+[dialog.desktop]
+pick_sound = "انتخاب صدای اعلان"
+sound = "فایل صدا"
+save_report = "ذخیره گزارش مشکل"
+zip = "فایل zip"
+save_excel = "ذخیره فایل اکسل"
+excel_xlsx = "فایل اکسل (xlsx)"
+save_system_report = "ذخیره گزارش سامانه"
+pdf = "فایل پی‌دی‌اف (pdf)"
+word = "فایل ورد (docx)"
+pick_excel = "انتخاب فایل اکسل"
+excel = "فایل اکسل"
+
+[problem.desktop]
+gone = "فایل دیگر باز نیست؛ دوباره انتخابش کن"
+sound_too_big = "فایل از ۲۰ مگابایت بزرگ‌تر است؛ فایل کوتاه‌تری انتخاب کن"
+no_sound = "این فایل صدایی ندارد؛ فایل دیگری انتخاب کن"
+sound_unread = "این فایل خوانده نشد؛ یک فایل MP3، WAV، OGG یا FLAC انتخاب کن"
+not_excel = "این فایل اکسل نیست؛ فایلی با پسوند xlsx، xls، xlsb یا ods انتخاب کن"
+excel_too_big = "فایل از ۱۰ مگابایت بزرگ‌تر است"
+excel_unread = "این فایل خوانده نشد؛ شاید خراب است یا اکسل نیست"

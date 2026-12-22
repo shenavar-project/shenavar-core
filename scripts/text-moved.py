@@ -29,9 +29,25 @@ def persian(s):
     return any("؀" <= c <= "ۿ" for c in s)
 
 
+TOKEN = re.compile(r'''"(?:\\.|[^"\\])*"|\br(#*)".*?"\1|//[^\n]*|/\*.*?\*/|'(?:\\[^']+|[^'\\])'|[{};]''', re.S)
+
+
+def without_tests(src):
+    """The source with each `#[cfg(test)]` item blanked (its lines kept)."""
+    while (at := src.find("#[cfg(test)]")) >= 0:
+        depth, end = 0, len(src)
+        for m in TOKEN.finditer(src, at):
+            depth += {"{": 1, "}": -1}.get(m[0], 0)
+            if depth == 0 and m[0] in "};":
+                end = m.end()
+                break
+        src = src[:at] + "\n" * src.count("\n", at, end) + src[end:]
+    return src
+
+
 def rust_literals(src):
     """(line, text) of each string literal, escapes resolved, format placeholders as ARG."""
-    src = src.split("#[cfg(test)]")[0]
+    src = without_tests(src)
     out, i, line, n = [], 0, 1, len(src)
     at = lambda k: src[k] if k < n else ""
     while i < n:

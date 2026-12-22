@@ -1,0 +1,43 @@
+# Quick entry («ثبت سریع»): fills the period's missing times and opens the confirm dialog with them
+
+[desktop]
+title = "ثبت سریع"
+dialog_title = "ثبت سریع ورود و خروج"
+tip = "ساعت روزهای ناقص این دوره را پیشنهاد می‌دهد؛ پیش از ارسال می‌بینی و عوض می‌کنی"
+
+# Beside a proposed day
+[why.desktop]
+no_punches = "تردد ندارد؛ ورود و خروج پیشنهادی"
+no_exit = "ورود {entry} در سامانه هست؛ خروج پیشنهادی"
+no_exit_unknown = "خروج پیشنهادی"
+no_entry = "خروج {exit} در سامانه هست؛ ورود پیشنهادی"
+no_entry_unknown = "ورود پیشنهادی"
+remote = "دورکاری؛ ساعت‌های یادداشت خودت"
+
+# A day it leaves alone, and why
+[skipped]
+may_arrive = "آخرین روز حضوری؛ تردد دستگاه شاید هنوز در راه باشد"
+mixed = "چند ورود و خروج دارد؛ کمبودش را خودت ثبت کن"
+invalid_leave = "مرخصی ساعتی‌اش با ترددها جور نیست؛ اول آن را درست کن"
+not_synced = "هنوز از سامانه گرفته نشده"
+
+[skipped.desktop]
+
+# Over the proposals
+[intro.desktop]
+text = "شناور برای {days} روز ناقص ساعت گذاشته؛ روز بی‌تردد از {entry} تا {exit}. هیچ ساعتی کسری ساعت ثابت ندارد و خروج‌ها تا جایی دیرتر شده‌اند که تراز دوره منفی نشود."
+shortfall = "حتی با خروج تا {exit} و ورود از {entry}، {span} کسری در این دوره می‌ماند."
+
+# When it proposes nothing
+[nothing]
+no_days = "روز ناقصی نیست."
+skipped = "شناور ساعتی پیشنهاد نداد. {days}"
+# Between the skipped days
+joiner = "؛ "
+
+[nothing.phone]
+no_days_note = "روز ناقصی نیست. {note}"
+failed = "ثبت سریع آماده نشد. دوباره امتحان کن؛ اگر باز نشد، «گزارش مشکل» را بفرست."
+not_today = "امروز را ثبت سریع پر نمی‌کند، چون هنوز تمام نشده."
+days_and = "{days} و {last}"
+other_kind = "ثبت سریع فقط ورود و خروج جاافتاده را پر می‌کند. مشکل {days} از این جنس نیست؛ در «مشکلات» ببینش.{note}"

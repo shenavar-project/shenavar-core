@@ -145,20 +145,20 @@ fn app() -> Result<Arc<AppCore>, ErrorDto> {
 /// Why today's time can't be noted now, in the tray's words (`app/src/reminder.rs`).
 fn cannot_note(kind: domain::PunchKind, t: &dto::TodayDto) -> Option<&'static str> {
     if !matches!(t.kind, dto::DayKind::Work | dto::DayKind::Telework) {
-        return Some("امروز روز کاری نیست.");
+        return Some(text::notice::noted::DAY_OFF);
     }
     if t.punches
         .iter()
         .any(|p| p.status != dto::Approval::Rejected)
     {
-        return Some("سامانه ترددهای امروز را دارد؛ یادداشت لازم نیست.");
+        return Some(text::notice::noted::HAS_PUNCHES);
     }
     if kind == domain::PunchKind::Out && t.assumed_in.is_none() {
-        return Some("اول ورودت را یادداشت کن.");
+        return Some(text::errors::phone_note::ENTRY_FIRST);
     }
     // `note` would refuse it in English (a departure must come after the arrival).
     if kind == domain::PunchKind::Out && t.assumed_in.is_some_and(|a| a >= t.now) {
-        return Some("خروج باید بعد از ورودت باشد؛ یک دقیقه دیگر دوباره بزن.");
+        return Some(text::notice::noted::EXIT_AFTER_ENTRY);
     }
     None
 }

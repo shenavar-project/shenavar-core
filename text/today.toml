@@ -53,6 +53,9 @@ daily_leave_sub = "این روز بدون کسری حساب می‌شود."
 
 # While still in, two exit times side by side under the headline: zero for today alone, and the
 # time that brings the period's balance to zero
+[exits]
+not_today = "امروز به صفر نمی‌رسد"
+
 [exits.desktop]
 today = "بدون کسری امروز"
 today_sub = "فقط با ترددهای امروز"
@@ -62,7 +65,6 @@ balance_zero = "تراز {period} تا دیروز صفر است"
 balance = "تراز {period} تا دیروز: {result}"
 more = "{span} دیگر"
 from_now = "از همین حالا"
-not_today = "امروز به صفر نمی‌رسد"
 not_today_sub = "حتی تا آخر امروز {span} کم می‌ماند"
 
 # The ring: time credited so far out of the required day; past it, a second lap of overtime
@@ -127,6 +129,7 @@ ask_leave = "درخواست مرخصی…"
 # The hours and the balance
 [times]
 balance_until_yesterday = "تراز {period} تا دیروز"
+doubled = "کسری ساعت ثابت دو برابر"
 
 [times.desktop]
 title = "ساعت‌ها و تراز"
@@ -149,7 +152,6 @@ leave = "{span} مرخصی"
 late = "{span} تأخیر بعد از {time}"
 early = "{span} زودتر از {time}"
 worked = "{span} کارکرد"
-doubled = "کسری ساعت ثابت دو برابر"
 # {span} is bold
 catch_up = "روزی {span} بیشتر بمان تا تراز دوره صفر شود"
 
@@ -174,12 +176,15 @@ now = "امروز {date} · ساعت {time}"
 today = "امروز"
 
 # What needs you today, a line each (only when it applies)
-[alerts.phone]
+[alerts]
+later = "بعداً"
 update = "نسخه {version} آمده"
-update_page = "تازه‌هایش را ببین؛ فایلش در صفحه‌ی انتشار است"
-update_install = "تازه‌هایش را ببین و نصبش کن"
 occasion = "مناسبت امروز، طبق سامانه"
 birthday = "تولدت مبارک!"
+
+[alerts.phone]
+update_page = "تازه‌هایش را ببین؛ فایلش در صفحه‌ی انتشار است"
+update_install = "تازه‌هایش را ببین و نصبش کن"
 birthday_sub = "جشن کوچکت اینجاست."
 colleagues = "تولد {names}"
 colleagues_sub = "یک پیام آماده برای تبریک"
@@ -189,7 +194,6 @@ upcoming_in = "{name}، {days} روز دیگر"
 women_day = "روز بانوان این دوره مانده"
 women_day_last = "دوره امروز تمام می‌شود."
 women_day_left = "{days} روز تا پایان دوره."
-later = "بعداً"
 request = "درخواست"
 remote_one = "یک روز دورکاری در سامانه نیست"
 remote_many = "{count} روز دورکاری در سامانه نیست"

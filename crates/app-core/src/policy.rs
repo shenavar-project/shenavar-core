@@ -112,10 +112,10 @@ fn sorted(days: &[Weekday]) -> Vec<Weekday> {
 pub fn validate(p: &Policy) -> Result<(), String> {
     let hm = Minutes::hm;
     if !(hm(1, 0)..=hm(16, 0)).contains(&p.required) {
-        return Err("کارکرد لازم باید بین ۱ تا ۱۶ ساعت باشد".into());
+        return Err(text::errors::rules::REQUIRED.into());
     }
     if p.work_days.is_empty() {
-        return Err("دست‌کم یک روز کاری لازم است".into());
+        return Err(text::errors::rules::WORK_DAYS.into());
     }
     let order = [
         p.count_from,
@@ -128,25 +128,25 @@ pub fn validate(p: &Policy) -> Result<(), String> {
     if order.windows(2).any(|w| w[0] > w[1])
         || !(Minutes::ZERO..=hm(24, 0)).contains(&p.count_until)
     {
-        return Err("ساعت‌ها باید به این ترتیب باشند: شروع حساب، شروع شناور، شروع ساعت ثابت، پایان ساعت ثابت، پایان شناور، پایان حساب".into());
+        return Err(text::errors::rules::ORDER.into());
     }
     if p.core_start >= p.core_end {
-        return Err("ساعت ثابت باید پیش از پایانش شروع شود".into());
+        return Err(text::errors::rules::CORE.into());
     }
     if !(Minutes::ZERO..=hm(24, 0)).contains(&p.daily_leave) {
-        return Err("هزینه مرخصی روزانه باید بین ۰ تا ۲۴ ساعت باشد".into());
+        return Err(text::errors::rules::DAILY_LEAVE.into());
     }
     if !(Minutes::ZERO..=hm(1, 0)).contains(&p.gap_free) {
-        return Err("فاصله بخشوده‌شده باید بین ۰ تا ۶۰ دقیقه باشد".into());
+        return Err(text::errors::rules::GAP_FREE.into());
     }
     if !(Minutes::ZERO..=hm(24, 0)).contains(&p.hourly_leave_max) {
-        return Err("سقف مرخصی ساعتی باید بین ۰ تا ۲۴ ساعت باشد".into());
+        return Err(text::errors::rules::HOURLY_LEAVE.into());
     }
     if p.women_days_per_period > 31 {
-        return Err("استعلاجی خانم‌ها در هر دوره حداکثر ۳۱ روز است".into());
+        return Err(text::errors::rules::WOMEN_DAYS.into());
     }
     if p.sick_days_per_year > 366 {
-        return Err("استعلاجی در سال حداکثر ۳۶۶ روز است".into());
+        return Err(text::errors::rules::SICK_DAYS.into());
     }
     Ok(())
 }

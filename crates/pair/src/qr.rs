@@ -76,7 +76,8 @@ pub fn svg_with(text: &str, px: u32, st: &Style) -> Option<String> {
     let mut s = String::new();
     let _ = write!(
         s,
-        r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total} {total}" width="{px}" height="{px}" role="img" aria-label="کد ورود شناور">"##
+        r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total} {total}" width="{px}" height="{px}" role="img" aria-label="{label}">"##,
+        label = text::errors::pair::PICTURE
     );
     // One gradient across the whole code, so the eyes and the modules share it.
     let _ = write!(

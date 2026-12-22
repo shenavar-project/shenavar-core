@@ -1,0 +1,36 @@
+# The desktop's small window and the phone's home-screen widgets
+
+[headline]
+done = "امروز تمام شد"
+
+[headline.desktop]
+left = "{time} مانده"
+no_entry = "ورود امروز نیامده"
+no_entry_note = "از نوار سیستم یا صفحه امروز بنویس"
+evening_note = "ساعت رفتن را «امروز» می‌گوید"
+out_of_reach = "امروز به صفر نمی‌رسی"
+out_of_reach_note = "تا {until} هم {left} کسری می‌ماند"
+incomplete_note = "«مشکلات» می‌گوید چه کم است"
+unknown = "وضعیت امروز نامشخص است"
+
+[headline.phone]
+no_entry_phone = "هنوز ورودی ثبت نشده"
+leaving = "ساعت رفتن {time}"
+
+[week]
+days = "{n} روز {name}"
+summary = "این هفته: {list}"
+
+[bar.desktop]
+open = "باز کردن شناور"
+close = "بستن ویجت"
+
+[figure.desktop]
+worked = "کارکرد امروز"
+
+[figure.phone]
+percent = "{percent} درصد از روز"
+period_balance = "تراز دوره {balance}"
+no_problems = "مشکلی نیست"
+problem_days = "{days} روز مشکل‌دار"
+demo = "نمایشی · {name}"

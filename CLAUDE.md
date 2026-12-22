@@ -369,7 +369,8 @@ page (national code, …) are never read.
 - Every user-visible change gets a line in the app's `CHANGELOG.md` (Persian, under «نسخه بعد»; each app
   shows it on its «تغییرات» screen): a change here that either app shows goes into that app's.
 
-- A text the apps show goes into the catalog (`text/*.toml`), never into code as a literal.
+- A text the apps show goes into the catalog (`text/*.toml`), never into code as a literal
+  (`crates/text-gen/tests/no_persian.rs` checks). A word the import looks for in a file's headers stays in `io/src/table.rs`.
 - Never store passwords, cookies or tokens in SQLite, config files, logs or fixtures.
 - Never auto-register punches. The app reads data and submits only requests the system itself offers (manual
   in/out, hourly/daily/sick leave, overtime permit, and on the new system a telework mission), and only from each

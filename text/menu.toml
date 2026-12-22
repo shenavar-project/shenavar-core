@@ -1,0 +1,22 @@
+# The desktop's right-click menu
+
+[desktop]
+cut = "برش"
+copy = "کپی"
+paste = "چسباندن"
+select_all = "انتخاب همه"
+about_screen = "درباره‌ی این صفحه"
+punches = "ورود و خروج دستی…"
+daily_leave = "مرخصی روزانه…"
+hourly_leave = "مرخصی ساعتی…"
+overtime = "مجوز اضافه‌کار…"
+entry_now = "ورودم: الان"
+exit_now = "خروجم: الان"
+syncing = "در حال همگام‌سازی…"
+title = "منو"
+
+[failed.desktop]
+copy = "کپی نشد؛ Ctrl+C را امتحان کن."
+nothing_to_paste = "کلیپ‌بورد متنی ندارد."
+paste = "چسبانده نشد؛ Ctrl+V را امتحان کن."
+note = "یادداشت نشد: {why}"

@@ -1,0 +1,38 @@
+# The window around every screen: the sidebar, the toolbar and the banners (desktop)
+
+[desktop]
+sidebar = "نوار کناری"
+subtitle = "حضور و غیاب"
+calendar_period = "تقویم دوره"
+calendar_month = "تقویم ماه"
+tools = "ابزار"
+back = "بازگشت"
+
+[banner.desktop]
+signed_out = "هنوز وارد نشده‌ای؛ این‌ها داده‌های آخرین همگام‌سازی است."
+sign_in = "ورود…"
+sync_failed = "همگام‌سازی قبلی به خطا خورد: "
+certificate = "گواهی امنیتی سامانه بررسی نمی‌شود؛ هر کسی که در مسیر شبکه بنشیند می‌تواند خودش را جای سامانه جا بزند و رمزت را ببیند. وقتی لازم نداری، خاموشش کن."
+certificate_help = "برای وقتی که گواهی سامانه منقضی یا نامعتبر است. تا روشن است، هر کسی که در مسیر شبکه (وای‌فای، VPN، پروکسی) بنشیند می‌تواند خودش را جای سامانه جا بزند و رمزت را ببیند؛ گواهی که درست شد، خاموشش کن."
+
+[not_found.desktop]
+text = "این صفحه پیدا نشد. "
+back = "برگرد به امروز"
+
+[place.phone]
+this_phone = "گوشی"
+demo_server = "روی همین گوشی، بدون شبکه"
+
+# The phone's tab bar
+[tab.phone]
+see = "ببین"
+critical = "مشکل، دست‌کم یکی مهم"
+warning = "هشدار"
+queued = "درخواست در صف"
+item = "مورد"
+with_badge = "{tab}، {count} {note}"
+show_all = "{tab}؛ نشان دادن همه‌ی تب‌ها"
+
+[state.phone]
+certificate = "گواهی سامانه بررسی نمی‌شود؛ اتصال امن نیست."
+syncing = "در حال همگام‌سازی"

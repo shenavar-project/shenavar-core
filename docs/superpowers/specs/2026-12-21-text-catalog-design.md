@@ -73,8 +73,13 @@ by name wherever a text has more than one, so a rewrite that moves them around c
   - Persian digits and the calendar's month and weekday names (`format.rs`, `fa.dart`): formatting, not copy.
   - Android's and iOS's app names and permission texts, which live in the platforms' own files.
 - **The disclaimer** moves in, marked as the user's own text, word for word.
-- **No going back.** Once a file is moved, a test in its app fails if a Persian string literal turns up in it
-  again (comments and test modules aside): `ui/tests/no_persian.rs`, `test/text_test.dart`.
+  - The phone's native texts (widgets, shortcuts, the notification channel), in Swift, Kotlin and `res/`: the catalog
+    writes none of these.
+  - The words `io/src/table.rs` looks for in an imported file's headers. The headers the export writes are in
+    `excel.toml`, apart from the screens' words, so rewording a screen never changes the workbook.
+- **No going back.** A test fails if a Persian string literal turns up in the code (comments and tests aside):
+  `ui/tests/no_persian.rs` (the window and the tray), `crates/text-gen/tests/no_persian.rs` (the core) and the
+  phone's `test/text_test.dart`. All moved by 1405/10/01.
 
 ## Order
 

@@ -44,12 +44,14 @@ reports_tip = "خروجی و ورود اکسل برای این دوره"
 balance_label = "تراز و میانگین ورود و خروج"
 balance_tip = "تراز و میانگین ورود و خروج این دوره"
 
+[toolbar]
+# Proposes the period's missing times (Problems has it too); while it gets them ready
+quick = "ثبت سریع"
+
 [toolbar.phone]
 # With requests in the calendar: the button, and with requests waiting in the queue
 requests = "درخواست‌ها"
 requests_queued = "درخواست‌ها، {count} درخواست در صف"
-# Proposes the period's missing times (Problems has it too); while it gets them ready
-quick = "ثبت سریع"
 quick_busy = "در حال آماده‌سازی…"
 
 # Over the days: the period and its balance. The balance's figure follows «تراز ».
@@ -80,11 +82,13 @@ no_days = "این دوره روزی ندارد."
 holiday = "تعطیل"
 leave = "مرخصی"
 incomplete = "ناقص"
+# Under the hours: late with no leave
+needs_leave = "مرخصی می‌خواهد"
+# Still in: since when
+since = "از {time}"
 
 [cell.desktop]
 in_progress = "در جریان"
-# Under the hours: late with no leave
-needs_leave = "مرخصی می‌خواهد"
 # The entry and exit line, when one or both are missing
 no_punches = "بدون ورود و خروج"
 no_entry = "ورود ندارد"
@@ -98,8 +102,6 @@ rejected_tip = "درخواست ردشده"
 [cell.phone]
 # A work day with nothing punched
 no_punches = "بی‌تردد"
-# Still in: since when
-since = "از {time}"
 today = "امروز"
 
 # Today's exit, while still in (the desktop's cells and both tables)
@@ -107,6 +109,9 @@ today = "امروز"
 not_yet = "هنوز نرفته"
 
 # Under the grid: what each color is
+[legend]
+deficit = "کسری"
+
 [legend.desktop]
 complete = "کامل"
 rejected = "ردشده"
@@ -114,7 +119,6 @@ incomplete = "ناقص"
 leave = "مرخصی"
 holiday = "تعطیل"
 telework = "دورکاری"
-deficit = "کسری"
 core_deficit = "کسری ساعت ثابت"
 noted = "از یادداشت خودت"
 
@@ -140,7 +144,7 @@ grid = "روزی را بزن تا جزئیاتش زیر تقویم باز شود
 table = "ردیفی را بزن تا جزئیاتش زیر تقویم باز شود؛ نگهش داری، درخواست‌ها می‌آیند."
 
 # A long press on a day: its details, its requests, then this
-[menu.phone]
+[menu]
 cancel = "انصراف"
 
 # A day is open: its week over the panel

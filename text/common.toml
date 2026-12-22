@@ -129,12 +129,14 @@ previous = "درخواست قبلی"
 unknown = "درخواست نامشخص"
 
 # The sync state under a page's title (phone)
+[sync]
+never = "هنوز همگام نشده"
+
 [sync.phone]
 syncing = "در حال همگام‌سازی…"
 demo = "نسخه نمایشی · داده‌های {month} {year}"
 offline = "بیرون از شبکه دفتر · {error}"
 synced = "همگام‌شده {time} · در شبکه دفتر"
-never = "هنوز همگام نشده"
 
 # A result: a day's, or a period's balance («۲:۴۰ کسری»). The desktop's narrow calendar cells
 # keep the figure and show + or − for the word.
@@ -146,15 +148,17 @@ even = "بدون کسری"
 # A period: a month, or one that starts mid-month, «دوره مهر ۱۴۰۵» ({month} is «مهر ۱۴۰۵»)
 [period]
 title = "دوره {month}"
+word_period = "دوره"
 
 [period.desktop]
 # For «تراز این …»: a whole month, or a period that starts mid-month
 word_month = "ماه"
-word_period = "دوره"
 
 # A leave balance in days and the rest (desktop): «۱۴ روز و ۳:۱۵», «۲ روز»
-[duration.desktop]
+[duration]
 days = "{days} روز"
+
+[duration.desktop]
 days_and = "{days} روز و {span}"
 
 # A length of time for screen readers (phone): «۵ ساعت و ۵۲ دقیقه»
@@ -180,3 +184,6 @@ now = "همین الان"
 minutes = "{n} دقیقه پیش"
 hours = "{n} ساعت پیش"
 days = "{n} روز پیش"
+
+[leave_name]
+unpaid = "مرخصی بدون حقوق"

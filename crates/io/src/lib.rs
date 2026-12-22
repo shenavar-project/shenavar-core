@@ -3,6 +3,7 @@
 //! workbook's rows (a user's own sheet of times) for the import screen.
 
 use std::path::Path;
+use text::excel as words;
 
 use calamine::{Data, Reader, open_workbook_auto};
 use domain::{ApprovalStatus, Leave, LeaveKind, Minutes, Punch, PunchKind, PunchSource, Weekday};
@@ -17,10 +18,10 @@ pub mod table;
 pub const FORMAT_VERSION: u32 = 1;
 
 const META: &str = "_meta";
-const SUMMARY: &str = "خلاصه";
+const SUMMARY: &str = words::sheet::SUMMARY;
 const PUNCHES: &str = "punches";
-const REQUESTS: &str = "درخواست‌ها";
-const CHART: &str = "نمودار";
+const REQUESTS: &str = words::sheet::REQUESTS;
+const CHART: &str = words::sheet::CHART;
 const PUNCH_HEADERS: [&str; 6] = ["jalali", "date", "time", "kind", "status", "source"];
 
 #[derive(Debug, thiserror::Error)]
@@ -55,18 +56,18 @@ fn weekday_fa(w: Weekday) -> &'static str {
 
 fn kind_fa(k: DayKind) -> &'static str {
     match k {
-        DayKind::Work => "حضوری",
-        DayKind::Telework => "دورکاری",
-        DayKind::Weekend => "تعطیل هفتگی",
-        DayKind::Holiday => "تعطیل رسمی",
+        DayKind::Work => words::day_kind::WORK,
+        DayKind::Telework => text::balance::legend::TELEWORK,
+        DayKind::Weekend => words::day_kind::WEEKEND,
+        DayKind::Holiday => words::day_kind::HOLIDAY,
     }
 }
 
 fn status_fa(s: ApprovalStatus) -> &'static str {
     match s {
-        ApprovalStatus::Approved => "تأییدشده",
-        ApprovalStatus::Pending => "در انتظار تأیید",
-        ApprovalStatus::Rejected => "ردشده",
+        ApprovalStatus::Approved => words::status::APPROVED,
+        ApprovalStatus::Pending => words::status::PENDING,
+        ApprovalStatus::Rejected => words::status::REJECTED,
     }
 }
 
@@ -84,8 +85,8 @@ fn span(m: Minutes) -> String {
 /// A result or balance in words (positive = deficit, as in `rules`): `3:45 کسری`.
 fn signed(m: Minutes) -> String {
     match m.0.signum() {
-        1 => format!("{} کسری", span(m)),
-        -1 => format!("{} اضافه‌کار", span(m)),
+        1 => words::result::deficit(span(m)),
+        -1 => words::result::overtime(span(m)),
         _ => "0:00".into(),
     }
 }
@@ -281,84 +282,100 @@ fn write_summary(sheet: &mut Worksheet, e: &Export, bold: &Format) -> Result<()>
         .write_string_with_format(0, 0, e.title, bold)
         .map_err(xl)?;
     if let (Some(first), Some(last)) = (e.summary.days.first(), e.summary.days.last()) {
-        sheet.write_string(1, 0, "بازه").map_err(xl)?;
+        sheet
+            .write_string(1, 0, words::summary::RANGE)
+            .map_err(xl)?;
         sheet
             .write_string(
                 1,
                 1,
-                format!("{} تا {}", jalali(first.date), jalali(last.date)),
+                text::common::date::Range {
+                    from: jalali(first.date),
+                    until: jalali(last.date),
+                }
+                .to_string(),
             )
             .map_err(xl)?;
     }
-    write_row(sheet, 3, &["مورد", "مقدار", "دقیقه", "توضیح"], bold)?;
-    let days = |n: usize| format!("از {n} روز کامل");
+    write_row(
+        sheet,
+        3,
+        &[
+            words::summary::ITEM,
+            words::summary::AMOUNT,
+            words::summary::MINUTES,
+            words::summary::NOTE,
+        ],
+        bold,
+    )?;
+    let days = |n: usize| words::summary::of_days(n);
     let avg = |m: Option<Minutes>| m.map_or_else(|| "–".to_string(), clock);
     let rows: [(&str, String, Option<Minutes>, String); 11] = [
         (
-            "روزهای کاری حساب‌شده",
+            words::summary::COUNTED_DAYS,
             s.counted_days.to_string(),
             None,
             String::new(),
         ),
         (
-            "روزهای ناقص",
+            words::summary::INCOMPLETE_DAYS,
             s.incomplete_days.to_string(),
             None,
-            "تا درست شوند، فقط جفت‌های کاملشان در تراز است".into(),
+            words::summary::INCOMPLETE_NOTE.into(),
         ),
         (
-            "روزهای بی‌داده",
+            words::summary::NO_DATA_DAYS,
             s.no_data_days.to_string(),
             None,
-            "هنوز از سامانه گرفته نشده؛ در جمع‌ها نیست".into(),
+            words::summary::NO_DATA_NOTE.into(),
         ),
         (
-            "میانگین ساعت ورود",
+            words::summary::AVERAGE_ENTRY,
             avg(s.avg_in),
             s.avg_in,
             days(s.in_days),
         ),
         (
-            "میانگین ساعت خروج",
+            words::summary::AVERAGE_EXIT,
             avg(s.avg_out),
             s.avg_out,
             days(s.out_days),
         ),
         (
-            "جمع حضور",
+            words::summary::PRESENCE,
             span(s.presence),
             Some(s.presence),
             String::new(),
         ),
         (
-            "جمع کارکرد",
+            words::summary::WORKED,
             span(s.worked),
             Some(s.worked),
-            "حضور + مرخصی ساعتی − L − E".into(),
+            words::summary::WORKED_NOTE.into(),
         ),
         (
-            "جمع کسری روزها",
+            words::summary::DEFICIT,
             span(s.deficit),
             Some(s.deficit),
             String::new(),
         ),
         (
-            "جمع اضافه‌کار روزها",
+            words::summary::OVERTIME,
             span(s.overtime),
             Some(s.overtime),
             String::new(),
         ),
         (
-            "مرخصی استفاده‌شده",
+            words::summary::LEAVE,
             span(s.leave_used),
             Some(s.leave_used),
             String::new(),
         ),
         (
-            "تراز",
+            words::summary::BALANCE,
             signed(s.balance),
             Some(s.balance),
-            "دقیقه: مثبت = کسری، منفی = اضافه‌کار".into(),
+            words::summary::BALANCE_NOTE.into(),
         ),
     ];
     for (i, (label, value, minutes, note)) in rows.iter().enumerate() {
@@ -414,7 +431,7 @@ pub fn period_sheets(summary: &MonthSummary, start_day: u8) -> Vec<(String, Vec<
         .map(|((y, m), days)| {
             let month = MONTHS[usize::from(m) - 1];
             let name = if start_day > 1 {
-                format!("دوره {month} {y}")
+                words::period::TitleShort { month, year: y }.to_string()
             } else {
                 format!("{month} {y}")
             };
@@ -426,21 +443,21 @@ pub fn period_sheets(summary: &MonthSummary, start_day: u8) -> Vec<(String, Vec<
 /// The days sheet's columns. «تاریخ» (the Gregorian date) comes before «تاریخ شمسی», and
 /// «نوع روز» is the only header with «نوع», so the import screen maps them (`table::suggest`).
 const DAY_HEADERS: [&str; 15] = [
-    "تاریخ",
-    "تاریخ شمسی",
-    "روز",
-    "نوع روز",
-    "ورود",
-    "خروج",
-    "کارکرد",
-    "اضافه‌کار",
-    "کسری",
-    "مرخصی",
-    "شرح مرخصی",
-    "توضیح",
-    "حضور",
-    "تأخیر ساعت ثابت (L)",
-    "زودرفتن ساعت ثابت (E)",
+    words::column::DATE,
+    words::column::JALALI,
+    words::column::DAY,
+    words::column::DAY_KIND,
+    text::calendar::table::column::ENTRY,
+    text::calendar::table::column::EXIT,
+    words::column::WORKED,
+    words::column::OVERTIME,
+    words::column::DEFICIT,
+    words::column::LEAVE,
+    words::column::LEAVE_NOTE,
+    words::summary::NOTE,
+    words::column::PRESENCE,
+    words::column::LATE,
+    words::column::EARLY,
 ];
 /// The duration columns, summed in the totals row: worked … leave, and presence, L, E.
 const SUMMED: [u16; 7] = [6, 7, 8, 9, 12, 13, 14];
@@ -462,18 +479,18 @@ fn missing_fa(punches: &[Punch], date: domain::Date) -> &'static str {
     let no_exit = left.iter().any(|p| p.kind == PunchKind::In);
     let no_entry = left.iter().any(|p| p.kind == PunchKind::Out);
     match (no_entry, no_exit) {
-        (true, true) => "ورود و خروج ثبت نشده",
-        (true, false) => "ورود ثبت نشده",
-        (false, true) => "خروج ثبت نشده",
+        (true, true) => text::common::missing::ENTRY_AND_EXIT,
+        (true, false) => text::common::missing::ENTRY,
+        (false, true) => text::common::missing::EXIT,
         (false, false) => reason_fa(IncompleteReason::UnpairedPunch),
     }
 }
 
 fn reason_fa(r: IncompleteReason) -> &'static str {
     match r {
-        IncompleteReason::NoPunches => "بدون ورود و خروج",
-        IncompleteReason::UnpairedPunch => "تردد بی‌جفت",
-        IncompleteReason::InvalidLeave => "مرخصی ساعتی با ترددها جور نیست",
+        IncompleteReason::NoPunches => words::missing::NO_PUNCHES,
+        IncompleteReason::UnpairedPunch => text::common::reason::UNPAIRED_PUNCH,
+        IncompleteReason::InvalidLeave => text::common::reason::INVALID_LEAVE,
     }
 }
 
@@ -591,23 +608,25 @@ fn write_days(
             .iter()
             .map(|l| {
                 let what = match l.kind {
-                    LeaveKind::Hourly { start, end } => {
-                        format!("ساعتی {} تا {}", clock(start), clock(end))
+                    LeaveKind::Hourly { start, end } => words::leave::Hourly {
+                        from: clock(start),
+                        until: clock(end),
                     }
-                    LeaveKind::Daily => "روزانه".into(),
-                    LeaveKind::Sick => "استعلاجی".into(),
-                    LeaveKind::Women => "استعلاجی خانم‌ها".into(),
-                    LeaveKind::Unpaid => "بدون حقوق".into(),
+                    .to_string(),
+                    LeaveKind::Daily => words::leave::DAILY.into(),
+                    LeaveKind::Sick => text::common::whole_day::SICK.into(),
+                    LeaveKind::Women => text::common::whole_day::WOMEN.into(),
+                    LeaveKind::Unpaid => text::common::whole_day::UNPAID.into(),
                 };
                 if l.status == ApprovalStatus::Pending {
-                    format!("{what} (در انتظار تأیید)")
+                    words::leave::waiting(what)
                 } else {
                     what
                 }
             })
             .collect();
         sheet
-            .write_string_with_format(row, 10, leave_text.join("، "), &text)
+            .write_string_with_format(row, 10, leave_text.join(text::common::LIST_COMMA), &text)
             .map_err(xl)?;
 
         let mut notes: Vec<String> = Vec::new();
@@ -621,9 +640,9 @@ fn write_days(
             .any(|x| x.date == day.date && x.kind == rules::IssueKind::LateEntry);
         if late {
             notes.push(if day.late_absent {
-                "ورود بعد از ساعت ثابت: مرخصی می‌خواهد (تا آن وقت در تراز کل روز کسری)".into()
+                words::note::LATE_WHOLE_DAY.into()
             } else {
-                "ورود بعد از ساعت ثابت: مرخصی می‌خواهد".into()
+                words::note::LATE.into()
             });
         }
         // A break longer than the free gap with no leave over it (1405/09/25): a warning only.
@@ -632,18 +651,18 @@ fn write_days(
             .iter()
             .any(|x| x.date == day.date && x.kind == rules::IssueKind::LongGap)
         {
-            notes.push("بیرون رفتن بی‌مرخصی: مرخصی ساعتی می‌خواهد".into());
+            notes.push(words::note::LONG_GAP.into());
         }
         match day.status {
-            DayStatus::Future => notes.push("هنوز نرسیده".into()),
-            DayStatus::InProgress => notes.push("در جریان".into()),
+            DayStatus::Future => notes.push(words::note::FUTURE.into()),
+            DayStatus::InProgress => notes.push(words::note::IN_PROGRESS.into()),
             // Counted whole for its late entry: said above.
             DayStatus::Done(DayOutcome::Incomplete(r)) if day.late_absent => {
                 let what = match r {
                     IncompleteReason::UnpairedPunch => missing_fa(e.counted, day.date),
                     _ => reason_fa(r),
                 };
-                notes.push(format!("ناقص: {what}"));
+                notes.push(words::note::incomplete(what));
             }
             DayStatus::Done(DayOutcome::Incomplete(r)) => {
                 let what = match r {
@@ -652,10 +671,10 @@ fn write_days(
                 };
                 notes.push(match (day.counted, r) {
                     (Some(_), IncompleteReason::UnpairedPunch) => {
-                        format!("ناقص: {what} (در تراز فقط جفت‌های کامل)")
+                        words::note::incomplete_pairs(what)
                     }
-                    (Some(_), _) => format!("ناقص: {what} (در تراز بدون این مرخصی)"),
-                    (None, _) => format!("ناقص: {what} (در تراز نیست)"),
+                    (Some(_), _) => words::note::incomplete_no_leave(what),
+                    (None, _) => words::note::incomplete_out(what),
                 });
             }
             _ => {}
@@ -670,27 +689,27 @@ fn write_days(
             v
         };
         if off && !day_punches.is_empty() {
-            notes.push("کار در روز تعطیل (در تراز نیست)".into());
+            notes.push(words::note::DAY_OFF_WORK.into());
         }
         if day_punches.len() > 2 {
             let listed: Vec<String> = day_punches
                 .iter()
                 .map(|p| {
                     let kind = if p.kind == PunchKind::In {
-                        "ورود"
+                        text::calendar::table::column::ENTRY
                     } else {
-                        "خروج"
+                        text::calendar::table::column::EXIT
                     };
                     format!("{kind} {}", clock(p.at))
                 })
                 .collect();
-            notes.push(format!("ترددها: {}", listed.join("، ")));
+            notes.push(words::note::punches(listed.join(text::common::LIST_COMMA)));
         }
         if day_punches
             .iter()
             .any(|p| p.status == ApprovalStatus::Pending)
         {
-            notes.push("تردد در انتظار تأیید".into());
+            notes.push(words::note::PUNCH_WAITING.into());
         }
         sheet
             .write_string_with_format(row, 11, notes.join(" · "), &text)
@@ -702,7 +721,7 @@ fn write_days(
     let bold = Format::new().set_bold().set_border_top(FormatBorder::Thin);
     let bold_span = bold.clone().set_num_format("[h]:mm");
     sheet
-        .write_string_with_format(total_row, 0, "جمع", &bold)
+        .write_string_with_format(total_row, 0, words::total::SUM, &bold)
         .map_err(xl)?;
     for col in 1..15u16 {
         if SUMMED.contains(&col) {
@@ -718,16 +737,16 @@ fn write_days(
     }
     let bold = Format::new().set_bold();
     sheet
-        .write_string_with_format(total_row + 1, 0, "تراز", &bold)
+        .write_string_with_format(total_row + 1, 0, words::summary::BALANCE, &bold)
         .map_err(xl)?;
     sheet
         .write_string_with_format(total_row + 1, 1, signed(balance), &bold)
         .map_err(xl)?;
     sheet
-        .write_string(total_row + 1, 2, "اضافه‌کار منهای کسری روزهای کامل")
+        .write_string(total_row + 1, 2, words::total::BALANCE_NOTE)
         .map_err(xl)?;
     sheet
-        .write_string_with_format(total_row + 2, 0, "میانگین", &bold)
+        .write_string_with_format(total_row + 2, 0, words::total::AVERAGE, &bold)
         .map_err(xl)?;
     let clock_b = bold.clone().set_num_format("hh:mm");
     for (col, m) in [(4, average(&ins)), (5, average(&outs))] {
@@ -785,7 +804,17 @@ fn write_punches(sheet: &mut Worksheet, punches: &[Punch], bold: &Format) -> Res
 fn write_requests(sheet: &mut Worksheet, e: &Export, bold: &Format) -> Result<()> {
     let sheet = sheet.set_name(REQUESTS).map_err(xl)?;
     sheet.set_right_to_left(true);
-    write_row(sheet, 0, &["تاریخ", "نوع", "جزئیات", "وضعیت"], bold)?;
+    write_row(
+        sheet,
+        0,
+        &[
+            words::column::DATE,
+            words::request::KIND,
+            words::request::DETAILS,
+            words::request::STATUS,
+        ],
+        bold,
+    )?;
     let in_range = |d: domain::Date| e.summary.days.iter().any(|x| x.date == d);
     let mut rows: Vec<(domain::Date, Minutes, &str, String, ApprovalStatus)> = e
         .leaves
@@ -795,29 +824,39 @@ fn write_requests(sheet: &mut Worksheet, e: &Export, bold: &Format) -> Result<()
             LeaveKind::Hourly { start, end } => (
                 l.date,
                 start,
-                "مرخصی ساعتی",
-                format!("{} تا {}", clock(start), clock(end)),
+                text::day::timeline::legend::HOURLY_LEAVE,
+                text::common::date::Range {
+                    from: clock(start),
+                    until: clock(end),
+                }
+                .to_string(),
                 l.status,
             ),
             LeaveKind::Daily => (
                 l.date,
                 Minutes::ZERO,
-                "مرخصی روزانه",
+                text::requests::kind::DAILY_LEAVE,
                 String::new(),
                 l.status,
             ),
-            LeaveKind::Sick => (l.date, Minutes::ZERO, "استعلاجی", String::new(), l.status),
+            LeaveKind::Sick => (
+                l.date,
+                Minutes::ZERO,
+                text::common::whole_day::SICK,
+                String::new(),
+                l.status,
+            ),
             LeaveKind::Women => (
                 l.date,
                 Minutes::ZERO,
-                "استعلاجی خانم‌ها",
+                text::common::whole_day::WOMEN,
                 String::new(),
                 l.status,
             ),
             LeaveKind::Unpaid => (
                 l.date,
                 Minutes::ZERO,
-                "مرخصی بدون حقوق",
+                text::common::leave_name::UNPAID,
                 String::new(),
                 l.status,
             ),
@@ -829,9 +868,9 @@ fn write_requests(sheet: &mut Worksheet, e: &Export, bold: &Format) -> Result<()
             .filter(|p| p.source == PunchSource::Manual && in_range(p.date))
             .map(|p| {
                 let kind = if p.kind == PunchKind::In {
-                    "ورود دستی"
+                    text::day::inputs::MANUAL_ENTRY
                 } else {
-                    "خروج دستی"
+                    text::day::inputs::MANUAL_EXIT
                 };
                 (p.date, p.at, kind, clock(p.at), p.status)
             }),
@@ -858,9 +897,9 @@ fn write_chart(sheet: &mut Worksheet, summary: &MonthSummary, bold: &Format) -> 
         sheet,
         0,
         &[
-            "تاریخ",
-            "نتیجه روز (دقیقه، منفی = کسری)",
-            "تراز تا این روز (دقیقه)",
+            words::column::DATE,
+            words::chart::RESULT,
+            words::chart::BALANCE,
         ],
         bold,
     )?;
@@ -894,7 +933,7 @@ fn write_chart(sheet: &mut Worksheet, summary: &MonthSummary, bold: &Format) -> 
         .set_categories((CHART, 1, 0, n, 0))
         .set_values((CHART, 1, 2, n, 2));
     chart.combine(&line);
-    chart.title().set_name("نتیجه روزها و تراز");
+    chart.title().set_name(words::chart::TITLE);
     chart.set_width(760).set_height(380);
     sheet.insert_chart(1, 4, &chart).map_err(xl)?;
     Ok(())

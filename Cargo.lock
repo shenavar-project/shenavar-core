@@ -136,6 +136,7 @@ dependencies = [
  "store",
  "sync",
  "tempfile",
+ "text",
  "thiserror",
  "tokio",
  "toml",
@@ -2099,6 +2100,7 @@ dependencies = [
  "rules",
  "rust_xlsxwriter",
  "tempfile",
+ "text",
  "thiserror",
 ]
 
@@ -2427,6 +2429,7 @@ dependencies = [
  "serde_json",
  "store",
  "tempfile",
+ "text",
  "tokio",
  "tracing",
 ]
@@ -2678,6 +2681,7 @@ dependencies = [
  "rqrr",
  "serde",
  "serde_json",
+ "text",
  "thiserror",
  "tokio",
  "url",
@@ -4072,6 +4076,7 @@ dependencies = [
  "serde_json",
  "sqlx",
  "tempfile",
+ "text",
  "thiserror",
  "tokio",
  "toml",

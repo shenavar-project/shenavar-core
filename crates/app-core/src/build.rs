@@ -1244,7 +1244,7 @@ pub fn quick_fill(
         .iter()
         .flat_map(|x| {
             let note = if i.is_remote(x.date) {
-                "دورکاری".to_string()
+                text::balance::legend::TELEWORK.to_string()
             } else {
                 String::new()
             };

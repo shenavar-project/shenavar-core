@@ -1,0 +1,14 @@
+# The controls every form uses: the date picker, the steppers, the pickers' buttons
+
+save = "ذخیره"
+
+[desktop]
+pick_date = "انتخاب از تقویم"
+previous_period = "دوره قبل"
+next_period = "دوره بعد"
+
+[phone]
+back = "برگشت"
+more = "بیشتر"
+less = "کمتر"
+done = "ثبت"

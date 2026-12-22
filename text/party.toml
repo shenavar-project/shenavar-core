@@ -1,0 +1,36 @@
+# Birthdays: the user's own celebration, and a colleague's card with a message to copy
+
+[own]
+blow = "فوت کن"
+thanks = "ممنون!"
+
+[own.desktop]
+title = "تولدت مبارک، {name}!"
+wish_age = "{age} ساله شدی؛ امسال پر از روزهای خوب باشد."
+wish = "امسال پر از روزهای خوب باشد."
+blow_label = "فوت کردن شمع‌ها"
+blown = "آرزویت برآورده شود!"
+blow_note = "آرزو کن و شمع‌ها را فوت کن."
+
+[own.phone]
+# The phone draws the title a word at a time
+word_your = "تولدت"
+word_happy = "مبارک"
+wish_phone = "سالی پر از سلامتی و شادی."
+wish_age_phone = "{age} سالگی‌ات مبارک؛ سالی پر از سلامتی و شادی."
+
+[card]
+copied = "کپی شد"
+copy = "کپی پیام"
+
+[card.desktop]
+greeting = "تولدت مبارک {name} عزیز! 🎂\nسالی پر از سلامتی، شادی و موفقیت برایت آرزو می‌کنم."
+title = "امروز تولد {names} است"
+note = "از طرف خودت تبریک بگو؛ پیامش آماده است. کپی کن و هر جا گفت‌وگو می‌کنی بفرست."
+copy_failed = "کپی نشد؛ متن را انتخاب کن و Ctrl+C بزن."
+
+[card.phone]
+greeting_signed = "تولدت مبارک {name} عزیز! 🎂\nسالی پر از سلامتی، شادی و موفقیت برایت آرزو می‌کنم.{signature}"
+title_one = "تولد همکارت"
+title_many = "تولد همکارانت"
+note_phone = "شناور نمی‌تواند پیام بفرستد؛ پیام را کپی کن و هرجا که با هم حرف می‌زنید بفرست."

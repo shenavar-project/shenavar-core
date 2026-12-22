@@ -1,0 +1,53 @@
+# The user's own card, the presence dot and the birthdays' lines on Today
+
+# The dot: what it says, then the card's line
+[presence]
+online = "به سامانه وصلی"
+offline = "به سامانه وصل نیستی"
+quiet = "مزاحم نشو روشن است"
+online_note = "به سامانه وصلی."
+offline_note = "به سامانه وصل نیستی؛ فقط از شبکه‌ی اداره جواب می‌دهد."
+
+[presence.desktop]
+quiet_note = "اعلان‌های شناور نمی‌آیند."
+quiet_system = "مزاحم نشوی سیستم روشن است."
+
+[presence.phone]
+quiet_note = "یادآوری‌های شناور نمی‌آیند."
+quiet_system = "مزاحم نشوی گوشی روشن است."
+
+[card]
+# In the circle, with no name to take a letter from
+no_initial = "؟"
+
+[card.desktop]
+guest = "مهمان"
+signed_out = "وارد نشده · داده‌های قبلی"
+synced = "همگام‌شده {ago}"
+title = "مشخصات من"
+title_with = "مشخصات من · {presence}"
+# Before the number
+personnel_no = "شماره پرسنلی "
+birthday_age = "تولدت مبارک! {age} ساله شدی."
+chart = "چارت سازمانی"
+empty = "مشخصات پس از همگام‌سازی اینجا می‌آید."
+colleagues_today = "تولد همکاران، امروز"
+coming = "تولدهای نزدیک"
+source = "از سامانه، آخرین همگام‌سازی"
+
+[card.phone]
+title_phone = "پروفایل، راهنما و تنظیمات، {presence}"
+
+# Today's lines
+[birthday.desktop]
+today = "امروز تولد {names} است؛ تبریک یادت نرود."
+in_days_on = "{days} روز دیگر، {day}"
+ahead = "تولد {name}: {when}"
+again = "جشن را دوباره ببین"
+
+# The phone's profile page
+[page.phone]
+title = "پروفایل"
+help_note = "هر صفحه و رنگ‌ها"
+all_off = "همه خاموش"
+some_on = "{count} روشن"

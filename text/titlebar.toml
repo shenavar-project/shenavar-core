@@ -1,0 +1,6 @@
+# Our own title bar on the desktop
+
+[desktop]
+minimize = "کمینه"
+restore = "بازگردانی"
+maximize = "بیشینه"

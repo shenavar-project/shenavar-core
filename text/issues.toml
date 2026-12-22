@@ -180,8 +180,10 @@ text_no_entry = "مرخصی صبح فقط از {float_start} تا ورود مع�
 title = "درخواستی برای {date} رد شد"
 text = "در تراز نیامده. اگر هنوز لازم است، دوباره بفرست."
 
-[rejected.phone]
+[rejected]
 kind = "درخواست رد شد"
+
+[rejected.phone]
 title = "درخواستی برای این روز رد شد"
 text = "این روز بدون آن حساب می‌شود."
 text_result = "این روز بدون آن حساب شد: {result}."

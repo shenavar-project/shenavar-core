@@ -1,0 +1,13 @@
+# «تغییرات»: the changelog's page
+
+done = "باشه"
+
+[desktop]
+lead = "آنچه در هر نسخه شناور تازه شده یا درست شده است."
+see_news = "دیدن تازه‌ها"
+
+[phone]
+# The changelog's own heading of the version to come, as the file has it
+next_heading = "نسخه بعد"
+this_version = "این نسخه"
+title = "تازه‌های نسخه‌ی {version}"

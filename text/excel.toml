@@ -1,0 +1,99 @@
+# The workbook the export writes. The import screen knows its own columns by these headers («نوع روز» is the
+# only one with «نوع»), so an exported file reads back: change a header and its test tells.
+
+[sheet]
+summary = "خلاصه"
+requests = "درخواست‌ها"
+chart = "نمودار"
+
+[period]
+title = "دوره {month} {year} ({range})"
+title_short = "دوره {month} {year}"
+
+[day_kind]
+work = "حضوری"
+weekend = "تعطیل هفتگی"
+holiday = "تعطیل رسمی"
+
+[status]
+approved = "تأییدشده"
+pending = "در انتظار تأیید"
+rejected = "ردشده"
+
+[result]
+deficit = "{time} کسری"
+overtime = "{time} اضافه‌کار"
+
+[summary]
+range = "بازه"
+item = "مورد"
+amount = "مقدار"
+minutes = "دقیقه"
+note = "توضیح"
+of_days = "از {n} روز کامل"
+counted_days = "روزهای کاری حساب‌شده"
+incomplete_days = "روزهای ناقص"
+incomplete_note = "تا درست شوند، فقط جفت‌های کاملشان در تراز است"
+no_data_days = "روزهای بی‌داده"
+no_data_note = "هنوز از سامانه گرفته نشده؛ در جمع‌ها نیست"
+average_entry = "میانگین ساعت ورود"
+average_exit = "میانگین ساعت خروج"
+presence = "جمع حضور"
+worked = "جمع کارکرد"
+worked_note = "حضور + مرخصی ساعتی − L − E"
+deficit = "جمع کسری روزها"
+overtime = "جمع اضافه‌کار روزها"
+leave = "مرخصی استفاده‌شده"
+balance = "تراز"
+balance_note = "دقیقه: مثبت = کسری، منفی = اضافه‌کار"
+
+[column]
+date = "تاریخ"
+jalali = "تاریخ شمسی"
+day = "روز"
+day_kind = "نوع روز"
+worked = "کارکرد"
+overtime = "اضافه‌کار"
+deficit = "کسری"
+leave = "مرخصی"
+leave_note = "شرح مرخصی"
+presence = "حضور"
+late = "تأخیر ساعت ثابت (L)"
+early = "زودرفتن ساعت ثابت (E)"
+
+[missing]
+no_punches = "بدون ورود و خروج"
+
+[leave]
+hourly = "ساعتی {from} تا {until}"
+daily = "روزانه"
+waiting = "{leave} (در انتظار تأیید)"
+
+[note]
+late_whole_day = "ورود بعد از ساعت ثابت: مرخصی می‌خواهد (تا آن وقت در تراز کل روز کسری)"
+late = "ورود بعد از ساعت ثابت: مرخصی می‌خواهد"
+long_gap = "بیرون رفتن بی‌مرخصی: مرخصی ساعتی می‌خواهد"
+future = "هنوز نرسیده"
+in_progress = "در جریان"
+incomplete = "ناقص: {reason}"
+incomplete_pairs = "ناقص: {reason} (در تراز فقط جفت‌های کامل)"
+incomplete_no_leave = "ناقص: {reason} (در تراز بدون این مرخصی)"
+incomplete_out = "ناقص: {reason} (در تراز نیست)"
+day_off_work = "کار در روز تعطیل (در تراز نیست)"
+punches = "ترددها: {list}"
+punch_waiting = "تردد در انتظار تأیید"
+
+[total]
+sum = "جمع"
+balance_note = "اضافه‌کار منهای کسری روزهای کامل"
+average = "میانگین"
+
+[request]
+kind = "نوع"
+details = "جزئیات"
+status = "وضعیت"
+
+[chart]
+result = "نتیجه روز (دقیقه، منفی = کسری)"
+balance = "تراز تا این روز (دقیقه)"
+title = "نتیجه روزها و تراز"

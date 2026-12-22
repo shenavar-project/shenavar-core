@@ -1,0 +1,79 @@
+# Notifications, from both apps
+
+# The answer to a time the user noted
+[note]
+saved = "{side} {time} یادداشت شد"
+
+[leave.phone]
+title = "می‌توانی بروی"
+text = "ساعت {time}، روزت بدون کسری تمام می‌شود."
+before = "{minutes} دقیقه تا رفتن"
+before_text = "ساعت {time} می‌توانی بروی."
+
+# The answer to a time noted from the tray or the menu
+[noted]
+day_off = "امروز روز کاری نیست."
+has_punches = "سامانه ترددهای امروز را دارد؛ یادداشت لازم نیست."
+exit_after_entry = "خروج باید بعد از ورودت باشد؛ یک دقیقه دیگر دوباره بزن."
+
+[noted.desktop]
+entry_first = "اول ورودت را یادداشت کن، از همین منو یا «امروز»."
+leave_at = "ساعت رفتن بدون کسری: {time}"
+deficit = "امروز {time} کسری."
+no_deficit = "امروز بدون کسری."
+try_again = "از «امروز» دوباره امتحان کن."
+accept_first = "اول متن شناور را بخوان و بپذیر"
+
+# Telework days the system doesn't have yet
+[remote.desktop]
+title = "دورکاری را در سامانه ثبت کن"
+more = "و {n} روز دیگر"
+how = "در شناور، صفحه همان روز را باز کن و «ثبت در سامانه…» را بزن."
+
+# Requests the system answered: a title, then a line each
+[decided.desktop]
+approved = "درخواست تأیید شد"
+mixed = "درخواست‌ها بررسی شدند"
+punch = "{side} دستی {day} ساعت {time}"
+hourly_leave = "مرخصی ساعتی {day} از {from} تا {until}"
+sick_leave = "استعلاجی {day}"
+mission = "ماموریت دورکاری {day} از {from} تا {until}"
+overtime = "مجوز اضافه‌کار {day} از {from} تا {until}"
+more = "\nو {n} مورد دیگر"
+
+# A sync that failed
+[sync.desktop]
+title = "همگام‌سازی ناموفق بود"
+network = "سامانه در دسترس نیست؛ فقط از شبکه اداره وصل می‌شود."
+password = "سامانه رمز را نپذیرفت. از تنظیمات دوباره وارد شو."
+server = "سامانه خطا داد. داده‌های آخرین همگام‌سازی سر جایشان است."
+
+# Time to go, and before it
+[exit.desktop]
+before = "{minutes} دقیقه تا ساعت رفتن"
+before_text = "ساعت {time} بدون کسری هستی."
+now = "وقت رفتن است"
+now_text = "از ساعت {time} بدون کسری هستی."
+
+[birthday.desktop]
+in_a_week = "یک هفته دیگر"
+ahead_one = "{when} تولد همکار"
+ahead_many = "{when} تولد همکاران"
+ahead_text = "{when} تولد {names} است."
+near = "تولد همکاران نزدیک است"
+near_text = "تولد {names}."
+own_age = "{age} ساله شدی. روز خوبی داشته باشی!"
+own = "روز خوبی داشته باشی!"
+
+[women_day.desktop]
+title = "استعلاجی خانم‌های این دوره مانده"
+text = "{when} و هنوز ثبتش نکرده‌ای. از صفحه «درخواست‌ها» در شناور بفرستش."
+
+# Closing the window left it in the tray
+[still_open.desktop]
+title = "شناور هنوز باز است"
+text = "در نوار سیستم ماند تا یادآوری‌ها ادامه پیدا کند. با کلیک روی آیکونش باز می‌شود و «خروج از برنامه» در منوی آن، شناور را می‌بندد."
+
+[new_version.desktop]
+title = "نسخه تازه شناور آمده"
+text = "نسخه {version} آماده نصب است؛ شناور را باز کن."

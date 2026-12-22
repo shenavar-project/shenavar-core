@@ -49,20 +49,20 @@ const MAX_ADDRS: usize = 4;
 
 #[derive(Debug, thiserror::Error)]
 pub enum PairError {
-    #[error("این کد ورود شناور نیست")]
+    #[error("{}", text::errors::pair::NOT_OURS)]
     NotAnOffer,
-    #[error("کد ناقص است؛ دوباره اسکن کن")]
+    #[error("{}", text::errors::pair::INCOMPLETE)]
     BadOffer,
     /// No address in the offer answered: another network, or a firewall.
-    #[error("به رایانه وصل نشد؛ گوشی و رایانه باید در یک شبکه باشند")]
+    #[error("{}", text::errors::pair::UNREACHABLE)]
     Unreachable,
-    #[error("کد منقضی شده یا یک بار استفاده شده؛ در رایانه کد تازه بساز")]
+    #[error("{}", text::errors::pair::EXPIRED)]
     Expired,
-    #[error("رایانه این کد را نپذیرفت؛ کد تازه بساز")]
+    #[error("{}", text::errors::pair::REFUSED)]
     Refused,
-    #[error("چند بار کد نادرست آمد؛ ورود با کد بسته شد")]
+    #[error("{}", text::errors::pair::TOO_MANY)]
     TooManyAttempts,
-    #[error("جواب رایانه خوانا نبود")]
+    #[error("{}", text::errors::pair::UNREADABLE)]
     Protocol,
     #[error("{0}")]
     Io(#[from] std::io::Error),

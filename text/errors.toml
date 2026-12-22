@@ -1,0 +1,71 @@
+# What went wrong, said by the apps themselves (a server's own words are shown as they came)
+
+# By the core's error code
+[code.desktop]
+bad_answer = "پاسخ نامعتبر: {detail}"
+not_signed_in = "وارد نشده‌ای؛ از تنظیمات وارد شو"
+bad_credentials = "شماره پرسنلی یا رمز درست نیست"
+network = "سامانه در دسترس نیست؛ فقط از شبکه اداره وصل می‌شود"
+server = "سامانه خطا داد؛ کمی بعد دوباره امتحان کن"
+bad_request = "درخواست کامل نیست؛ تاریخ و ساعت‌ها را دوباره نگاه کن"
+leave_kind_missing = "سامانه برای حساب تو این نوع مرخصی را تعریف نکرده؛ از کارگزینی بپرس"
+not_open = "این درخواست دیگر در سامانه باز نیست؛ یک‌بار همگام‌سازی کن"
+refused = "سامانه این درخواست را نپذیرفت"
+unconfirmed = "فرستاده شد، ولی در سامانه پیدا نشد؛ پیش از ارسال دوباره، در سامانه نگاه کن"
+unsupported = "سامانه جدید هنوز این کار را در شناور ندارد"
+session_elsewhere = "این کاربر یک جای دیگر هم وارد شده؛ اگر ادامه بدهی، آن نشست بسته می‌شود"
+pairing = "گوشی به رایانه وصل نشد؛ هر دو باید در یک شبکه باشند"
+internal = "خطای داخلی؛ «گزارش مشکل» را بفرست"
+
+# The phone's, when the core gives a code and no words
+[phone_core.phone]
+network = "سامانه جواب نداد. فقط از شبکه اداره در دسترس است."
+bad_credentials = "شماره پرسنلی یا رمز درست نیست."
+failed = "کار انجام نشد."
+no_answer = "هسته‌ی شناور جواب نداد ({detail})"
+
+# Why the phone doesn't take a noted time, or a code
+[phone_note]
+accept_first = "اول متن شناور را بخوان و بپذیر."
+entry_first = "اول ورودت را یادداشت کن."
+
+[phone_note.phone]
+sign_out_first = "برای ورود با کد، اول از حساب خارج شو."
+exit_before_entry = "خروج باید بعد از ورود باشد."
+exit_later = "خروج امروز نمی‌تواند بعد از الان باشد."
+future = "فقط برای امروز و روزهای پیش از آن می‌شود یادداشت کرد."
+bad_time = "این ساعت درست نیست."
+
+# A rule in Settings the calculation can't work with, checked by the core
+[rules]
+utc_offset = "اختلاف با UTC باید بین −۱۲:۰۰ و +۱۴:۰۰ باشد"
+required = "کارکرد لازم باید بین ۱ تا ۱۶ ساعت باشد"
+work_days = "دست‌کم یک روز کاری لازم است"
+order = "ساعت‌ها باید به این ترتیب باشند: شروع حساب، شروع شناور، شروع ساعت ثابت، پایان ساعت ثابت، پایان شناور، پایان حساب"
+core = "ساعت ثابت باید پیش از پایانش شروع شود"
+daily_leave = "هزینه مرخصی روزانه باید بین ۰ تا ۲۴ ساعت باشد"
+gap_free = "فاصله بخشوده‌شده باید بین ۰ تا ۶۰ دقیقه باشد"
+hourly_leave = "سقف مرخصی ساعتی باید بین ۰ تا ۲۴ ساعت باشد"
+women_days = "استعلاجی خانم‌ها در هر دوره حداکثر ۳۱ روز است"
+sick_days = "استعلاجی در سال حداکثر ۳۶۶ روز است"
+
+[rules.desktop]
+
+# The core's other refusals
+[core]
+reason_too_long = "علت درخواست باید حداکثر {max} نویسه باشد"
+no_password = "رمز در این رایانه نیست؛ یک بار دوباره وارد شو"
+no_network = "این رایانه به هیچ شبکه‌ای وصل نیست"
+no_code = "کد ساخته نشد"
+
+# Signing in on the phone with a code
+[pair]
+# The code's picture, for a screen reader
+picture = "کد ورود شناور"
+not_ours = "این کد ورود شناور نیست"
+incomplete = "کد ناقص است؛ دوباره اسکن کن"
+unreachable = "به رایانه وصل نشد؛ گوشی و رایانه باید در یک شبکه باشند"
+expired = "کد منقضی شده یا یک بار استفاده شده؛ در رایانه کد تازه بساز"
+refused = "رایانه این کد را نپذیرفت؛ کد تازه بساز"
+too_many = "چند بار کد نادرست آمد؛ ورود با کد بسته شد"
+unreadable = "جواب رایانه خوانا نبود"

@@ -117,9 +117,10 @@ impl AppCore {
     /// Shows a new code (ending any other): the user must be signed in with the password stored.
     pub async fn pair_start(&self) -> Result<PairOfferDto> {
         let acct = self.account().await?;
-        let password = acct.syncer.stored_password()?.ok_or_else(|| {
-            AppError::BadRequest("رمز در این رایانه نیست؛ یک بار دوباره وارد شو".into())
-        })?;
+        let password = acct
+            .syncer
+            .stored_password()?
+            .ok_or_else(|| AppError::BadRequest(text::errors::core::NO_PASSWORD.into()))?;
         let config = self.config().await;
         let username = config.username.clone().ok_or(AppError::NotLoggedIn)?;
         let creds = Credentials {
@@ -140,9 +141,7 @@ impl AppCore {
         .await
         .unwrap_or_default();
         if addrs.is_empty() {
-            return Err(AppError::BadRequest(
-                "این رایانه به هیچ شبکه‌ای وصل نیست".into(),
-            ));
+            return Err(AppError::BadRequest(text::errors::core::NO_NETWORK.into()));
         }
         let name = host_name();
         let offer = host.offer(
@@ -152,8 +151,8 @@ impl AppCore {
             name.clone(),
         );
         let url = offer.url();
-        let svg =
-            pair::qr_svg(&url, 280).ok_or_else(|| AppError::BadRequest("کد ساخته نشد".into()))?;
+        let svg = pair::qr_svg(&url, 280)
+            .ok_or_else(|| AppError::BadRequest(text::errors::core::NO_CODE.into()))?;
         let port = offer.port;
 
         let deadline = std::time::Instant::now() + Duration::from_secs(OFFER_SECONDS.into());

@@ -11,6 +11,7 @@ publish = false
 crate-type = ["cdylib", "staticlib", "rlib"]
 
 [dependencies]
+text.workspace = true
 app-core = { path = "../app-core" }
 domain.workspace = true
 dto.workspace = true

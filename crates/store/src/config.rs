@@ -74,7 +74,7 @@ pub enum TitleBar {
 
 /// What goes in a request's «علت درخواست» until the user chooses their own: the new system
 /// refuses a request with an empty reason (1405/08/27), and this is true of any manual punch.
-pub const DEFAULT_REQUEST_REASON: &str = "ثبت دستی تردد";
+pub const DEFAULT_REQUEST_REASON: &str = text::settings::request::REASON_DEFAULT;
 
 /// The longest reason kept: a short phrase, not a message.
 pub const MAX_REQUEST_REASON: usize = 100;
