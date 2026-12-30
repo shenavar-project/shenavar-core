@@ -22,6 +22,7 @@
     }
   ],
   "used": 120,
+  "used_pending": 0,
   "balance": {
     "to_end_of_last_period": 7097,
     "to_end_of_year": 12297

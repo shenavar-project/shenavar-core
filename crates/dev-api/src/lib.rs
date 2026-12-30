@@ -68,6 +68,7 @@ pub fn router(api: Api) -> Router {
             "/api/pair",
             post(pair_start).get(pair_status).delete(pair_stop),
         )
+        .route("/api/links", get(links).delete(unlink))
         .with_state(api)
 }
 
@@ -83,6 +84,19 @@ struct Login {
 
 async fn login(State(api): State<Api>, Json(b): Json<Login>) -> ApiResult<dto::StatusDto> {
     Ok(Json(api.app.login(&b.username, &b.password).await?))
+}
+
+async fn links(State(api): State<Api>) -> Json<dto::LinksDto> {
+    Json(api.app.links())
+}
+
+#[derive(Deserialize)]
+struct Unlink {
+    id: String,
+}
+
+async fn unlink(State(api): State<Api>, Json(b): Json<Unlink>) -> ApiResult<dto::LinksDto> {
+    Ok(Json(api.app.unlink(&b.id).await?))
 }
 
 async fn pair_start(State(api): State<Api>) -> ApiResult<dto::PairOfferDto> {

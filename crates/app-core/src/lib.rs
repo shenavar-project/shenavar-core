@@ -4,6 +4,7 @@ pub mod build;
 pub mod clock;
 mod convert;
 pub mod diagnostics;
+pub mod links;
 pub mod logging;
 pub mod pairing;
 pub mod policy;

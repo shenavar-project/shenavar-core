@@ -212,15 +212,31 @@ pub enum IssueKind {
     /// over it: it needs a leave (asked 1405/09/25, while `PolicyBounds::gap_needs_leave`). Only a
     /// warning; the gap is deducted either way. `IssueDto::gaps` are the breaks.
     LongGap,
+    /// A time noted in Shenavar that the system has no punch or request for: it was never sent, or the
+    /// device's punch hasn't arrived (asked 1405/10/08). Only a warning; `IssueDto::noted` are the times.
+    /// A remote day with nothing in the system is `RemoteNotEntered` instead.
+    NotedNotEntered,
     #[serde(other)]
     Unknown,
 }
 
 impl IssueKind {
+    /// The user has something to do about it. The rest are only told: a request waiting for approval,
+    /// a leave the system has twice (counted once), work on a day off.
+    pub fn needs_action(self) -> bool {
+        !matches!(
+            self,
+            IssueKind::PendingRequest
+                | IssueKind::DuplicateLeave
+                | IssueKind::WorkOnDayOff
+                | IssueKind::Unknown
+        )
+    }
+
     /// The figures stay wrong until the user acts: Shenavar's (the day counted only by its whole
     /// pairs, the whole day, a leave or request left out) or the system's (a remote day it has no
     /// punches for). The badges show a period with one of these in red; the rest (a long break,
-    /// deducted anyway; a leave filed twice, counted once; work on a day off; a request waiting)
+    /// deducted anyway; a noted time not in the system yet; a leave filed twice, counted once; work on a day off; a request waiting)
     /// cost nothing as they are, and the badge is yellow (asked 1405/09/25: "if it is the critical
     /// issue, show it with red color notification, and if it doesn't show it with yellow").
     pub fn critical(self) -> bool {
@@ -278,6 +294,23 @@ pub struct DaySummary {
     /// `PolicyBounds::late_entry_absent`, 1405/09/25). False from an older core.
     #[serde(default)]
     pub late_absent: bool,
+    /// The user left the day out of the balance («در تراز محاسبه نشود»): `state` still says what
+    /// the day is, and no total counts it.
+    #[serde(default)]
+    pub skipped: bool,
+    /// The user has a note on the day (`DayDetailDto::note` is its text).
+    #[serde(default)]
+    pub has_note: bool,
+    /// Nothing for this office day yet, and the device's punches may still be on their way («در
+    /// راه»): `state` is `Incomplete(NoPunches)` with nothing counted, and it is no problem until
+    /// two more work days go by.
+    #[serde(default)]
+    pub waiting: bool,
+    /// The period's balance once this day is over (signed as `Totals::balance`), for every day up
+    /// to the last one the balance knows: the line the balance screen draws. `None` on the days
+    /// after it, outside a month (`DayDetailDto`), and from an older core.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub running: Option<Minutes>,
 }
 
 /// Totals over a range of days (a Jalali month, or a pay period).
@@ -332,6 +365,13 @@ pub struct MonthDto {
     /// Set while the balance is a deficit and work days are left.
     #[serde(default)]
     pub catch_up: Option<CatchUp>,
+    /// Work days left in the period, today included while it isn't done, without those with a
+    /// leave booked or left out (`CatchUp::days_left`, whatever the balance is), and the last of
+    /// them. An older core sends none.
+    #[serde(default)]
+    pub days_left: u32,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_work_day: Option<Date>,
 }
 
 /// Policy values the day formula used, so the breakdown view can show them.
@@ -472,6 +512,77 @@ pub struct DayDetailDto {
     /// system's times alone count.
     #[serde(default)]
     pub note_readonly: bool,
+    /// The user's own note on the day, free text, future days too. Kept on this machine only:
+    /// never in a request, a log or a problem report.
+    #[serde(default)]
+    pub note: Option<String>,
+    /// The day counts only by its noted times, and two work days have gone by with nothing from the
+    /// device: it isn't coming, so the times are worth sending.
+    #[serde(default)]
+    pub note_late: bool,
+    /// The day is left out of the balance (`DaySummary::skipped`): the period's balance either way.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub left_out: Option<LeftOutDto>,
+}
+
+/// A period's balance with a day the user left out of it, and without.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LeftOutDto {
+    /// The period, by the month it ends in.
+    pub month: JalaliDate,
+    pub with: Minutes,
+    pub without: Minutes,
+}
+
+/// The longest note a day takes, in characters.
+pub const DAY_NOTE_MAX: usize = 500;
+
+/// What a notification in the bell's list is about: its mark, and where a press goes.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum NoticeKind {
+    /// The system approved, or refused, a request.
+    Approved,
+    Rejected,
+    /// A sync that started failing.
+    SyncFailed,
+    /// The women's day of the period is still unused.
+    WomenDay,
+    /// Remote days noted here and not in the system yet.
+    Remote,
+    /// The device's punches came for a day the user's noted times had counted, and differ from them.
+    NoteDiffers,
+    Birthday,
+    NewVersion,
+    #[serde(other)]
+    Unknown,
+}
+
+/// One notification Shenavar gave (or would have, under «مزاحم نشو»).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct NoticeDto {
+    pub id: i64,
+    pub kind: NoticeKind,
+    pub title: String,
+    #[serde(default)]
+    pub text: String,
+    /// When it was given.
+    pub date: Date,
+    pub jalali: JalaliDate,
+    pub at: Minutes,
+    /// The day it is about.
+    #[serde(default)]
+    pub about: Option<Date>,
+    pub read: bool,
+}
+
+/// The bell's list, newest first.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct NoticesDto {
+    #[serde(default = "version")]
+    pub version: u32,
+    pub today: Date,
+    pub items: Vec<NoticeDto>,
 }
 
 /// When to leave today so the period's balance so far, plus today, comes to zero.
@@ -620,10 +731,28 @@ pub struct IssueDto {
     /// hours (`rules::long_gaps`). Empty (and left out) otherwise.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub gaps: Vec<SpanDto>,
+    /// For a `NotedNotEntered`: the noted times the system lacks, oldest first.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub noted: Vec<PunchDto>,
+    /// For a `RejectedRequest`: what it asked for, to send it again.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub again: Option<AgainDto>,
     /// `kind.critical()`, for clients that only read JSON (the phone): red, else yellow. False
     /// from an older core.
     #[serde(default)]
     pub critical: bool,
+}
+
+/// A refused request, as the form takes it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AgainDto {
+    /// `punch`, or a leave's own kind (`LeaveTypeDto::kind`).
+    pub kind: String,
+    /// The refused entry and exit, or an hourly leave's hours.
+    #[serde(default)]
+    pub start: Option<Minutes>,
+    #[serde(default)]
+    pub end: Option<Minutes>,
 }
 
 /// A stretch of a day, `start` to `end`: a break between two stays (out, back), or an hourly
@@ -660,6 +789,9 @@ pub struct LeavesDto {
     pub leaves: Vec<LeaveDto>,
     /// Hourly + daily leave used in `range`, by our count.
     pub used: Minutes,
+    /// How much of `used` no one has approved yet.
+    #[serde(default)]
+    pub used_pending: Minutes,
     #[serde(default)]
     pub balance: Option<LeaveBalance>,
     /// Overtime permit requests in `range`, newest first.
@@ -912,6 +1044,9 @@ pub struct StatusDto {
     /// One-off remote days, besides the weekdays.
     #[serde(default)]
     pub remote_dates: Vec<Date>,
+    /// Dates on a remote weekday worked at the office.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub office_dates: Vec<Date>,
     /// Remind, once the system is reachable, of remote days noted here but not entered there.
     #[serde(default)]
     pub notify_remote: bool,
@@ -1139,6 +1274,12 @@ pub struct StartupDto {
     /// The window wears Shenavar's own title bar; false, the system's.
     #[serde(default)]
     pub own_title_bar: bool,
+    /// The window opens see-through from the next start on (the look «شفاف»).
+    #[serde(default)]
+    pub clear_window: bool,
+    /// This session's window is see-through already.
+    #[serde(default)]
+    pub clear_now: bool,
 }
 
 /// What Setup's «تست اتصال» found. Read-only: it opens the login page and asks how the server
@@ -1407,6 +1548,9 @@ pub struct ImportRowDto {
     pub jalali: Option<JalaliDate>,
     pub arrival: Option<Minutes>,
     pub departure: Option<Minutes>,
+    /// What the cell that couldn't be read says (its date, else a time), for the user to find it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub unread: Option<String>,
     /// The day is remote (already, or by this row).
     pub remote: bool,
     /// The row makes its date a remote day (it says دورکاری on an office weekday).
@@ -1682,6 +1826,16 @@ pub struct AboutDto {
     pub log_dir: String,
 }
 
+/// One of the app's own files, for «درباره» to show in the file manager (the window names which, never
+/// a path of its own).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum OwnFile {
+    Settings,
+    Data,
+    Logs,
+}
+
 /// Today's arrival or departure noted as "now" from the window's right-click menu (the tray
 /// does the same and says it in a notification). Local only, never sent.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -1693,6 +1847,19 @@ pub struct NotedNowDto {
     pub noted: bool,
     /// One line for the toast: what was noted and what it means, or why it wasn't.
     pub text: String,
+}
+
+/// What a day would say with a time noted, before it is noted (the window that asks for one).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct NotePreviewDto {
+    #[serde(default = "version")]
+    pub version: u32,
+    /// Today, still in: the time that leaves no deficit.
+    #[serde(default)]
+    pub leave_at: Option<Minutes>,
+    /// Both times there: the day's result (`Breakdown::result`: positive is a deficit).
+    #[serde(default)]
+    pub result: Option<Minutes>,
 }
 
 /// A picture of the app window, taken for a problem report before the report dialog opens.
@@ -1748,6 +1915,43 @@ pub struct PairStatusDto {
     pub device: Option<String>,
     pub seconds_left: u32,
     pub message: Option<String>,
+}
+
+/// What became of the last exchange with a linked device.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum LinkProblem {
+    /// Not on this network, or closed.
+    Unreachable,
+    /// It ended the link: a new code is needed.
+    Unlinked,
+    /// Someone else is signed in there.
+    OtherAccount,
+    #[serde(other)]
+    Unknown,
+}
+
+/// A device that keeps the same notes: a phone of the desktop's, or the phone's desktop.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LinkDto {
+    pub id: String,
+    /// As it named itself.
+    pub name: Option<String>,
+    /// The last exchange, Unix seconds.
+    pub last: Option<i64>,
+    #[serde(default)]
+    pub problem: Option<LinkProblem>,
+}
+
+/// The linked devices.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LinksDto {
+    #[serde(default = "version")]
+    pub version: u32,
+    pub links: Vec<LinkDto>,
+    /// The days this exchange changed here.
+    #[serde(default)]
+    pub changed: Vec<Date>,
 }
 
 /// What the desktop's updater is doing (`app/src/update.rs`).

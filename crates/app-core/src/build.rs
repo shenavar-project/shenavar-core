@@ -17,6 +17,10 @@ use rules::{DayOutcome, DayStatus, MonthSummary, Policy};
 
 use crate::convert;
 
+/// The work days a device's punches may take to reach the system before an empty office day counts
+/// as one with no punches ([`Inputs::waiting`]).
+const ARRIVES_WITHIN: usize = 2;
+
 /// Everything a builder reads.
 #[derive(Debug, Clone, Copy)]
 pub struct Inputs<'a> {
@@ -38,6 +42,10 @@ pub struct Inputs<'a> {
     /// One-off remote (telework) days, besides the policy's telework weekdays. The formula is
     /// the same; they are marked, and can have noted times.
     pub remote_dates: &'a [Date],
+    /// The days the user left out of the balance (`rules::MonthSummary::skip`).
+    pub skipped: &'a [Date],
+    /// The days with a note of the user's, to mark them.
+    pub note_dates: &'a [Date],
     pub today: Date,
     /// Clock time "now", minutes since midnight.
     pub now: Minutes,
@@ -47,6 +55,15 @@ impl Inputs<'_> {
     /// The rules over `range`, with noted times standing in for the system's punches where
     /// they count, and one-off remote dates marked.
     pub(crate) fn evaluate(&self, range: DateRange) -> MonthSummary {
+        // A day whose punches may still be on their way is no deficit yet: read like one that was
+        // never fetched, and no problem either.
+        let waiting: Vec<Date> = range.days().filter(|&d| self.waiting(d)).collect();
+        let known: Vec<Date> = self
+            .known
+            .iter()
+            .copied()
+            .filter(|d| !waiting.contains(d))
+            .collect();
         let mut summary = rules::evaluate_month(
             self.policy,
             range,
@@ -54,13 +71,17 @@ impl Inputs<'_> {
             self.leaves,
             self.today,
             self.holidays,
-            self.known,
+            &known,
         );
+        summary
+            .issues
+            .retain(|i| i.kind != rules::IssueKind::NoPunches || !waiting.contains(&i.date));
         for d in &mut summary.days {
             if d.kind == rules::DayKind::Work && self.remote_dates.contains(&d.date) {
                 d.kind = rules::DayKind::Telework;
             }
         }
+        summary.skip(self.skipped);
         summary
     }
 
@@ -79,6 +100,40 @@ impl Inputs<'_> {
                 }),
         );
         all
+    }
+
+    /// The device's punches for `date` may still be on their way («در راه»): they reach the system
+    /// a day late, so an office day with nothing at all in it (no punch, leave or noted time) waits
+    /// until `ARRIVES_WITHIN` more work days have gone by. A remote day has no device to wait for.
+    pub fn waiting(&self, date: Date) -> bool {
+        date < self.today
+            && self.is_work(date)
+            && !self.is_remote(date)
+            && !self.in_system(date)
+            && !self.noted.iter().any(|p| p.date == date)
+            && !self
+                .leaves
+                .iter()
+                .any(|l| l.date == date && l.status != ApprovalStatus::Rejected)
+            && !self.arrived_by_now(date)
+    }
+
+    /// Two work days have gone by since `date`: what the device had of it would be here.
+    pub(crate) fn arrived_by_now(&self, date: Date) -> bool {
+        // Ten days hold two work days whatever the holidays; a longer gap isn't a late device.
+        (1..=10)
+            .map(|n| date.add_days(n))
+            .take_while(|&d| d < self.today)
+            .filter(|&d| self.is_work(d))
+            .count()
+            >= ARRIVES_WITHIN
+    }
+
+    fn is_work(&self, date: Date) -> bool {
+        matches!(
+            rules::classify(self.policy, date, self.holidays),
+            rules::DayKind::Work | rules::DayKind::Telework
+        )
     }
 
     /// A remote day: a telework weekday, or a one-off remote date on a work day.
@@ -102,6 +157,17 @@ impl Inputs<'_> {
         self.punches
             .iter()
             .any(|p| p.date == date && p.kind == kind && p.status != ApprovalStatus::Rejected)
+    }
+
+    /// The system's first (non-rejected) arrival on `date`.
+    pub(crate) fn system_arrival(&self, date: Date) -> Option<Minutes> {
+        self.punches
+            .iter()
+            .filter(|p| {
+                p.date == date && p.kind == PunchKind::In && p.status != ApprovalStatus::Rejected
+            })
+            .map(|p| p.at)
+            .min()
     }
 
     /// The system has any (non-rejected) punch for `date`.
@@ -143,6 +209,29 @@ impl Inputs<'_> {
             && !self.in_system(date)
             && self.uses_noted(date)
             && (date < self.today || self.noted_on(date, PunchKind::Out).is_some())
+    }
+
+    /// The times noted on `date` that the system has no (non-rejected) punch of the same kind for.
+    fn noted_only_here(&self, date: Date) -> Vec<Punch> {
+        let mut all: Vec<Punch> = self
+            .noted
+            .iter()
+            .filter(|p| p.date == date && self.can_note(date) && !self.has_system(date, p.kind))
+            .copied()
+            .collect();
+        all.sort_by_key(|p| p.at);
+        all
+    }
+
+    /// A work day with a time noted here that was neither sent nor punched by the device yet: a past
+    /// one, or today once the departure is noted. A remote day with nothing in the system has its own
+    /// problem (`remote_not_entered`).
+    pub fn noted_not_entered(&self, date: Date) -> bool {
+        let noted = self.noted_only_here(date);
+        !noted.is_empty()
+            && self.is_work(date)
+            && !self.remote_not_entered(date)
+            && (date < self.today || noted.iter().any(|p| p.kind == PunchKind::Out))
     }
 
     fn punches_on(&self, date: Date) -> Vec<Punch> {
@@ -264,6 +353,10 @@ fn summaries(i: &Inputs, summary: &MonthSummary) -> Vec<DaySummary> {
                     i.remote_not_entered(e.date)
                         .then_some(dto::IssueKind::RemoteNotEntered),
                 )
+                .chain(
+                    i.noted_not_entered(e.date)
+                        .then_some(dto::IssueKind::NotedNotEntered),
+                )
                 .collect(),
             noted: i.uses_noted(e.date),
             first_in: first(e.date, PunchKind::In),
@@ -276,6 +369,10 @@ fn summaries(i: &Inputs, summary: &MonthSummary) -> Vec<DaySummary> {
                 .then(|| whole_day_kind(i.leaves, e.date))
                 .flatten(),
             late_absent: e.late_absent,
+            skipped: e.skipped,
+            has_note: i.note_dates.contains(&e.date),
+            waiting: i.waiting(e.date),
+            running: None,
         })
         .collect()
 }
@@ -322,8 +419,13 @@ pub fn month(i: &Inputs, year: i32, month: u8) -> Option<MonthDto> {
     let range = DateRange::period(year, month, i.period_start_day)?;
     let summary = i.evaluate(range);
     let totals = totals(&summary);
+    let ahead = days_ahead(i, &summary);
+    let mut days = summaries(i, &summary);
+    run(&summary, &mut days);
     Some(MonthDto {
-        catch_up: catch_up(i, &summary, totals.balance),
+        catch_up: catch_up(i, ahead.len() as u32, totals.balance),
+        days_left: ahead.len() as u32,
+        last_work_day: ahead.last().copied(),
         version: dto::DTO_VERSION,
         range,
         month: domain::JalaliDate {
@@ -332,32 +434,50 @@ pub fn month(i: &Inputs, year: i32, month: u8) -> Option<MonthDto> {
             day: 1,
         },
         today: i.today,
-        days: summaries(i, &summary),
+        days,
         totals,
     })
 }
 
-/// The extra a day that clears a deficit `balance` by the period's end: over the work days
-/// still ahead (today too, while not done) that have no leave booked.
-fn catch_up(i: &Inputs, summary: &MonthSummary, balance: Minutes) -> Option<dto::CatchUp> {
-    if balance <= Minutes::ZERO {
-        return None;
+/// Each day's `running`: the balance day by day, up to the last day with a figure.
+fn run(summary: &MonthSummary, days: &mut [DaySummary]) {
+    let Some(last) = summary.days.iter().rposition(|d| d.figure().is_some()) else {
+        return;
+    };
+    let mut sum = Minutes::ZERO;
+    for (e, d) in summary.days.iter().zip(days).take(last + 1) {
+        if let Some(b) = e.figure() {
+            sum += b.result;
+        }
+        d.running = Some(sum);
     }
+}
+
+/// The work days still ahead (today too, while not done) that have no leave booked and aren't left
+/// out of the balance.
+fn days_ahead(i: &Inputs, summary: &MonthSummary) -> Vec<Date> {
     let booked = |d: Date| {
         i.leaves
             .iter()
             .any(|l| l.date == d && l.status != ApprovalStatus::Rejected && l.kind.is_whole_day())
     };
-    let days_left = summary
+    summary
         .days
         .iter()
         .filter(|d| {
             matches!(d.kind, rules::DayKind::Work | rules::DayKind::Telework)
                 && matches!(d.status, DayStatus::Future | DayStatus::InProgress)
+                && !d.skipped
                 && !booked(d.date)
         })
-        .count() as u32;
-    (days_left > 0).then(|| {
+        .map(|d| d.date)
+        .collect()
+}
+
+/// The extra a day that clears a deficit `balance` by the period's end, over the `days_left`
+/// (`days_ahead`).
+fn catch_up(i: &Inputs, days_left: u32, balance: Minutes) -> Option<dto::CatchUp> {
+    (balance > Minutes::ZERO && days_left > 0).then(|| {
         let per_day = Minutes((balance.0 + days_left as i32 - 1) / days_left as i32);
         dto::CatchUp {
             days_left,
@@ -380,6 +500,7 @@ pub fn day_detail(i: &Inputs, date: Date, system: Option<SystemDay>) -> DayDetai
         end: date,
     });
     let day = summaries(i, &summary).remove(0);
+    let note_late = day.noted && !i.is_remote(date) && !i.in_system(date) && i.arrived_by_now(date);
     DayDetailDto {
         version: dto::DTO_VERSION,
         day,
@@ -395,6 +516,10 @@ pub fn day_detail(i: &Inputs, date: Date, system: Option<SystemDay>) -> DayDetai
             .collect(),
         can_note: i.can_note(date),
         note_readonly: i.system_complete(date),
+        // The caller puts the text and the period's balance in (`AppCore::day`).
+        note: None,
+        note_late,
+        left_out: None,
     }
 }
 
@@ -495,7 +620,9 @@ pub fn today(i: &Inputs) -> TodayDto {
     };
 
     if matches!(exit, ExitState::LeaveAt { .. }) {
-        balance_exit = Some(clear_balance(i, &counted, &hourly, month_balance));
+        // Today left out of the balance clears nothing in it.
+        balance_exit = (!i.skipped.contains(&date))
+            .then(|| clear_balance(i, &counted, &hourly, month_balance));
     }
 
     let noted = i.uses_noted(date);
@@ -850,7 +977,9 @@ pub fn simulate_day(i: &Inputs, day: &dto::SimDayDto) -> dto::SimulationDto {
             .days
             .iter()
             .filter(|d| {
-                matches!(d.kind, rules::DayKind::Work | rules::DayKind::Telework) && !booked(d.date)
+                matches!(d.kind, rules::DayKind::Work | rules::DayKind::Telework)
+                    && !d.skipped
+                    && !booked(d.date)
             })
             .count() as u32;
         (days_left > 0).then(|| {
@@ -883,6 +1012,41 @@ pub fn simulate_day(i: &Inputs, day: &dto::SimDayDto) -> dto::SimulationDto {
         leave_used: s.leave_used,
         leave_over_cap,
     }
+}
+
+/// The request the system refused on `date`, as the form takes it: a leave, else the punches.
+fn again(i: &Inputs, date: Date) -> Option<dto::AgainDto> {
+    let refused = |s: ApprovalStatus| s == ApprovalStatus::Rejected;
+    let leave = i
+        .leaves
+        .iter()
+        .find(|l| l.date == date && refused(l.status));
+    if let Some(l) = leave {
+        let (kind, hours) = match l.kind {
+            LeaveKind::Hourly { start, end } => ("hourly", Some((start, end))),
+            LeaveKind::Daily => ("daily", None),
+            LeaveKind::Sick => ("sick", None),
+            LeaveKind::Women => ("women", None),
+            LeaveKind::Unpaid => ("unpaid", None),
+        };
+        return Some(dto::AgainDto {
+            kind: kind.into(),
+            start: hours.map(|h| h.0),
+            end: hours.map(|h| h.1),
+        });
+    }
+    let at = |kind| {
+        i.punches
+            .iter()
+            .find(|p| p.date == date && p.kind == kind && refused(p.status))
+            .map(|p| p.at)
+    };
+    let (start, end) = (at(PunchKind::In), at(PunchKind::Out));
+    (start.is_some() || end.is_some()).then(|| dto::AgainDto {
+        kind: "punch".into(),
+        start,
+        end,
+    })
 }
 
 /// Every issue in `range`, oldest first.
@@ -923,6 +1087,12 @@ pub fn issues(i: &Inputs, range: DateRange) -> IssuesDto {
                     .filter(|d| i.remote_not_entered(*d))
                     .map(|d| (d, dto::IssueKind::RemoteNotEntered)),
             )
+            .chain(
+                range
+                    .days()
+                    .filter(|d| i.noted_not_entered(*d))
+                    .map(|d| (d, dto::IssueKind::NotedNotEntered)),
+            )
             .map(|(date, kind)| IssueDto {
                 date,
                 jalali: date.jalali(),
@@ -941,6 +1111,14 @@ pub fn issues(i: &Inputs, range: DateRange) -> IssuesDto {
                 } else {
                     Vec::new()
                 },
+                noted: if kind == dto::IssueKind::NotedNotEntered {
+                    i.noted_only_here(date).iter().map(convert::punch).collect()
+                } else {
+                    Vec::new()
+                },
+                again: (kind == dto::IssueKind::RejectedRequest)
+                    .then(|| again(i, date))
+                    .flatten(),
                 critical: kind.critical(),
             })
             .collect(),
@@ -1015,7 +1193,8 @@ fn last_office_day(i: &Inputs) -> Option<Date> {
 /// costs the core-hour penalty. Then, while the period's balance is a deficit, the exits Shenavar
 /// chose move later (the earliest first, up to `QUICK_LATEST_EXIT`), then its entries earlier
 /// (down to `QUICK_EARLIEST_ENTRY`). Today is left alone (it isn't over), except a remote day
-/// already noted; so is the last office day, whose device punches may still be on their way.
+/// already noted; so are the last office day and an empty one before it, whose device punches may
+/// still be on their way ([`Inputs::waiting`]).
 /// The rules never guess a punch: these are proposals, sent only from the confirm dialog.
 pub fn quick_fill(
     i: &Inputs,
@@ -1048,6 +1227,10 @@ pub fn quick_fill(
         why,
     };
     for date in range.days().filter(|&d| d <= i.today) {
+        if i.waiting(date) {
+            skipped.push(skip(date, dto::QuickSkip::MayArrive));
+            continue;
+        }
         let kinds: Vec<rules::IssueKind> = summary
             .issues
             .iter()
@@ -1861,6 +2044,7 @@ pub fn import_rows(i: &Inputs, rows: &[xlsx::table::Row]) -> Vec<dto::ImportRowD
                 jalali: date.map(Date::jalali),
                 arrival: r.arrival.value(),
                 departure: r.departure.value(),
+                unread: r.unread().map(|s| s.chars().take(40).collect()),
                 remote,
                 adds_remote,
                 check,
@@ -2105,19 +2289,26 @@ pub fn help(policy: &Policy) -> HelpDto {
                 source: PunchSource::Device,
             })
             .collect();
-        let hourly: Vec<HourlyLeave> = leave
-            .map(|(start, end)| HourlyLeave {
-                start,
-                end,
+        let hourly: Vec<Leave> = leave
+            .map(|(start, end)| Leave {
+                id: "example".into(),
+                date: day,
+                kind: LeaveKind::Hourly { start, end },
                 status: ApprovalStatus::Approved,
             })
             .into_iter()
             .collect();
-        let outcome = rules::compute_day(policy, &punches, &hourly);
+        // As a day that is over, so `counted` says what the balance takes for it (a late entry's whole day).
+        let one = DateRange {
+            start: day,
+            end: day,
+        };
+        let judged =
+            rules::evaluate_month(policy, one, &punches, &hourly, day.add_days(1), &[], &[day]);
         examples.push(ExampleDto {
             punches: punches.iter().map(convert::punch).collect(),
             leave: leave.map(|(start, end)| dto::LeaveKind::Hourly { start, end }),
-            state: convert::day_state(&DayStatus::Done(outcome)),
+            state: convert::day_eval_state(judged.days.first().expect("one day")),
         });
     }
     HelpDto {
@@ -2183,11 +2374,24 @@ pub fn leaves(
     punch_requests.sort_by_key(|p| std::cmp::Reverse((p.date, p.at)));
     let mut missions = missions_of(i.punches, range);
     missions.sort_by_key(|m| std::cmp::Reverse((m.date, m.start)));
+    let used = i.evaluate(range).leave_used;
+    // What the waiting ones ask of the quota; an hourly leave may count for less than it asks.
+    let used_pending = list
+        .iter()
+        .filter(|l| l.status == ApprovalStatus::Pending)
+        .map(|l| match l.kind {
+            LeaveKind::Hourly { start, end } => end - start,
+            LeaveKind::Daily => i.policy.daily_leave,
+            _ => Minutes::ZERO,
+        })
+        .fold(Minutes::ZERO, |a, b| a + b)
+        .min(used);
     LeavesDto {
         version: dto::DTO_VERSION,
         range,
         leaves: list.into_iter().map(convert::leave).collect(),
-        used: i.evaluate(range).leave_used,
+        used,
+        used_pending,
         balance,
         overtime,
         punch_requests,

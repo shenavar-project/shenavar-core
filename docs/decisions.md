@@ -639,6 +639,107 @@ Proposed by Claude (1405/08/23), not yet confirmed by the user (change freely if
 - The import shows every row that acts, 300 that only say something about the system's punches, and 300 skipped;
   the rest are counted (by what noting and what sending would say). Columns past 100 from the first are not read.
 
+Decided by the user (1405/10/05): "revise the full farsi texts and check the full grammar" (the catalog, both apps, and the
+redesign's boards). The spelling and the words every new text follows:
+
+- The ezafe after a silent ه is written «ه‌ی», always («همه‌ی روزها», «دوره‌ی قبل»), never bare or «هٔ». Not where the ه is
+  pronounced («گروه کاری», «ماه شمسی»). «مأموریت», «تأیید», «همه‌چیز», «هرچه», «بین X و Y».
+- One name for one thing: سرپرست (not مدیر), شبکه‌ی اداره (not دفتر), توسعه‌دهنده (not سازنده), تأخیر و تعجیل,
+  «بررسی و ارسال», دانلود (an update), «شروع ساعت ثابت» for the hour a late entry is measured from.
+- Both apps say (asked the same day: "don't use ابزارک, keep the ویجت, and for the woman's day, change to استعلاجی بانوان,
+  and keep حذف for both of them"): ویجت; استعلاجی بانوان, on either system; حذف for withdrawing a request.
+- Shenavar is the one that acts, or nobody: no «من» or «ما» in a message.
+- Left as they were: the disclaimer's points (rewording them asks everyone to accept again), the workbook's texts (its
+  headers are read back by the import), and what is sent to the server («دورکاری», «ثبت دستی تردد»).
+
+Decided by the user (1405/10/07): the redesign is built on the desktop ("start implementation new design for desktop do this
+fully and match everything with design, don't forget to add animations"); the phone waits for their word. What it changes in
+the core, and so on the phone too once it takes this commit:
+
+- No hourly leave is suggested for a late entry or a long break: Problems and the rules' texts say «نیاز به اقدام» with
+  «نمایش روز». (Before, since 1405/09/25, «درخواست مرخصی…» opened the hourly form.) The rule of the day itself is as it was.
+- An office day with no punches waits for the device («در راه», `Inputs::waiting`, `DaySummary::waiting`): until two more work
+  days have gone by it costs nothing and is no problem. After that it costs the whole day, as before.
+- A day can be left out of the balance («در تراز محاسبه نشود», `MonthSummary::skip`): Shenavar's own figure on every screen, the
+  widget and Excel; the system's stays. A text note per day (`note`, at most 500 characters), kept on this device: never in
+  a request, the log or the problem report.
+- What Shenavar told the user is kept (`notices`, the newest 60), under «مزاحم نشو» too, for the desktop's bell.
+- Status colors: a deficit is red like every problem (was orange), remote work sky blue (was teal); orange is only a warning.
+
+Decided by the user (1405/10/07, on the desktop, after the first screens were built; their words win over the boards):
+
+- «تنظیم تقویم» leaves the calendar: "don't put تنظیمات تقویم in the calendar page, move it under the settings, as always".
+- No «تراز» screen: "remove the تراز page, and show bars as a option in the calendars page, like the table view and calendar
+  view and bars view, And show اثر در تراز and day-off and sum under the calendar page section".
+- One leave button on a day: "merge all of them into one and for the button, add drop-down to which day-off type want to use".
+- "for the noted clock in the day, make the cell hatched blue, and for incompleted, use hatched".
+- An update says "which items and menus removed or changed or moved where": the changelog's group «جابه‌جا شد», its lines
+  «کجا بود ← کجاست», and the first slide after an update.
+- "add a transparent theme if u can, with customizable radius": the skin «شفاف» (`AppConfig::clear_window`, read before the window
+  is built) with how much shows through, and a corner radius for every skin.
+- "make it also less more web-base vibe, more native vibe": the browser's keys do the app's work or nothing, words on buttons
+  can't be marked, the window opens as it was left.
+- The layout that was three experiments is the default. 1.1.1 stored nothing for a switch turned off, so it starts on for
+  everyone, and Settings → «چیدمان» puts each back on the side bar.
+
+Decided by the user (1405/10/08, on the desktop, after trying it):
+
+- "Remove that نمودار under the calendar page, just say روزی 0:53 بیشتر تا تراز ۰ and nothing else."
+- "add a feature that they can measure and set how much they want liquid glass": «میزان شیشه», one slider with the usual look in
+  its middle; «شیشه‌ی سبک» is its low end.
+- "the today page right now is too much bar, bring back the old one": Today keeps its first redesigned layout.
+- Claude's own review of the screens, then "Can you fix this too?": the bars show each day's difference from its required hours;
+  the calendar runs under the glass; the leaving time is said once; Problems and Requests, as screens, have the chosen day
+  beside the list; one color for worked hours; most entrances are gone.
+- "stronger glass in light mode" (Claude's three points, then "Do this too"): a brighter edge and a deeper shadow; more of
+  the page through the toolbar's soft edge; a trace of the accent in the glass alone, the page itself neutral gray. Cards stay solid.
+- "The liquid glass on the menu section why have seems something under it, please fix it": the critique's other point, the page carried on
+  under the side bar (its cards and colors, on the calendar its days), was built and taken out the same day. The bar is one even pane and
+  the calendar a whole card beside it.
+- "don't forgot to add liquid glass animations too. research about it": from Apple's own session, what glass does when it is pressed,
+  opened, held, scrolled under and left (`ui/CLAUDE.md`, Motion). Nothing moves on its own.
+- "Don't keep your focus on the mobile right now, because we will change it": the phone's screens wait; its core goes on being kept the same.
+- "I want to clock notes sync between mobile and desktop": a noted arrival and a noted departure are kept in step each on its own, so one noted
+  on the phone and one on the desktop make a day.
+- "I want to sync data like notes between mobile and desktop, if they are in the same network … this should work in the office
+  network too, u can see mineparty95 project": built on both apps (`docs/superpowers/specs/2026-12-29-lan-sync-design.md`). Chosen by
+  Claude, change freely: what crosses is the day's note, days left out of the balance, noted times and single remote or office
+  days; the newer change wins, a tie is the desktop's, two different notes from before the sync are both kept; the QR
+  code links the two; the phone asks when it opens, after a change and on a pull to refresh. Tested between two cores on one
+  computer; the office network, Windows' firewall question and an iPhone are still to try. The texts that said "only on
+  this computer" now say it doesn't go to «سامانه».
+- Found while checking the sync (1405/10/08): saving an arrival also wrote the departure the screen had last read, so a departure
+  the other device had just brought was forgotten, on both. Each app now saves one time alone (`note_side`); both together
+  are only cleared. The remote days had the same fault (the whole list of dates went with a change of weekday) and the same cure.
+- «ورود بعد از شروع ساعت ثابت، کل روز»: "make this by default disable" (`late_entry_absent`); such a day counts its hours and
+  stays in Problems. "If my leaving is on the notes, just show it in the problems with warning that u noted this but
+  didn't submit it or the device doesn't punched yet": `IssueKind::NotedNotEntered`, yellow, its button only shows the day
+  (the device's punch may still come). A noted arrival the system lacks on a past day is listed the same way (proposed).
+- "in the table view in the calendars page, the order should be from start to end", and after seeing it: "Sorry, bring back the
+  old table view, the previous one was better". So newest first, days to come in their own card.
+- "تو اکسپورت اکسل دوره هم دوتا ماه رو دوتا صفحه جدا میکنه … check the export and import excel fully": a period is one sheet, whatever day
+  it starts on; the export says why each day is short and lists missions and overtime; the import reads more files and says what
+  it couldn't read. A list with one row for each punch is still not read.
+- "Fix these too", on a review of the whole app. Its points and what was done: one set of four times and two curves; folds no longer
+  lay the page out on every frame; screens and tabs move a short way; a day's words are asked for as the pointer goes down; the
+  three blues apart; waiting is a shape, yellow only leave; two reds; fewer marks in a cell and a legend of what is there;
+  no text under 12px; an arrow at the page's title; four looks at once, the rest folded (none dropped). "I'd leave the glass
+  alone": untouched. (Point 2, the table's order, was taken back as above.)
+- "The ram usage of 500MB seems too much, the previous version eats 40MB at last": WebKit alone takes more than 40 MB for an empty page,
+  1.1.1 too. What the redesign did add was graphics memory that was never given back; `ui/CLAUDE.md`, Traps.
+- "can you move اثر در تراز and مرخصی و میانگین under the calendar section, I think it's so annoying when next to the calendar", "redesign good the
+  calendar page again … the تراز section repeated third times in there", "Don't move under there just like this, add a little box row just like
+  we had in the today page for the on this week section": «خلاصه‌ی دوره», seven boxes in one row under all three layouts. The balance is
+  said once, as the page's title in its color; under it «روزی … بیشتر تا صفر» and why it isn't final, which opens the problems.
+- "the bar timeline is black or white is misunderstading", then, before seeing the blue one: "Sorry, bring the timeline bar the newest design, I think
+  The new one is better". So the neutral bar stays; the line under a day's bar now names presence and the core hours.
+- "The transistion between when I click on the day in the calendar page and change calendar and move from next or previous month is not smooth …
+  also please check everything and add more animations, the animiations is better": the calendar's changes redone (no blank, a slower start, a
+  shorter way), pages arrive part by part again, filtered lists glide (`ui/CLAUDE.md`, Motion).
+- "For the changes of this version for moved icons and menus and features, use screenshots from previous versions to current version": a pair of
+  pictures for each, on «تغییرات» and in the first slide. Checking them against 1.1.1 also took out a line and a slide that announced
+  the day's one leave button, which 1.1.1 had.
+
 Proposed by Claude (1405/08/19), not yet confirmed by the user (change freely if they say otherwise):
 
 - The button's Persian name «ثبت سریع» (the user said "quick input").

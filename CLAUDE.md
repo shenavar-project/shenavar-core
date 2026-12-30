@@ -58,7 +58,8 @@ crates/
   sync/        polling, diff against last sync, emits change events
   pair/        the phone's QR sign-in: the offer (LAN addresses, port, a one-time key; the `shenavar://pair?…` link),
                the listener and the join over TCP (one JSON line each way, ChaCha20-Poly1305), and the QR drawn as
-               the mark (`qr.rs`: rounded modules, the clock's rim and hub as the eyes, the icon in the middle)
+               the mark (`qr.rs`: rounded modules, the clock's rim and hub as the eyes, the icon in the middle);
+               `link.rs`: the two finding each other again (TCP and a UDP broadcast on port 48732) to keep the same notes
   app-core/    AppCore: sync, cache, the figures and the DTOs both apps show; diagnostics (problem reports)
   dto/         versioned IPC types shared by the apps (golden files in tests/golden)
   mobile-ffi/  the core on the phone: `AppCore` behind `shenavar_call(method, json)`; the demo runs
@@ -146,8 +147,8 @@ what differs; `app_core::policy::apply`) over them; these are the defaults.
   `Incomplete` (`DayState::Incomplete::counted`, `DayEval::figure`) and in Problems until fixed (1405/09/25).
 - A first entry after `core_start` (10:00) on a work or remote day up to today, not a whole-day leave, with no
   hourly leave (not rejected) that starts before the entry and reaches it, is `IssueKind::LateEntry`: the day
-  needs a leave. A leave ending before the entry doesn't clear it. While `late_entry_absent` (policy, on by
-  default) a past such day counts the whole 540 until a leave is filed (`DayEval::counted`, the DTO's
+  needs a leave. A leave ending before the entry doesn't clear it. While `late_entry_absent` (policy, off by
+  default since 1405/10/08) a past such day counts the whole 540 until a leave is filed (`DayEval::counted`, the DTO's
   `DayState::Complete::counted`; the day keeps its own figure beside it); off, it counts its hours. Today is never
   counted so; it gets `TimeNote::NeedsLeave` (1405/09/25).
 - An hourly leave is at most `hourly_leave_max` (4:00; `0:00` = no cap). A longer request is only warned of
@@ -155,6 +156,10 @@ what differs; `app_core::policy::apply`) over them; these are the defaults.
 - A past work day with no punches and no leave costs the whole 540 (policy `no_punches_deficit`), and is still a
   `NoPunches` issue. Only on days the cache holds (their range was synced and the work calendar covers them:
   `evaluate_month`'s `known`); elsewhere, and today, it stays `Incomplete(NoPunches)` / `Future`.
+  **Not at once** (1405/10/07, the redesign): an empty office day waits for the device («در راه»,
+  `Inputs::waiting`, `DaySummary::waiting`) until two more work days have gone by; it costs nothing and is no problem.
+- A day the user leaves out of the balance («در تراز محاسبه نشود», `MonthSummary::skip`) counts neither its work nor
+  its required time; its state, its problems and its leave stay. Shenavar's own figure only (1405/10/07).
 - Earliest exit with zero deficit = `first_in + 540 + L` only when there are no mid-day gaps, `first_in` is inside
   the window and the result is ≥ 16:00. Otherwise the window or `E` applies: in at 06:00 → counts from 07:30, exit
   16:30; with no window, in at 06:00 → 15:30 (not 15:00, `E`). Nothing after `count_until` counts, so past an entry
@@ -223,8 +228,8 @@ Answered by the office capture (1405/07/25, details in `docs/elmosanat-real-api.
 Decided by the user (1405/07/29):
 
 - Pending (unapproved) punches and leaves count everywhere, exactly like approved ones: totals, charts, Today.
-  Only a supervisor's approval is missing, so the UI marks them (yellow) but never calls them provisional or
-  excluded. `Rejected` (and «برگشت خورده», mapped to it) stays out.
+  Only a supervisor's approval is missing, so the UI marks them (a half-filled disc on the desktop, yellow on the
+  phone) but never calls them provisional or excluded. `Rejected` (and «برگشت خورده», mapped to it) stays out.
 
 ## Product rules in effect
 
@@ -241,6 +246,12 @@ Counting:
 - «کارکرد» decides whether an approved punch or leave stands on a day the system has calculated; the archives give a
   leave its kind and hours.
 - The rules are edited in Settings and stored as the difference from `policy.toml`, checked by `app_core::policy::validate`.
+
+Excel:
+- The export has one sheet for each of the user's periods (`period_start_day`), named after it, never one for each Jalali month;
+  a range no longer than a period is one sheet whatever it touches, named by its days when it crosses two. An exported file reads back, older ones too (`io/tests/excel.rs`).
+- The import finds its header under a title and over two rows, skips totals, and shows what it couldn't read as it is in
+  the file (`ImportRowDto::unread`).
 
 Requests and noted times:
 - Everything goes through the confirm dialog, «ثبت سریع» and the Excel import included; they fill only what is missing, never
@@ -259,6 +270,10 @@ Apps:
   «خروج ثبت نشده»); a punch the system recorded the wrong way is shown, never flipped.
 - The QR sign-in: the code never holds the password; one phone per code, for 120 s, on the same network. Never log the code,
   its link or its key.
+- The linked phone and desktop keep the same notes over the LAN (`app-core`'s `links`; `docs/superpowers/specs/2026-12-29-lan-sync-design.md`):
+  the day's note, days left out of the balance, noted times, single remote or office days; nothing the system has. The desktop listens only
+  while a phone is linked. Whatever writes one of these stamps it (`store::kept`; `touch_remote` for the config's dates), or
+  the other device's older value wins. A link's key is with the password, never in a log, the config or the database.
 - Nothing installs an update without the user's press.
 - Skins never touch the status colors and use no brand's logo, font, character or asset; no game's sound is bundled.
 - Every UI change gets animations. Copy is informal «تو» (the disclaimer aside), never literary.
@@ -305,6 +320,8 @@ logout. A day counts a noted time if it is up to today and the system has no (no
 a system punch wins, a note fills only the missing side (`app_core::build::Inputs::counted`); on today a note
 doesn't mix with system punches. Remote days noted
 but missing in the system are a `RemoteNotEntered` issue, and a notification once the system is reachable.
+Any other work day's noted time the system has no (non-rejected) punch of that kind for is a `NotedNotEntered` issue, a
+warning only (yellow): a past day's, or today's once the departure is noted.
 The server remembers the last query per session, so always post explicit inputs; never trust what a GET shows.
 
 Two layers of fakes:
@@ -371,6 +388,8 @@ page (national code, …) are never read.
 
 - A text the apps show goes into the catalog (`text/*.toml`), never into code as a literal
   (`crates/text-gen/tests/no_persian.rs` checks). A word the import looks for in a file's headers stays in `io/src/table.rs`.
+- Persian spelling and the one word for each thing (1405/10/05, in `docs/decisions.md`): «ه‌ی» for the ezafe after a silent ه,
+  سرپرست, شبکه‌ی اداره, توسعه‌دهنده, «بررسی و ارسال», ویجت, استعلاجی بانوان, حذف (a request); no «من»/«ما» in a message
 - Never store passwords, cookies or tokens in SQLite, config files, logs or fixtures.
 - Never auto-register punches. The app reads data and submits only requests the system itself offers (manual
   in/out, hourly/daily/sick leave, overtime permit, and on the new system a telework mission), and only from each
@@ -380,9 +399,10 @@ page (national code, …) are never read.
 - Migrations are forward-only; back up the DB file before running them.
 - All time math in integer minutes (`Minutes(i32)`), never floats. Display in Persian digits only at the UI edge.
 - Every number shown in the UI must be traceable to its inputs (the day breakdown view shows the formula terms).
-- Status colors are shared by every screen (use semantic names, not hex): approved green, pending
-  yellow, rejected red, missing = dashed gray, leave yellow (since 1405/08/19; pending on a timeline is striped),
-  holiday purple, telework teal, deficit orange, core-hour deficit red, today in the accent (blue unless the user
+- Status colors are shared by every screen (use semantic names, not hex): approved green, pending a
+  half-filled disc without a hue (the desktop, 1405/10/08: yellow is leave's; the phone still yellow), rejected red,
+  missing = dashed gray, leave yellow (since 1405/08/19; pending on a timeline is striped),
+  holiday gray, telework sky blue, deficit and core-hour deficit red (orange only for a warning), today in the accent (blue unless the user
   picks another, 1405/08/23), timeline presence blue.
   Font: Vazirmatn.
 

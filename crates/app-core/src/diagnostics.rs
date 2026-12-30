@@ -143,7 +143,8 @@ pub async fn prepare(
     let mut days = Vec::new();
     let mut attendance_error = None;
     for date in range.days().filter(|d| *d <= today) {
-        match app.day(date).await {
+        // Without the user's own note on the day: it is theirs, and explains no number.
+        match app.day_figures(date).await {
             Ok(d) => days.push(d),
             Err(e) => {
                 attendance_error = Some(e.to_string());
@@ -690,6 +691,10 @@ mod tests {
                 holiday: None,
                 leave: Some(dto::LeaveKind::Women),
                 late_absent: false,
+                skipped: false,
+                has_note: false,
+                waiting: false,
+                running: None,
             },
             punches: Vec::new(),
             leaves: Vec::new(),
@@ -702,6 +707,9 @@ mod tests {
                 deficit: Minutes(deficit),
             }),
             noted: Vec::new(),
+            note: None,
+            note_late: false,
+            left_out: None,
             can_note: false,
             note_readonly: false,
         };

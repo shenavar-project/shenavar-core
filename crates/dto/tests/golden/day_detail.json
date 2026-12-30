@@ -33,7 +33,11 @@
     "first_in": 485,
     "last_out": null,
     "holiday": null,
-    "late_absent": false
+    "late_absent": false,
+    "skipped": false,
+    "has_note": false,
+    "waiting": false,
+    "running": -30
   },
   "punches": [
     {
@@ -94,5 +98,7 @@
   },
   "noted": [],
   "can_note": true,
-  "note_readonly": false
+  "note_readonly": false,
+  "note": null,
+  "note_late": false
 }

@@ -28,7 +28,41 @@ const WEEKDAYS: &[&str] = &[
     "جمعه",
 ];
 /// Words looked for in a file the user imports, never shown.
-const IMPORT: &[&str] = &["تاریخ", "ورود", "خروج", "نوع", "خالی", "دورکاری", "حضوری"];
+const IMPORT: &[&str] = &[
+    "تاریخ",
+    "ورود",
+    "خروج",
+    "نوع",
+    "خالی",
+    "دورکاری",
+    "حضوری",
+    // A time's column, and those of a length of time.
+    "ساعت",
+    "زمان",
+    "تاخیر",
+    "تعجیل",
+    "زودتر",
+    "دیرکرد",
+    "مدت",
+    "تعداد",
+    "شرح",
+    // A line that adds the days up.
+    "جمع",
+    "مجموع",
+    "میانگین",
+    "متوسط",
+    "تراز",
+    // Beside an hour: before noon, after noon.
+    "ق.ظ.",
+    "ق.ظ",
+    "قبل از ظهر",
+    "صبح",
+    "ب.ظ.",
+    "ب.ظ",
+    "بعد از ظهر",
+    "بعدازظهر",
+    "عصر",
+];
 
 #[test]
 fn the_core_keeps_no_persian_literals() {

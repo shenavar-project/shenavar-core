@@ -5,13 +5,13 @@
 balance = "تراز دوره تا دیروز: {sign}{balance}"
 leave_at = "ساعت رفتن: {time}"
 past = "از {time} بدون کسری هستی"
-no_entry = "ورود امروز هنوز نیامده"
-out_of_reach = "تا {until} هم کسری {left} می‌ماند"
+no_entry = "ورود امروز هنوز نرسیده"
+out_of_reach = "تا {until} هم {left} کسری می‌ماند"
 
 [menu.desktop]
 entry_now_at = "ورودم: الان ({time})"
 exit_now_at = "خروجم: الان ({time})"
 other_time = "ساعت دیگری…"
-show = "نمایش شناور"
+show = "باز کردن شناور"
 quit = "خروج از برنامه"
 widget_title = "ویجت شناور"

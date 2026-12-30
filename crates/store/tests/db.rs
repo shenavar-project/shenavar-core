@@ -410,3 +410,83 @@ async fn noted_times_replace_their_day() {
     s.replace_range(range(1, 30), &[], &[]).await.unwrap();
     assert_eq!(s.noted(range(1, 30)).await.unwrap().len(), 1);
 }
+
+/// The user's own notes on days, and the days left out of the balance: kept by day, gone on
+/// sign-out.
+#[tokio::test]
+async fn day_notes_and_skipped_days() {
+    let s = Store::in_memory().await.unwrap();
+    s.set_day_note(mehr(22), Some("جلسه")).await.unwrap();
+    s.set_day_note(mehr(22), Some("جلسه‌ی فصل")).await.unwrap();
+    s.set_day_note(mehr(14), Some("x")).await.unwrap();
+    assert_eq!(
+        s.day_note(mehr(22)).await.unwrap().as_deref(),
+        Some("جلسه‌ی فصل")
+    );
+    assert_eq!(
+        s.day_note_dates(range(1, 30)).await.unwrap(),
+        vec![mehr(14), mehr(22)]
+    );
+    s.set_day_note(mehr(14), None).await.unwrap();
+    assert_eq!(
+        s.day_note_dates(range(1, 30)).await.unwrap(),
+        vec![mehr(22)]
+    );
+
+    s.set_skipped(&[mehr(11), mehr(18)], true).await.unwrap();
+    s.set_skipped(&[mehr(11)], true).await.unwrap();
+    assert_eq!(
+        s.skipped_days(range(1, 30)).await.unwrap(),
+        vec![mehr(11), mehr(18)]
+    );
+    s.set_skipped(&[mehr(11)], false).await.unwrap();
+    assert_eq!(s.skipped_days(range(1, 30)).await.unwrap(), vec![mehr(18)]);
+
+    s.clear().await.unwrap();
+    assert_eq!(s.day_note(mehr(22)).await.unwrap(), None);
+    assert_eq!(s.skipped_days(range(1, 30)).await.unwrap(), vec![]);
+}
+
+/// The notifications' list: newest first, read one by one or all at once, never without end.
+#[tokio::test]
+async fn notices_are_kept_newest_first() {
+    let s = Store::in_memory().await.unwrap();
+    let n = |i: i32| store::NewNotice {
+        day: mehr(19),
+        minute: Minutes(i),
+        kind: "approved".into(),
+        title: format!("t{i}"),
+        text: String::new(),
+        about: (i == 1).then(|| mehr(11)),
+    };
+    s.add_notice(&n(1)).await.unwrap();
+    s.add_notice(&n(2)).await.unwrap();
+    s.add_notice(&n(3)).await.unwrap();
+    let all = s.notices().await.unwrap();
+    assert_eq!(
+        all.iter().map(|x| x.is.minute.0).collect::<Vec<_>>(),
+        [3, 2, 1]
+    );
+    assert_eq!(all[2].is, n(1));
+    s.read_notices(Some(all[1].id)).await.unwrap();
+    let read = |v: &[store::Notice]| v.iter().map(|x| x.read).collect::<Vec<_>>();
+    assert_eq!(read(&s.notices().await.unwrap()), [false, true, false]);
+    s.read_notices(None).await.unwrap();
+    assert_eq!(read(&s.notices().await.unwrap()), [true; 3]);
+    // Said again, it comes once: on top, and new.
+    s.add_notice(&n(1)).await.unwrap();
+    s.add_notice(&n(2)).await.unwrap();
+    let all = s.notices().await.unwrap();
+    assert_eq!(
+        all.iter().map(|x| x.is.minute.0).collect::<Vec<_>>(),
+        [2, 1, 3]
+    );
+    assert_eq!(read(&all), [false, false, true]);
+    for i in 4..100 {
+        s.add_notice(&n(i)).await.unwrap();
+    }
+    let all = s.notices().await.unwrap();
+    assert_eq!((all.len(), all[0].is.minute.0), (60, 99));
+    s.clear().await.unwrap();
+    assert!(s.notices().await.unwrap().is_empty());
+}

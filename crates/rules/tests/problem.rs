@@ -281,7 +281,10 @@ fn complete_days_have_their_own_figure_and_nothing_counted_apart() {
 
 #[test]
 fn an_entry_after_the_core_start_counts_the_whole_day_until_a_leave() {
-    let p = Policy::default();
+    let p = Policy {
+        late_entry_absent: true,
+        ..Policy::default()
+    };
     let d = mehr(4);
     let day = [i(d, "10:20"), o(d, "17:00")];
     let s = evaluate_month(&p, month(), &day, &[], mehr(5), &[], &[d]);
@@ -304,11 +307,9 @@ fn an_entry_after_the_core_start_counts_the_whole_day_until_a_leave() {
 }
 
 #[test]
-fn with_the_setting_off_a_late_day_counts_its_hours() {
-    let p = Policy {
-        late_entry_absent: false,
-        ..Policy::default()
-    };
+fn by_default_a_late_day_counts_its_hours() {
+    let p = Policy::default();
+    assert!(!p.late_entry_absent);
     let d = mehr(4);
     let s = evaluate_month(
         &p,
@@ -350,7 +351,10 @@ fn an_entry_at_the_core_start_or_before_is_not() {
 
 #[test]
 fn a_leave_reaching_the_entry_clears_it_one_ending_before_does_not() {
-    let p = Policy::default();
+    let p = Policy {
+        late_entry_absent: true,
+        ..Policy::default()
+    };
     let d = mehr(4);
     let punches = [i(d, "10:30"), o(d, "17:00")];
     let with = |leave: Leave| evaluate_month(&p, month(), &punches, &[leave], mehr(5), &[], &[d]);
@@ -403,7 +407,10 @@ fn a_leave_reaching_the_entry_clears_it_one_ending_before_does_not() {
 
 #[test]
 fn a_late_entry_shows_today_and_on_a_remote_day_and_on_an_incomplete_day() {
-    let p = Policy::default();
+    let p = Policy {
+        late_entry_absent: true,
+        ..Policy::default()
+    };
     // Today, still at work.
     let today = mehr(19);
     let s = evaluate_month(&p, month(), &[i(today, "10:15")], &[], today, &[], &[]);

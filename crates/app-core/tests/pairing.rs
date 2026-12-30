@@ -36,6 +36,16 @@ async fn core(dir: &tempfile::TempDir, base_url: &str) -> AppCore {
     })
 }
 
+/// Whether a port nobody listens on refuses a connection at each of these addresses.
+fn closed_ports_are_closed(addrs: &[String]) -> bool {
+    addrs.iter().all(|ip| {
+        let free = std::net::TcpListener::bind((ip.as_str(), 0))
+            .and_then(|l| l.local_addr())
+            .expect("this machine's own address");
+        std::net::TcpStream::connect(free).is_err()
+    })
+}
+
 #[tokio::test(flavor = "multi_thread")]
 async fn the_phone_signs_in_from_the_code() {
     let (dd, pd) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
@@ -79,7 +89,10 @@ async fn the_phone_signs_in_from_the_code() {
     assert_eq!(st.device.as_deref(), Some("Pixel 9"));
     let again = core(&tempfile::tempdir().unwrap(), "https://es.example.com").await;
     let err = again.pair_join(&offer.url, "other").await.unwrap_err();
-    assert_eq!(err.code(), ErrorCode::PairUnreachable);
+    // A proxy on this machine may answer for every closed port; the code is as spent, said otherwise.
+    if closed_ports_are_closed(&offer.addrs) {
+        assert_eq!(err.code(), ErrorCode::PairUnreachable, "{err}");
+    }
 }
 
 #[tokio::test(flavor = "multi_thread")]

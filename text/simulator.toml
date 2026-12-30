@@ -70,18 +70,18 @@ none = "این روز مشکلی ندارد."
 long_gap = "بیرون بودن {spans} بیش از {minutes} دقیقه است: مرخصی ساعتی می‌خواهد. حساب روز عوض نمی‌شود."
 invalid_leave = "مرخصی ساعتی با ترددها جور نیست: صبح فقط از {float_start} تا ورود، عصر از خروج تا {float_end}، یا وسط روز روی بیرون رفتن. بدون آن حساب شد."
 unpaired = "ورود یا خروجی جفت ندارد."
-over_cap = "مرخصی ساعتی بیشتر از {max} است؛ پیش از ارسال هشدار می‌گیری و سامانه شاید نپذیرد."
+over_cap = "مرخصی ساعتی بیشتر از {max} است؛ پیش از ارسال هشدار می‌گیری و شاید سامانه نپذیرد."
 
 [issues.desktop]
-late_counted = "ورود بعد از {core_start}: این روز مرخصی می‌خواهد، و تا بگیری کل روز کسری است. مرخصی ساعتی از {float_start} تا ورود مشکل را برمی‌دارد."
-late = "ورود بعد از {core_start}: این روز مرخصی می‌خواهد. مرخصی ساعتی از {float_start} تا ورود مشکل را برمی‌دارد."
+late_counted = "ورود بعد از {core_start}: این روز مرخصی می‌خواهد و تا بگیری، کل روز کسری است. مرخصی ساعتی از {float_start} تا ورود مشکل را حل می‌کند."
+late = "ورود بعد از {core_start}: این روز مرخصی می‌خواهد. مرخصی ساعتی از {float_start} تا ورود مشکل را حل می‌کند."
 
 [issues.phone]
-late_with = "ورود بعد از {core_start}: این روز مرخصی می‌خواهد{counted}. مرخصی ساعتی از {float_start} تا ورود مشکل را برمی‌دارد."
-late_counted_part = "، و تا بگیری کل روز کسری است"
+late_with = "ورود بعد از {core_start}: این روز مرخصی می‌خواهد{counted}. مرخصی ساعتی از {float_start} تا ورود مشکل را حل می‌کند."
+late_counted_part = " و تا بگیری، کل روز کسری است"
 
 [timeline.desktop]
-title = "تایم‌لاین"
+title = "محور روز"
 label = "حضور و مرخصی در روز فرضی"
 core = "ساعت ثابت {from} تا {until}"
 
@@ -117,7 +117,45 @@ whole_day_leave_short = "مرخصی کل روز"
 title = "تراز دوره"
 before = "پیش از این روز"
 after = "پس از این روز"
-quota = "از سهمیه مرخصی"
+quota = "از سهمیه‌ی مرخصی"
 nothing = "هیچ"
 to_zero = "برای صفر شدن در {days} روز کاری بعد"
 per_day = "روزی {span} بیشتر"
+
+# «امتحان کن» on a page of its own, as the board Simulator has it
+[page.desktop]
+lead = "روز فرضی · بدون ذخیره و ارسال"
+samples = "نمونه‌ها"
+axis = "روی محور روز"
+out_of_core = "نبودن در ساعت ثابت"
+calc = "حساب"
+until = "تا"
+remove_out = "حذف این بیرون رفتن"
+remove_leave = "حذف این مرخصی"
+
+# Its headline and the line under it
+[result.desktop]
+leave = "مرخصی، بدون کسری"
+whole_day = "کل روز کسری، تا مرخصی"
+incomplete = "ناقص، {reason}"
+core_twice = "{span} غیبت در ساعت ثابت، دو برابر حساب میشوذ"
+doubled = "گذشتن از ساعت ثابت، کسری روز دو برابر"
+free_from = "بدون کسری از {time}"
+
+# What Problems would say, a line and what fixes it
+[raises.desktop]
+none = "بدون مشکل"
+late = "ورود بعد از {core_start} · نیاز به اقدام"
+late_fix = "مرخصی ساعتی، از {float_start} تا ورود"
+gap = "{spans} بیرون · نیاز به اقدام"
+gap_fix = "مرخصی ساعتی روی همان فاصله"
+bad_leave = "مرخصی ساعتی ناجور با ترددها · حساب نشد"
+bad_leave_fix = "{float_start} تا ورود، خروج تا {float_end}، یا روی بیرون رفتن"
+unpaired = "ورود یا خروج بی‌جفت"
+over_cap = "مرخصی ساعتی بیش از {max}"
+over_cap_fix = "شاید سامانه نپذیرد"
+
+# The day's figures, after the formula (its terms are the day panel's, day.toml)
+[sum.desktop]
+result = "نتیجه"
+counted = "در تراز، بدون مرخصی"

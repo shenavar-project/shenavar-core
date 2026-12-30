@@ -5,13 +5,13 @@ done = "امروز تمام شد"
 
 [headline.desktop]
 left = "{time} مانده"
-no_entry = "ورود امروز نیامده"
-no_entry_note = "از نوار سیستم یا صفحه امروز بنویس"
+no_entry = "ورود امروز نرسیده"
+no_entry_note = "از نوار سیستم یا صفحه‌ی امروز بنویس"
 evening_note = "ساعت رفتن را «امروز» می‌گوید"
-out_of_reach = "امروز به صفر نمی‌رسی"
+out_of_reach = "کسری امروز صفر نمی‌شود"
 out_of_reach_note = "تا {until} هم {left} کسری می‌ماند"
 incomplete_note = "«مشکلات» می‌گوید چه کم است"
-unknown = "وضعیت امروز نامشخص است"
+unknown = "وضعیت امروز معلوم نیست"
 
 [headline.phone]
 no_entry_phone = "هنوز ورودی ثبت نشده"
@@ -27,6 +27,7 @@ close = "بستن ویجت"
 
 [figure.desktop]
 worked = "کارکرد امروز"
+worked_of = "{worked} از {required}"
 
 [figure.phone]
 percent = "{percent} درصد از روز"

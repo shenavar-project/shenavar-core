@@ -42,13 +42,19 @@ pub struct DayEval {
     /// `counted` is the whole day because the entry came after the core start with no leave
     /// reaching it (`IssueKind::LateEntry` on a past day, `Policy::late_entry_absent`).
     pub late_absent: bool,
+    /// The user left the day out of the balance (`MonthSummary::skip`): its work and its required
+    /// time both.
+    pub skipped: bool,
 }
 
 impl DayEval {
     /// The breakdown the balance counted for this day: `counted`, else a complete day's own.
     /// `None` for a day outside the balance (off, ahead, today unfinished, a whole-day leave, a
-    /// day not synced).
+    /// day not synced, one the user left out).
     pub fn figure(&self) -> Option<DayBreakdown> {
+        if self.skipped {
+            return None;
+        }
         self.counted.or(match self.status {
             DayStatus::Done(DayOutcome::Complete(b)) => Some(b),
             _ => None,
@@ -96,13 +102,27 @@ pub struct MonthSummary {
     pub issues: Vec<Issue>,
 }
 
+impl MonthSummary {
+    /// Leaves `dates` out of the balance, as the user asked for them: neither their work nor their
+    /// required time counts. The days' own figures, issues and leave stay as they are, for the
+    /// system still has them.
+    pub fn skip(&mut self, dates: &[Date]) {
+        for d in self.days.iter_mut().filter(|d| dates.contains(&d.date)) {
+            if let Some(b) = d.figure() {
+                self.balance = self.balance - b.result;
+            }
+            d.skipped = true;
+        }
+    }
+}
+
 pub fn classify(policy: &Policy, date: Date, holidays: &[Date]) -> DayKind {
     let weekday = date.weekday();
     if holidays.contains(&date) {
         DayKind::Holiday
     } else if !policy.work_days.contains(&weekday) {
         DayKind::Weekend
-    } else if policy.telework_days.contains(&weekday) {
+    } else if policy.telework_days.contains(&weekday) && !policy.office_dates.contains(&date) {
         DayKind::Telework
     } else {
         DayKind::Work
@@ -216,6 +236,7 @@ pub fn evaluate_month(
             status,
             counted,
             late_absent,
+            skipped: false,
         };
         if let Some(b) = eval.figure() {
             summary.balance += b.result;

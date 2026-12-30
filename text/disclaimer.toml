@@ -38,3 +38,9 @@ button_wait = "بعد از {seconds} ثانیه"
 
 [accept.phone]
 button_left = "می‌پذیرم · {seconds}"
+
+# The points in a line each, for «درباره»; the full text stays the user's own, above
+[short.desktop]
+independent = "جایگزین سامانه‌ی رسمی حضور و غیاب شرکت نیست."
+errors = "نتایج ممکن است با سامانه‌ی رسمی فرق داشته باشد."
+reference = "در هر مغایرت، اطلاعات سامانه ملاک است."

@@ -27,6 +27,7 @@ const SHARED: &[&str] = &[
     "period_start_day",
     "remote_weekdays",
     "remote_dates",
+    "office_dates",
     "policy",
     "quick_entry",
     "quick_exit",
@@ -97,7 +98,7 @@ fn short_url(base_url: &str) -> String {
 }
 
 /// The phone takes `short_url`'s form back.
-fn full_url(s: &str) -> String {
+pub(crate) fn full_url(s: &str) -> String {
     if s.contains("://") {
         s.to_owned()
     } else {
@@ -128,8 +129,9 @@ impl AppCore {
             username: username.clone(),
             password,
             settings: shared_settings(&config),
+            link: None,
         };
-        self.pairing.stop();
+        self.pair_stop();
         let host = pair::Host::bind().await?;
         let server = url::Url::parse(&config.base_url)
             .ok()
@@ -155,12 +157,26 @@ impl AppCore {
             .ok_or_else(|| AppError::BadRequest(text::errors::core::NO_CODE.into()))?;
         let port = offer.port;
 
+        let creds = Credentials {
+            link: self.link_offer().await,
+            ..creds
+        };
         let deadline = std::time::Instant::now() + Duration::from_secs(OFFER_SECONDS.into());
+        let core = self.links.owner();
         let state = self.pairing.clone();
         let task = tokio::spawn(async move {
             let r = host
                 .serve(&creds, tokio::time::Instant::from_std(deadline))
                 .await;
+            if let Some(core) = core.upgrade() {
+                if let Ok(j) = &r
+                    && j.linked
+                    && let Err(e) = core.link_taken(Some(&j.device)).await
+                {
+                    tracing::warn!(error = %e, "links: the phone couldn't be kept");
+                }
+                core.links.withdraw();
+            }
             let mut i = state.0.lock().expect("not poisoned");
             i.task = None;
             match r {
@@ -202,6 +218,7 @@ impl AppCore {
     /// Takes the code off: the desktop stops listening.
     pub fn pair_stop(&self) {
         self.pairing.stop();
+        self.links.withdraw();
     }
 
     /// The phone's side: reads the code, gets the credentials from the desktop, takes over its
@@ -217,8 +234,20 @@ impl AppCore {
         tracing::info!("pairing: credentials received");
         self.set_base_url(&full_url(&creds.base_url)).await?;
         self.adopt_settings(&creds.settings).await?;
-        self.login_with(&creds.username, &creds.password, true)
-            .await
+        let status = self
+            .login_with(&creds.username, &creds.password, true)
+            .await?;
+        // Signed in is what was asked for: the notes come now if they can, else the next time.
+        if let Some(link) = &creds.link {
+            let kept = match self.link_from(link, &offer).await {
+                Ok(()) => self.link_sync(device).await.map(|_| ()),
+                e => e,
+            };
+            if let Err(e) = kept {
+                tracing::warn!(error = %e, "links: not linked with the code");
+            }
+        }
+        Ok(status)
     }
 
     /// What the code says without connecting (the form's fallback): its address and username.

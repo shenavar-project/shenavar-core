@@ -3,13 +3,15 @@
 
 [sheet]
 summary = "خلاصه"
+punches = "ترددها"
 requests = "درخواست‌ها"
 chart = "نمودار"
 
 [period]
 range = "{from} تا {until}"
-title = "دوره {month} {year} ({range})"
 title_short = "دوره {month} {year}"
+# A range that is no period: «25 شهریور تا 5 مهر 1405». Also a sheet's name, so at most 31 letters.
+days = "{from} {from_month} تا {until} {until_month} {year}"
 
 [day_kind]
 telework = "دورکاری"
@@ -36,6 +38,9 @@ of_days = "از {n} روز کامل"
 counted_days = "روزهای کاری حساب‌شده"
 incomplete_days = "روزهای ناقص"
 incomplete_note = "تا درست شوند، فقط جفت‌های کاملشان در تراز است"
+waiting_days = "روزهای در راه"
+waiting_note = "ترددشان هنوز از دستگاه نرسیده؛ در جمع‌ها نیست"
+skipped_days = "روزهای بیرون از تراز"
 no_data_days = "روزهای بی‌داده"
 no_data_note = "هنوز از سامانه گرفته نشده؛ در جمع‌ها نیست"
 average_entry = "میانگین ساعت ورود"
@@ -47,7 +52,7 @@ deficit = "جمع کسری روزها"
 overtime = "جمع اضافه‌کار روزها"
 leave = "مرخصی استفاده‌شده"
 balance = "تراز"
-balance_note = "دقیقه: مثبت = کسری، منفی = اضافه‌کار"
+balance_note = "دقیقه: منفی = کسری، مثبت = اضافه‌کار"
 
 [column]
 entry = "ورود"
@@ -65,6 +70,18 @@ presence = "حضور"
 late = "تأخیر ساعت ثابت (L)"
 early = "زودرفتن ساعت ثابت (E)"
 
+# The punches' sheet
+[punch]
+time = "ساعت"
+kind = "ورود یا خروج"
+source = "ثبت با"
+
+[source]
+device = "دستگاه"
+manual = "درخواست دستی"
+mission = "مأموریت"
+unlisted = "بیرون از گزارش سامانه"
+
 [missing]
 entry_and_exit = "ورود و خروج ثبت نشده"
 entry = "ورود ثبت نشده"
@@ -75,7 +92,7 @@ no_punches = "بدون ورود و خروج"
 
 [leave]
 sick = "استعلاجی"
-women = "استعلاجی خانم‌ها"
+women = "استعلاجی بانوان"
 unpaid = "بدون حقوق"
 hourly = "ساعتی {from} تا {until}"
 daily = "روزانه"
@@ -86,33 +103,38 @@ late_whole_day = "ورود بعد از ساعت ثابت: مرخصی می‌خو
 late = "ورود بعد از ساعت ثابت: مرخصی می‌خواهد"
 long_gap = "بیرون رفتن بی‌مرخصی: مرخصی ساعتی می‌خواهد"
 future = "هنوز نرسیده"
+waiting = "تردد در راه (هنوز در تراز نیست)"
+noted = "از یادداشت خودت: {list}"
 in_progress = "در جریان"
 incomplete = "ناقص: {reason}"
 incomplete_pairs = "ناقص: {reason} (در تراز فقط جفت‌های کامل)"
 incomplete_no_leave = "ناقص: {reason} (در تراز بدون این مرخصی)"
 incomplete_out = "ناقص: {reason} (در تراز نیست)"
 day_off_work = "کار در روز تعطیل (در تراز نیست)"
+skipped = "بیرون از تراز، به خواست خودت"
 punches = "ترددها: {list}"
 punch_waiting = "تردد در انتظار تأیید"
 
 [total]
 sum = "جمع"
-balance_note = "اضافه‌کار منهای کسری روزهای کامل"
+balance_note = "اضافه‌کار منهای کسری، مثل خود شناور"
 average = "میانگین"
 
 [request]
 hourly_leave = "مرخصی ساعتی"
 daily_leave = "مرخصی روزانه"
 sick_leave = "استعلاجی"
-women_leave = "استعلاجی خانم‌ها"
+women_leave = "استعلاجی بانوان"
 unpaid_leave = "مرخصی بدون حقوق"
 manual_entry = "ورود دستی"
 manual_exit = "خروج دستی"
+mission = "مأموریت دورکاری"
+overtime = "مجوز اضافه‌کار"
 kind = "نوع"
 details = "جزئیات"
 status = "وضعیت"
 
 [chart]
-result = "نتیجه روز (دقیقه، منفی = کسری)"
-balance = "تراز تا این روز (دقیقه)"
+result = "نتیجه روز (ساعت، منفی = کسری)"
+balance = "تراز تا این روز (ساعت)"
 title = "نتیجه روزها و تراز"

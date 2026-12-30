@@ -59,6 +59,10 @@ fn day() -> DaySummary {
         holiday: None,
         leave: None,
         late_absent: false,
+        skipped: false,
+        has_note: false,
+        waiting: false,
+        running: Some(Minutes(-30)),
     }
 }
 
@@ -141,6 +145,8 @@ fn month() {
                 per_day: Minutes(25),
                 reachable: true,
             }),
+            days_left: 9,
+            last_work_day: Some(date(1405, 7, 29)),
         },
     );
 }
@@ -165,6 +171,32 @@ fn day_detail() {
             noted: vec![],
             can_note: true,
             note_readonly: false,
+            note: None,
+            note_late: false,
+            left_out: None,
+        },
+    );
+}
+
+#[test]
+fn notices() {
+    let d = date(1405, 7, 19);
+    check(
+        "notices",
+        &NoticesDto {
+            version: DTO_VERSION,
+            today: d,
+            items: vec![NoticeDto {
+                id: 7,
+                kind: NoticeKind::Rejected,
+                title: "درخواست رد شد".into(),
+                text: "مرخصی روزانه".into(),
+                date: d,
+                jalali: d.jalali(),
+                at: Minutes::hm(10, 30),
+                about: Some(date(1405, 7, 11)),
+                read: false,
+            }],
         },
     );
 }
@@ -297,6 +329,8 @@ fn issues() {
                         source: PunchSource::Device,
                     }],
                     gaps: Vec::new(),
+                    noted: Vec::new(),
+                    again: None,
                     critical: true,
                 },
                 IssueDto {
@@ -309,6 +343,8 @@ fn issues() {
                     leave_end: None,
                     unpaired: Vec::new(),
                     gaps: Vec::new(),
+                    noted: Vec::new(),
+                    again: None,
                     critical: true,
                 },
                 IssueDto {
@@ -324,6 +360,8 @@ fn issues() {
                         start: Minutes::hm(12, 0),
                         end: Minutes::hm(13, 0),
                     }],
+                    noted: Vec::new(),
+                    again: None,
                     critical: false,
                 },
                 IssueDto {
@@ -336,7 +374,28 @@ fn issues() {
                     leave_end: Some(Minutes::hm(17, 0)),
                     unpaired: Vec::new(),
                     gaps: Vec::new(),
+                    noted: Vec::new(),
+                    again: None,
                     critical: true,
+                },
+                IssueDto {
+                    date: d,
+                    jalali: d.jalali(),
+                    kind: IssueKind::NotedNotEntered,
+                    first_in: Some(Minutes::hm(8, 0)),
+                    last_out: Some(Minutes::hm(17, 10)),
+                    leave_start: None,
+                    leave_end: None,
+                    unpaired: Vec::new(),
+                    gaps: Vec::new(),
+                    noted: vec![PunchDto {
+                        at: Minutes::hm(17, 10),
+                        kind: PunchKind::Out,
+                        status: Approval::Pending,
+                        source: PunchSource::Manual,
+                    }],
+                    again: None,
+                    critical: false,
                 },
             ],
         },
@@ -352,6 +411,7 @@ fn leaves() {
             range: range(),
             leaves: vec![leave()],
             used: Minutes::hm(2, 0),
+            used_pending: Minutes::ZERO,
             balance: Some(LeaveBalance {
                 to_end_of_last_period: Minutes::hm(118, 17),
                 to_end_of_year: Minutes::hm(204, 57),
@@ -628,6 +688,7 @@ fn status() {
             }),
             remote_weekdays: vec![Weekday::Tuesday],
             remote_dates: vec![date(1405, 7, 18)],
+            office_dates: Vec::new(),
             notify_remote: true,
             accept_invalid_certs: false,
             system: "elmo".into(),
@@ -800,6 +861,8 @@ fn startup() {
             tray: true,
             close_to_tray: true,
             own_title_bar: false,
+            clear_window: false,
+            clear_now: false,
         },
     );
 }
@@ -883,6 +946,7 @@ fn error_and_diagnostics() {
         jalali: Some(date(1405, 7, 14).jalali()),
         arrival: Some(Minutes::hm(8, 30)),
         departure: Some(Minutes::hm(18, 15)),
+        unread: None,
         remote: true,
         adds_remote: false,
         check,
@@ -986,6 +1050,7 @@ fn which_issues_are_critical() {
     }
     for k in [
         LongGap,
+        NotedNotEntered,
         DuplicateLeave,
         WorkOnDayOff,
         PendingRequest,
@@ -993,4 +1058,29 @@ fn which_issues_are_critical() {
     ] {
         assert!(!k.critical(), "{k:?}");
     }
+}
+
+#[test]
+fn links() {
+    check(
+        "links",
+        &LinksDto {
+            version: DTO_VERSION,
+            links: vec![
+                LinkDto {
+                    id: "AbCdEfGhIjk".into(),
+                    name: Some("Pixel 9".into()),
+                    last: Some(1_791_800_000),
+                    problem: None,
+                },
+                LinkDto {
+                    id: "LmNoPqRsTuv".into(),
+                    name: None,
+                    last: None,
+                    problem: Some(LinkProblem::Unreachable),
+                },
+            ],
+            changed: vec![date(1405, 7, 4)],
+        },
+    );
 }

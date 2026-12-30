@@ -1,8 +1,9 @@
-//! The pairing QR as an SVG in Shenavar's look: the code in the icon's blue-to-teal (darkened, so a
-//! camera still reads it), modules that flow together where they touch (a liquid
-//! look; a corner is round only where it is outside), finder eyes like the icon's clock (a ring with a round hub), and the icon itself in the middle. Error correction H leaves room for the icon; the
-//! finder patterns keep their 1:1:3:1:1 proportions and the quiet zone its four modules, so the
-//! code still reads (`tests/qr.rs` decodes the rendered image).
+//! The pairing QR as an SVG in Shenavar's look: the code in the icon's blue (darkened towards one
+//! corner), modules that flow together where they touch (a liquid look; a corner is round only
+//! where it is outside), finder eyes like the icon's clock (a ring with a round hub), and the icon
+//! itself in the middle. Error correction H leaves room for the icon; the finder patterns keep
+//! their 1:1:3:1:1 proportions and the quiet zone its four modules, so the code still reads
+//! (`tests/qr.rs` decodes the rendered image).
 
 use std::fmt::Write as _;
 
@@ -86,9 +87,9 @@ pub fn svg_with(text: &str, px: u32, st: &Style) -> Option<String> {
         e = q + n as f64
     );
     s.push_str(concat!(
-        r##"<stop offset="0" stop-color="#1a5fc4"/><stop offset="1" stop-color="#0b7a93"/></linearGradient>"##,
+        r##"<stop offset="0" stop-color="#1f63df"/><stop offset="1" stop-color="#0f3f9e"/></linearGradient>"##,
         r##"<linearGradient id="st" x1="0" y1="0" x2="0" y2="1">"##,
-        r##"<stop offset="0" stop-color="#2b86e3"/><stop offset="1" stop-color="#1d9bc7"/></linearGradient>"##,
+        r##"<stop offset="0" stop-color="#4f86ea"/><stop offset=".5" stop-color="#1f63df"/></linearGradient>"##,
         r##"</defs>"##,
     ));
     // The white card, its corners as round as the icon's.
@@ -181,24 +182,24 @@ pub fn svg_with(text: &str, px: u32, st: &Style) -> Option<String> {
         s.push_str("</svg>");
         return Some(s);
     }
-    // The icon: its tile, the clock and the wave, drawn from a 512 box.
+    // The icon, as the apps draw it (the desktop's `app/icons/icon.svg`): a pane of blue, two
+    // sheets of water and the clock over them, from a 26 box. Plain paths, no filter or clip, so
+    // every reader of the picture draws the same.
     let at = lo as f64 + q;
-    let size = side as f64;
-    let k = size / 512.0;
+    let k = side as f64 / 26.0;
     let _ = write!(
         s,
         r##"<g transform="translate({at:.3} {at:.3}) scale({k:.5})">"##
     );
     s.push_str(concat!(
-        r##"<rect width="512" height="512" rx="114" fill="url(#st)"/>"##,
-        r##"<g fill="none" stroke="#ffffff" stroke-linecap="butt">"##,
-        r##"<circle cx="256" cy="218" r="120" stroke-width="27"/>"##,
-        r##"<path d="M256 218 V136" stroke-width="25"/>"##,
-        r##"<path d="M256 218 L318 254" stroke-width="23"/>"##,
-        r##"<path d="M100 414 C128 414 154 392 184 392 C214 392 238 432 268 432 C298 432 322 392 352 392 C382 392 398 410 414 410" stroke-width="22"/>"##,
-        r##"</g>"##,
-        r##"<circle cx="256" cy="218" r="16" fill="#ffffff"/>"##,
-        r##"</g>"##,
+        r##"<rect width="26" height="26" rx="6" fill="url(#st)"/>"##,
+        r##"<path d="M0 17.6q1.625-1.9 3.25 0t3.25 0t3.25 0t3.25 0t3.25 0t3.25 0t3.25 0t3.25 0V20a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#ffffff" fill-opacity=".16"/>"##,
+        r##"<path d="M0 20.4q1.625-1.9 3.25 0t3.25 0t3.25 0t3.25 0t3.25 0t3.25 0t3.25 0t3.25 0a6 6 0 0 1-6 5.6H6a6 6 0 0 1-6-5.6z" fill="#ffffff" fill-opacity=".24"/>"##,
+        r##"<g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">"##,
+        r##"<circle cx="13" cy="10.5" r="5.6" fill="#ffffff" fill-opacity=".24" stroke-width="2"/>"##,
+        r##"<path d="M13 7.5v3l2 1"/>"##,
+        r##"<path d="M6 20q2.3-2 4.6 0t4.6 0t4.6 0"/>"##,
+        r##"</g></g>"##,
     ));
     s.push_str("</svg>");
     Some(s)

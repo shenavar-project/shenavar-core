@@ -236,7 +236,8 @@ struct Note {
 #[derive(Deserialize)]
 struct Remote {
     weekdays: Vec<domain::Weekday>,
-    dates: Vec<String>,
+    /// Left out: the dates stay as they are.
+    dates: Option<Vec<String>>,
     remind: bool,
 }
 
@@ -285,6 +286,36 @@ async fn dispatch(method: &str, a: Value) -> Result<Value, ErrorDto> {
             ok(
                 serde_json::json!({"base_url": base_url, "username": username, "host_name": host_name}),
             )
+        }
+        // The computer that keeps the same notes (`app-core`'s `links`). The demo has none.
+        "links" => ok(app()?.links()),
+        "link_join" => {
+            let p = with!(Paired);
+            if SESSION
+                .lock()
+                .expect("poisoned")
+                .as_ref()
+                .is_some_and(|s| s.demo)
+            {
+                return Err(bad("the demo links with nothing".into()));
+            }
+            ok(app()?.link_join(&p.text, &p.device).await.map_err(err)?)
+        }
+        "link_sync" => {
+            #[derive(Deserialize)]
+            struct A {
+                device: String,
+            }
+            let p = with!(A);
+            ok(app()?.link_sync(&p.device).await.map_err(err)?)
+        }
+        "unlink" => {
+            #[derive(Deserialize)]
+            struct A {
+                id: String,
+            }
+            let p = with!(A);
+            ok(app()?.unlink(&p.id).await.map_err(err)?)
         }
         "logout" => {
             let app = app()?;
@@ -387,6 +418,68 @@ async fn dispatch(method: &str, a: Value) -> Result<Value, ErrorDto> {
                 )
                 .await
                 .map_err(err)?)
+        }
+        // One time alone, `null` to forget it; the other stays as the core has it, which a linked computer may
+        // have changed since the screen was read.
+        "note_side" => {
+            #[derive(Deserialize)]
+            struct A {
+                date: String,
+                kind: dto::PunchKind,
+                at: Option<i32>,
+            }
+            let x = with!(A);
+            let kind = match x.kind {
+                dto::PunchKind::In => domain::PunchKind::In,
+                dto::PunchKind::Out => domain::PunchKind::Out,
+            };
+            let at = x.at.map(domain::Minutes);
+            ok(app()?
+                .note_side(date(&x.date)?, kind, at)
+                .await
+                .map_err(err)?)
+        }
+        "preview_note" => {
+            let x = with!(Note);
+            ok(app()?
+                .preview_note(
+                    date(&x.date)?,
+                    x.arrival.map(domain::Minutes),
+                    x.departure.map(domain::Minutes),
+                )
+                .await
+                .map_err(err)?)
+        }
+        "set_day_note" => {
+            #[derive(Deserialize)]
+            struct A {
+                date: String,
+                text: String,
+            }
+            let x = with!(A);
+            ok(app()?
+                .set_day_note(date(&x.date)?, &x.text)
+                .await
+                .map_err(err)?)
+        }
+        "set_skipped" => {
+            #[derive(Deserialize)]
+            struct A {
+                dates: Vec<String>,
+                skipped: bool,
+            }
+            let x = with!(A);
+            let dates: Vec<domain::Date> =
+                x.dates.iter().map(|d| date(d)).collect::<Result<_, _>>()?;
+            ok(app()?.set_skipped(&dates, x.skipped).await.map_err(err)?)
+        }
+        "notices" => ok(app()?.notices().await.map_err(err)?),
+        "read_notices" => {
+            #[derive(Deserialize)]
+            struct A {
+                id: Option<i64>,
+            }
+            ok(app()?.read_notices(with!(A).id).await.map_err(err)?)
         }
         "set_typed_arrival" => {
             #[derive(Deserialize)]
@@ -492,11 +585,34 @@ async fn dispatch(method: &str, a: Value) -> Result<Value, ErrorDto> {
             let x = with!(Remote);
             let dates = x
                 .dates
-                .iter()
-                .map(|d| date(d))
-                .collect::<Result<Vec<_>, _>>()?;
+                .map(|all| all.iter().map(|d| date(d)).collect::<Result<Vec<_>, _>>())
+                .transpose()?;
             ok(app()?
                 .set_remote(x.weekdays, dates, x.remind)
+                .await
+                .map_err(err)?)
+        }
+        "set_remote_date" => {
+            #[derive(Deserialize)]
+            struct A {
+                date: String,
+                on: bool,
+            }
+            let x = with!(A);
+            ok(app()?
+                .set_remote_date(date(&x.date)?, x.on)
+                .await
+                .map_err(err)?)
+        }
+        "set_remote_day" => {
+            #[derive(Deserialize)]
+            struct A {
+                date: String,
+                remote: bool,
+            }
+            let x = with!(A);
+            ok(app()?
+                .set_remote_day(date(&x.date)?, x.remote)
                 .await
                 .map_err(err)?)
         }
@@ -725,11 +841,12 @@ async fn open(o: Open) -> Result<Value, ErrorDto> {
     let app = AppCore::open_with_secrets(paths, clock, secrets)
         .await
         .map_err(err)?;
+    let app = Arc::new(app);
+    if !o.demo {
+        app.links_open(false).await;
+    }
     let status = app.status().await.map_err(err)?;
-    *SESSION.lock().expect("poisoned") = Some(Session {
-        app: Arc::new(app),
-        demo: o.demo,
-    });
+    *SESSION.lock().expect("poisoned") = Some(Session { app, demo: o.demo });
     ok(status)
 }
 
@@ -796,6 +913,14 @@ mod tests {
         // The demo's period is the mock's month: only the rejected leave (11 Mehr) is short.
         assert_eq!(status["period_start_day"], 1, "{status}");
         assert_eq!(month["totals"]["balance"], 9 * 60, "{}", month["totals"]);
+        // The demo keeps its notes to itself.
+        assert_eq!(ok_of(&call("links", ""))["links"], json!([]));
+        let joined = call("link_join", r#"{"text":"shenavar://pair","device":"x"}"#);
+        assert!(joined.contains("bad_request"), "{joined}");
+        assert_eq!(
+            ok_of(&call("link_sync", r#"{"device":"x"}"#))["links"],
+            json!([])
+        );
         // A setting changes the answer: the core recomputes.
         ok_of(&call("set_period_start_day", r#"{"day":21}"#));
         // «گزارش مشکل»: the desktop's zip, in the app's own folder, the picture file taken in.

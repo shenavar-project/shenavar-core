@@ -11,25 +11,28 @@ today = "امروز"
 
 # Balance changes period with these too. {month} is the month it goes to (for screen readers).
 [nav.desktop]
-previous = "ماه قبل"
-previous_label = "ماه قبل، {month}"
-next = "ماه بعد"
-next_label = "ماه بعد، {month}"
+previous = "دوره‌ی قبل"
+previous_label = "دوره‌ی قبل، {month}"
+next = "دوره‌ی بعد"
+next_label = "دوره‌ی بعد، {month}"
 
 [nav.phone]
-previous = "دوره قبل"
-next = "دوره بعد"
+previous = "دوره‌ی قبل"
+next = "دوره‌ی بعد"
 today_label = "برگشت به امروز"
 
 # The two layouts, a month grid or a table: the switch's names
 [layout]
-grid = "نمایش خانه‌خانه"
+label = "چیدمان تقویم"
+grid = "نمایش تقویمی"
 table = "نمایش جدولی"
 
-# Tooltips
+# The desktop's third: each work day's hours as a bar
 [layout.desktop]
-grid_tip = "برگشت به خانه‌های ماه"
-table_tip = "روزها را جدولی، یکی زیر دیگری نشان بده"
+bars = "نمایش نموداری"
+# Tooltips
+grid_tip = "برگشت به نمای تقویمی ماه"
+table_tip = "روزها را در یک جدول، یکی زیر دیگری، نشان بده"
 
 # The toolbar's other buttons: a name for screen readers (_label) and a tooltip (_tip)
 [toolbar.desktop]
@@ -44,6 +47,14 @@ reports_tip = "خروجی و ورود اکسل برای این دوره"
 balance_label = "تراز و میانگین ورود و خروج"
 balance_tip = "تراز و میانگین ورود و خروج این دوره"
 
+# The words beside those buttons' icons
+[toolbar.word.desktop]
+problems = "مشکلات"
+requests = "درخواست‌ها"
+reports = "گزارش‌ها"
+balance = "تراز"
+settings = "تنظیم تقویم"
+
 [toolbar]
 # Proposes the period's missing times (Problems has it too); while it gets them ready
 quick = "ثبت سریع"
@@ -55,18 +66,19 @@ requests_queued = "درخواست‌ها، {count} درخواست در صف"
 quick_busy = "در حال آماده‌سازی…"
 
 # Over the days: the period and its balance. The balance's figure follows «تراز ».
+# The line over it joins what there is with « · »: a period's dates when it isn't a Jalali month, its work
+# days, then the days worth knowing about.
 [header.desktop]
-# {period} is «مهر ۱۴۰۵», or period_dates: «دوره مهر ۱۴۰۵ (۲۱ شهریور تا ۲۰ مهر)»
-summary = "{period} · {counted} روز کاری در تراز، {incomplete} ناقص"
-period_dates = "{period} ({dates})"
-problems = "{days} روز مشکل‌دار · "
+work_days = "{days} روز کاری"
+noted = "{days} روز از یادداشت"
+left_out = "{days} روز بیرون از تراز"
 balance = "تراز "
 
 [header.phone]
 # A period inside one month: «۱ تا ۳۰ مهر»
 range_in_month = "{from} تا {until} {month}"
 problems = "{days} روز مشکل‌دار · تراز "
-all_good = "همه‌ی روزها مرتب است · تراز "
+all_good = "همه‌ی روزها مرتب‌اند · تراز "
 
 # In place of the days
 [state.desktop]
@@ -75,7 +87,7 @@ loading = "در حال بارگذاری…"
 
 [state.phone]
 not_read = "این دوره هنوز خوانده نشده؛ برای خواندنش، صفحه را پایین بکش."
-no_days = "این دوره روزی ندارد."
+no_days = "این دوره هیچ روزی ندارد."
 
 # A cell of the grid: under its dot, the hours worked or one of these words
 [cell]
@@ -90,7 +102,18 @@ since = "از {time}"
 [cell.desktop]
 in_progress = "در جریان"
 # The entry and exit line, when one or both are missing
-no_punches = "بدون ورود و خروج"
+no_punches = "بدون تردد"
+# An office day the device's punches haven't reached yet
+waiting = "در راه"
+waiting_sub = "هنوز نرسیده"
+# Counted by the user's own noted times
+noted = "یادداشت"
+rejected = "ردشده"
+# Left out of the balance: two short lines
+out = "بیرون"
+out_sub = "از تراز"
+# For screen readers: the day has a note of its own
+has_note = "یادداشت دارد"
 no_entry = "ورود ندارد"
 no_exit = "خروج ندارد"
 # That line's tooltip and name for screen readers
@@ -113,20 +136,30 @@ not_yet = "هنوز نرفته"
 deficit = "کسری"
 
 [legend.desktop]
+label = "رنگ روزها"
 complete = "کامل"
+# A day whose figure stays wrong until its user does something
+asks = "نیاز به اقدام"
 rejected = "ردشده"
-incomplete = "ناقص"
+incomplete = "ناقص یا در راه"
+left_out = "بیرون از تراز"
+note = "یادداشت روز"
 leave = "مرخصی"
 holiday = "تعطیل"
 telework = "دورکاری"
 core_deficit = "کسری ساعت ثابت"
-noted = "از یادداشت خودت"
+noted = "ساعت از یادداشت خودت"
 
-# Under it: why the balance isn't final yet. One or both of the first two, then the last.
+# Under it: why the balance isn't final yet, a reason or more joined by « · ». {days} is «۱۸ مهر» or
+# «۱۲ و ۱۸ مهر»; and_more when there are more than three.
 [unsettled.desktop]
-incomplete = "{days} روز ناقص کامل حساب نشده: فقط جفت‌های کاملش در تراز است، بی‌تأخیر و تعجیل."
-late = "{days} روز ورود بعد از ساعت ثابت بی‌مرخصی، تا مرخصی بگیری کل روز کسری است."
-not_final = "تا درستشان کنی، این تراز قطعی نیست."
+# Under the balance, so it doesn't say its name again
+not_final = "هنوز نهایی نیست: {why}"
+waiting = "{days} در راه"
+incomplete = "{days} ناقص"
+late = "{days} بدون مرخصی"
+and = "{first} و {last}"
+and_more = "{days} و {count} روز دیگر"
 
 # The phone names the days (Balance says it too): {days} is «۱۲ مهر، ۱۳ مهر», or and_more when there
 # are more than three
@@ -140,8 +173,8 @@ not_final = "پس این تراز هنوز نهایی نیست."
 
 # The last line: what a tap and a long press do, on the grid and on the table
 [hint.phone]
-grid = "روزی را بزن تا جزئیاتش زیر تقویم باز شود؛ نگهش داری، درخواست‌ها می‌آیند."
-table = "ردیفی را بزن تا جزئیاتش زیر تقویم باز شود؛ نگهش داری، درخواست‌ها می‌آیند."
+grid = "روی یک روز بزن تا جزئیاتش زیر تقویم باز شود؛ برای درخواست‌هایش، انگشتت را نگه دار."
+table = "روی یک ردیف بزن تا جزئیاتش زیر تقویم باز شود؛ برای درخواست‌هایش، انگشتت را نگه دار."
 
 # A long press on a day: its details, its requests, then this
 [menu]
@@ -159,7 +192,7 @@ title = "{month} · هفته {from} تا {until}"
 # The table: the search
 [table.desktop]
 search_label = "جستجو در روزهای دوره"
-search = "جستجو: ۱۲ آبان، ۰۸:۳۰، تعطیل، کسری، مرخصی…"
+search = "جستجو: ۱۲ مهر، ۰۸:۳۰، کسری…"
 clear_search = "پاک کردن جستجو"
 
 [table.phone]
@@ -193,6 +226,7 @@ worked = "کارکرد"
 result = "نتیجه"
 
 [table.column.desktop]
+leave = "مرخصی"
 date = "تاریخ"
 note = "یادداشت"
 
@@ -211,9 +245,18 @@ holiday = "تعطیل"
 telework = "دورکاری"
 future = "پیش رو"
 
+[table.status.desktop]
+# Today's name in the first column: «یکشنبه ۱۹ · امروز»
+today = "{day} · امروز"
+# An incomplete day with what it lacks; a day off with its occasion
+with_why = "{status} · {why}"
+# An office day whose punches are on their way
+waiting = "در راه"
+left_out = "بیرون از تراز"
+
 # A day's note
 [table.note]
-needs_leave = "ورود بعد از ساعت ثابت بدون مرخصی · در تراز کل روز"
+needs_leave = "ورود بعد از شروع ساعت ثابت بدون مرخصی · در تراز کل روز"
 # An incomplete day the balance counts: {reason} (common.toml: [reason], [missing]), then how
 counted_without_leave = "{reason} · در تراز بدون این مرخصی"
 counted_pairs = "{reason} · در تراز فقط جفت‌های کامل"
@@ -231,3 +274,9 @@ result = "نتیجه {result}"
 filters = "با این فیلترها روزی نیست."
 search = "روزی با «{query}» پیدا نشد."
 clear = "پاک کردن فیلترها"
+
+[table.empty.desktop]
+search_title = "بدون نتیجه برای «{query}»"
+filter_title = "بدون روز با این فیلتر"
+scope = "در {days} روز این دوره"
+clear_search = "پاک کردن جستجو"

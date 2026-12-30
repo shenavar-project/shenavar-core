@@ -1,4 +1,4 @@
-use domain::{Minutes, Weekday};
+use domain::{Date, Minutes, Weekday};
 use serde::{Deserialize, Deserializer, de::Error};
 
 /// Attendance rules. Defaults mirror `policy.toml` at the repo root.
@@ -9,6 +9,9 @@ pub struct Policy {
     pub required: Minutes,
     pub work_days: Vec<Weekday>,
     pub telework_days: Vec<Weekday>,
+    /// Dates on a telework weekday worked at the office: the user's own, never in `policy.toml`.
+    #[serde(skip)]
+    pub office_dates: Vec<Date>,
     #[serde(deserialize_with = "hhmm")]
     pub float_start: Minutes,
     #[serde(deserialize_with = "hhmm")]
@@ -60,8 +63,8 @@ pub struct Policy {
     pub hourly_leave_max: Minutes,
     /// A past day whose first entry is after `core_start` with no hourly leave reaching it
     /// (`IssueKind::LateEntry`) counts the whole `required` until a leave is filed (asked
-    /// 1405/09/25, on by default). Off: its hours, as computed.
-    #[serde(default = "yes")]
+    /// 1405/09/25; off by default since 1405/10/08). Off: its hours, as computed.
+    #[serde(default)]
     pub late_entry_absent: bool,
     /// A break longer than `gap_free` within the floating hours, not covered by an hourly leave,
     /// needs one (`IssueKind::LongGap`, asked 1405/09/25: "even if we had more than 5 minute
@@ -133,6 +136,7 @@ impl Default for Policy {
             required: Minutes::hm(9, 0),
             work_days: vec![Saturday, Sunday, Monday, Tuesday, Wednesday],
             telework_days: vec![Tuesday],
+            office_dates: Vec::new(),
             float_start: Minutes::hm(8, 0),
             core_start: Minutes::hm(10, 0),
             core_end: Minutes::hm(16, 0),
@@ -148,7 +152,7 @@ impl Default for Policy {
             sick_days_per_year: sick_days_per_year(),
             gap_free: gap_free(),
             hourly_leave_max: hourly_leave_max(),
-            late_entry_absent: true,
+            late_entry_absent: false,
             gap_needs_leave: true,
         }
     }

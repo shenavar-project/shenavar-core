@@ -157,6 +157,9 @@ pub struct Config {
     /// Who draws the window's title bar (Settings → «نوار عنوان»): the system, or Shenavar.
     /// The desktop applies it before the window is first shown.
     pub title_bar: TitleBar,
+    /// The look «شفاف» was picked: the desktop makes its window see-through, which a window can only be
+    /// from its start (asked 1405/10/07).
+    pub clear_window: bool,
     /// The one-time notice that closing left Shenavar in the tray was shown.
     pub close_hint_shown: bool,
     /// The app version whose slides (the welcome, or that version's news) were last closed; `None`
@@ -178,6 +181,9 @@ pub struct Config {
     pub remote_weekdays: Option<Vec<Weekday>>,
     /// One-off remote days as Jalali `YYYY/MM/DD`, besides the weekdays.
     pub remote_dates: Vec<String>,
+    /// Dates on a remote weekday worked at the office, the same way written.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub office_dates: Vec<String>,
     /// When the server is reachable again, remind to enter in the system the remote days noted
     /// here but missing there.
     pub notify_remote: bool,
@@ -282,6 +288,7 @@ impl Default for Config {
             start_hidden: false,
             close_to_tray: true,
             title_bar: TitleBar::System,
+            clear_window: false,
             close_hint_shown: false,
             tour_seen: None,
             disclaimer_accepted: 0,
@@ -289,6 +296,7 @@ impl Default for Config {
             period_start_day: 21,
             remote_weekdays: None,
             remote_dates: Vec::new(),
+            office_dates: Vec::new(),
             notify_remote: true,
             diagnostics_email: option_env!("SHENAVAR_REPORT_EMAIL")
                 .unwrap_or_default()

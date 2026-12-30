@@ -102,6 +102,16 @@ pub struct Decision {
     pub approved: bool,
 }
 
+/// A past day the user's noted times had counted, and the system's own now do, with other times.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NoteDiffers {
+    pub date: Date,
+    /// Each side that differs: what was noted, then what the system has.
+    pub sides: Vec<(PunchKind, Minutes, Minutes)>,
+    /// The day's result now, when it has one.
+    pub result: Option<Minutes>,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Decided {
     Punch {
@@ -208,8 +218,8 @@ pub struct AppCore {
     pub(crate) paths: Paths,
     pub(crate) config: RwLock<Config>,
     policy: Policy,
-    store: Store,
-    secrets: Arc<dyn SecretStore>,
+    pub(crate) store: Store,
+    pub(crate) secrets: Arc<dyn SecretStore>,
     clock: Clock,
     /// The UTC offset chosen in Settings (config `utc_offset_minutes`), read on every `now`;
     /// `NO_OFFSET` = the computer's time zone.
@@ -218,10 +228,15 @@ pub struct AppCore {
     last_error: std::sync::Mutex<Option<String>>,
     /// Whether the system answered the last call that went to it (`contacted`; `StatusDto::reachable`).
     reachable: std::sync::Mutex<Option<bool>>,
+    /// Days whose punches came and differ from the user's note, not yet taken
+    /// (`take_note_differs`).
+    differs: std::sync::Mutex<Vec<NoteDiffers>>,
     /// Decisions seen by syncs and not yet taken (`take_decisions`).
     decided: std::sync::Mutex<Vec<Decision>>,
     /// The QR code that signs a phone in, while one is shown (`pairing`).
     pub(crate) pairing: crate::pairing::Pairing,
+    /// The devices that keep the same notes (`links`).
+    pub(crate) links: crate::links::Links,
 }
 
 impl AppCore {
@@ -271,8 +286,10 @@ impl AppCore {
             account: RwLock::new(account),
             last_error: std::sync::Mutex::new(None),
             reachable: std::sync::Mutex::new(None),
+            differs: std::sync::Mutex::new(Vec::new()),
             decided: std::sync::Mutex::new(Vec::new()),
             pairing: Default::default(),
+            links: Default::default(),
         }
     }
 
@@ -293,6 +310,7 @@ impl AppCore {
         if let Some(days) = &config.remote_weekdays {
             policy.telework_days = days.clone();
         }
+        policy.office_dates = config_dates(&config.office_dates);
         policy
     }
 
@@ -329,23 +347,9 @@ impl AppCore {
         Ok(self.rules().await)
     }
 
-    /// One-off remote days from the config; a malformed entry is logged and skipped.
+    /// One-off remote days from the config.
     async fn remote_dates(&self) -> Vec<Date> {
-        let config = self.config.read().await;
-        let mut out: Vec<Date> = config
-            .remote_dates
-            .iter()
-            .filter_map(|s| {
-                let d = parse_jalali(s);
-                if d.is_none() {
-                    tracing::warn!(date = s, "config remote date is not YYYY/MM/DD");
-                }
-                d
-            })
-            .collect();
-        out.sort();
-        out.dedup();
-        out
+        config_dates(&self.config.read().await.remote_dates)
     }
 
     pub fn store(&self) -> &Store {
@@ -618,6 +622,7 @@ impl AppCore {
             config.save(&self.paths.config)?;
             username
         };
+        self.links_forget()?;
         self.store.clear().await?;
         *self.last_error.lock().expect("not poisoned") = None;
         *self.reachable.lock().expect("not poisoned") = None;
@@ -678,12 +683,22 @@ impl AppCore {
     async fn sync_inner(&self) -> Result<usize> {
         let mut acct = self.account().await?;
         let range = sync_range(self.now().0);
+        let by_note = self
+            .with_inputs(range, |i| {
+                range
+                    .days()
+                    .filter(|&d| d < i.today && i.uses_noted(d))
+                    .collect::<Vec<_>>()
+            })
+            .await?;
         let changes = acct.syncer.sync(range).await?;
         tracing::info!(changes = changes.len(), %range.start, %range.end, "synced");
         self.decided
             .lock()
             .expect("not poisoned")
             .extend(decisions(&changes));
+        let differs = self.note_differs(&by_note).await?;
+        self.differs.lock().expect("not poisoned").extend(differs);
 
         let elmo = acct.system.clone();
         let session = acct
@@ -895,6 +910,55 @@ impl AppCore {
         std::mem::take(&mut *self.decided.lock().expect("not poisoned"))
     }
 
+    /// The days whose punches came since this was last called and differ from the user's own note
+    /// (`NoteDiffers`), oldest first.
+    pub fn take_note_differs(&self) -> Vec<NoteDiffers> {
+        std::mem::take(&mut *self.differs.lock().expect("not poisoned"))
+    }
+
+    /// Of `days`, which counted by the user's note until this sync, those the system now has
+    /// other times for.
+    async fn note_differs(&self, days: &[Date]) -> Result<Vec<NoteDiffers>> {
+        let mut out = Vec::new();
+        for &date in days {
+            let d = self.day_figures(date).await?;
+            let sides: Vec<_> = d
+                .noted
+                .iter()
+                .filter_map(|n| {
+                    // The device's own: a request of the user's says what they asked for.
+                    let system = d.punches.iter().find(|p| {
+                        p.kind == n.kind
+                            && matches!(
+                                p.source,
+                                dto::PunchSource::Device | dto::PunchSource::Unlisted
+                            )
+                            && p.status != dto::Approval::Rejected
+                    })?;
+                    (system.at != n.at).then_some((
+                        crate::convert::domain_punch_kind(n.kind),
+                        n.at,
+                        system.at,
+                    ))
+                })
+                .collect();
+            if !sides.is_empty() {
+                let result = match d.day.state {
+                    dto::DayState::Complete { breakdown, counted } => {
+                        Some(counted.unwrap_or(breakdown).result)
+                    }
+                    _ => None,
+                };
+                out.push(NoteDiffers {
+                    date,
+                    sides,
+                    result,
+                });
+            }
+        }
+        Ok(out)
+    }
+
     /// Sends a request the system itself offers (manual in/out, leave, sick leave, overtime
     /// permit), as the user confirmed it. Never automatic: only the UI's confirm dialog calls
     /// this. Then syncs, so the request shows (pending) at once; also after an unconfirmed
@@ -1050,7 +1114,9 @@ impl AppCore {
         let (today, now) = self.now();
         let start_day = config.period_start_day.clamp(1, domain::MAX_PERIOD_START);
         let (py, pm) = today.period(start_day);
-        let remote_weekdays = build::remote_weekdays(&self.effective_policy().await);
+        let policy = self.effective_policy().await;
+        let remote_weekdays = build::remote_weekdays(&policy);
+        let office_dates = policy.office_dates;
         let remote_dates = self.remote_dates().await;
         let ruled = crate::policy::apply(&self.policy, &config.policy);
         let (quick_entry, quick_exit) = quick_times(&config, &ruled);
@@ -1086,6 +1152,7 @@ impl AppCore {
             }),
             remote_weekdays,
             remote_dates,
+            office_dates,
             notify_remote: config.notify_remote,
             accept_invalid_certs: config.accept_invalid_certs,
             system: if kind == SystemKind::Es { "es" } else { "elmo" }.into(),
@@ -1321,7 +1388,7 @@ impl AppCore {
     pub async fn set_remote(
         &self,
         weekdays: Vec<Weekday>,
-        dates: Vec<Date>,
+        dates: Option<Vec<Date>>,
         remind: bool,
     ) -> Result<StatusDto> {
         let ruled = self.ruled_policy().await;
@@ -1331,23 +1398,81 @@ impl AppCore {
             ..ruled
         });
         weekdays.dedup();
-        let mut dates = dates;
-        dates.sort();
-        dates.dedup();
         {
             let mut config = self.config.write().await;
+            let before = remote_marks(&config);
             // The policy's own days stay "the policy's": a later policy change still applies.
             config.remote_weekdays = (weekdays != policy_days).then_some(weekdays);
-            config.remote_dates = dates
-                .iter()
-                .map(|d| {
-                    let j = d.jalali();
-                    format!("{}/{:02}/{:02}", j.year, j.month, j.day)
-                })
-                .collect();
+            if let Some(mut dates) = dates {
+                dates.sort();
+                dates.dedup();
+                config.remote_dates = dates.iter().map(|&d| config_date(d)).collect();
+            }
             config.notify_remote = remind;
             config.save(&self.paths.config)?;
+            self.touch_remote(&before, &config).await?;
         }
+        self.status().await
+    }
+
+    /// Stamps the days whose mark is not what it was, for the linked devices (`links`).
+    async fn touch_remote(
+        &self,
+        before: &std::collections::BTreeMap<Date, bool>,
+        config: &Config,
+    ) -> Result<()> {
+        let now = remote_marks(config);
+        let mut days: Vec<Date> = before.keys().chain(now.keys()).copied().collect();
+        days.sort();
+        days.dedup();
+        days.retain(|d| before.get(d) != now.get(d));
+        Ok(self.store.touch_remote(&days).await?)
+    }
+
+    /// One date of the remote days' list put in or taken out, the others left as they are kept: the other device
+    /// may have changed them since the screen read the list.
+    pub async fn set_remote_date(&self, date: Date, on: bool) -> Result<StatusDto> {
+        {
+            let mut config = self.config.write().await;
+            let before = remote_marks(&config);
+            let mut marks = before.clone();
+            if on {
+                marks.insert(date, true);
+            } else if marks.get(&date) == Some(&true) {
+                marks.remove(&date);
+            }
+            set_remote_marks(&mut config, &marks);
+            config.save(&self.paths.config)?;
+            self.touch_remote(&before, &config).await?;
+        }
+        self.status().await
+    }
+
+    /// One work day remote, or at the office, whatever its weekday says («روز دورکاری» on the day
+    /// itself). Going back to what the weekday says leaves nothing behind.
+    pub async fn set_remote_day(&self, date: Date, remote: bool) -> Result<StatusDto> {
+        let policy = self.effective_policy().await;
+        let weekday = date.weekday();
+        if !policy.work_days.contains(&weekday) {
+            return Err(AppError::BadRequest(
+                text::errors::core::NOT_A_WORK_DAY.into(),
+            ));
+        }
+        let by_weekday = policy.telework_days.contains(&weekday);
+        {
+            let mut config = self.config.write().await;
+            let before = remote_marks(&config);
+            let mut marks = before.clone();
+            match (remote, by_weekday) {
+                (true, false) => marks.insert(date, true),
+                (false, true) => marks.insert(date, false),
+                _ => marks.remove(&date),
+            };
+            set_remote_marks(&mut config, &marks);
+            config.save(&self.paths.config)?;
+            self.touch_remote(&before, &config).await?;
+        }
+        tracing::info!(%date, remote, "a day's remote work set");
         self.status().await
     }
 
@@ -1375,6 +1500,14 @@ impl AppCore {
         } else {
             store::TitleBar::System
         };
+        config.save(&self.paths.config)?;
+        Ok(())
+    }
+
+    /// Whether the window opens see-through from the next start on.
+    pub async fn set_clear_window(&self, on: bool) -> Result<()> {
+        let mut config = self.config.write().await;
+        config.clear_window = on;
         config.save(&self.paths.config)?;
         Ok(())
     }
@@ -1780,14 +1913,26 @@ impl AppCore {
     }
 
     async fn with_inputs<T>(&self, range: DateRange, f: impl FnOnce(&Inputs) -> T) -> Result<T> {
-        let punches = self.store.punches(range).await?;
         let noted = self.store.noted(range).await?;
+        self.with_noted(range, noted, f).await
+    }
+
+    /// `with_inputs` with these noted times in place of the kept ones.
+    async fn with_noted<T>(
+        &self,
+        range: DateRange,
+        noted: Vec<domain::Punch>,
+        f: impl FnOnce(&Inputs) -> T,
+    ) -> Result<T> {
+        let punches = self.store.punches(range).await?;
         let leaves = self.store.leaves(range).await?;
         let holidays = self.holidays(range).await?;
         let known = self.known(range).await?;
         let period_start_day = self.period_start_day().await;
         let policy = self.effective_policy().await;
         let remote_dates = self.remote_dates().await;
+        let skipped = self.store.skipped_days(range).await?;
+        let note_dates = self.store.day_note_dates(range).await?;
         let (today, now) = self.now();
         Ok(f(&Inputs {
             policy: &policy,
@@ -1798,6 +1943,8 @@ impl AppCore {
             known: &known,
             period_start_day,
             remote_dates: &remote_dates,
+            skipped: &skipped,
+            note_dates: &note_dates,
             today,
             now,
         }))
@@ -1884,34 +2031,8 @@ impl AppCore {
 
     /// `export_month`, to the file `path` (the one the user chose).
     pub async fn export_month_to(&self, year: i32, month: u8, path: &Path) -> Result<PathBuf> {
-        const MONTHS: [&str; 12] = [
-            "فروردین",
-            "اردیبهشت",
-            "خرداد",
-            "تیر",
-            "مرداد",
-            "شهریور",
-            "مهر",
-            "آبان",
-            "آذر",
-            "دی",
-            "بهمن",
-            "اسفند",
-        ];
         let range = self.period_range(year, month).await?;
-        let name = MONTHS[usize::from(month) - 1];
-        let title = if range.start.jalali().day == 1 {
-            format!("{name} {year}")
-        } else {
-            text::excel::period::Title {
-                month: name,
-                year,
-                range: range_title(range),
-            }
-            .to_string()
-        };
-        self.export(range, &title, path, xlsx::Sheets::default())
-            .await
+        self.export(range, path, xlsx::Sheets::default()).await
     }
 
     /// Writes `range` (at most a year) to `<dir>/shenavar-YYYYMMDD-YYYYMMDD.xlsx` (Jalali,
@@ -1944,17 +2065,23 @@ impl AppCore {
                 "range must be ordered and at most a year".into(),
             ));
         }
-        self.export(range, &range_title(range), path, sheets).await
+        self.export(range, path, sheets).await
     }
 
-    async fn export(
-        &self,
-        range: DateRange,
-        title: &str,
-        path: &Path,
-        sheets: xlsx::Sheets,
-    ) -> Result<PathBuf> {
-        let (summary, counted, punches, leaves, period_start_day, daily_leave) = self
+    async fn export(&self, range: DateRange, path: &Path, sheets: xlsx::Sheets) -> Result<PathBuf> {
+        let overtime: Vec<_> = self
+            .store
+            .overtime(range)
+            .await?
+            .into_iter()
+            .map(|o| xlsx::Overtime {
+                date: o.date,
+                start: o.start,
+                end: o.end,
+                status: o.status,
+            })
+            .collect();
+        let (summary, counted, punches, leaves, waiting, period_start_day, daily_leave) = self
             .with_inputs(range, |i| {
                 let within = |p: &&domain::Punch| range.contains(p.date);
                 let counted: Vec<_> = i.counted().iter().filter(within).copied().collect();
@@ -1970,28 +2097,39 @@ impl AppCore {
                     counted,
                     punches,
                     leaves,
+                    range.days().filter(|&d| i.waiting(d)).collect::<Vec<_>>(),
                     i.period_start_day,
                     i.policy.daily_leave,
                 )
             })
             .await?;
+        // The place is the user's to change, so they are told what to do there; the log has the reason.
+        let unsaved = |e: String| {
+            tracing::warn!(error = %e, "the workbook wasn't saved");
+            AppError::BadRequest(text::files::problem::EXCEL_UNSAVED.into())
+        };
         if let Some(dir) = path.parent().filter(|d| !d.as_os_str().is_empty()) {
-            std::fs::create_dir_all(dir)
-                .map_err(|e| AppError::BadRequest(format!("{}: {e}", dir.display())))?;
+            std::fs::create_dir_all(dir).map_err(|e| unsaved(e.to_string()))?;
         }
         xlsx::export(
             path,
             &xlsx::Export {
-                title,
+                title: &xlsx::range_name(range, period_start_day),
                 summary: &summary,
                 counted: &counted,
                 punches: &punches,
                 leaves: &leaves,
+                overtime: &overtime,
+                waiting: &waiting,
                 sheets,
                 period_start_day,
                 daily_leave,
             },
-        )?;
+        )
+        .map_err(|e| match e {
+            xlsx::IoError::Save(e) => unsaved(e),
+            e => e.into(),
+        })?;
         tracing::info!(path = %path.display(), "exported");
         Ok(path.to_path_buf())
     }
@@ -2044,10 +2182,9 @@ impl AppCore {
         mapping: Option<dto::ImportMapping>,
     ) -> Result<dto::ImportPreviewDto> {
         if bytes.len() > IMPORT_MAX_BYTES {
-            return Err(AppError::BadRequest("the file is over 10 MB".into()));
+            return Err(too_big());
         }
-        let table =
-            xlsx::table::read(bytes, sheet).map_err(|e| AppError::BadRequest(e.to_string()))?;
+        let table = xlsx::table::read(bytes, sheet).map_err(unread)?;
         let col = |c: Option<u32>| c.map(|c| c as usize).filter(|&c| c < table.headers.len());
         let m = match mapping {
             Some(m) => xlsx::table::Mapping {
@@ -2092,9 +2229,9 @@ impl AppCore {
     /// The visible sheets of a picked workbook, read without their rows (`xlsx::table::sheets`).
     pub fn import_sheets(&self, bytes: &[u8]) -> Result<Vec<String>> {
         if bytes.len() > IMPORT_MAX_BYTES {
-            return Err(AppError::BadRequest("the file is over 10 MB".into()));
+            return Err(too_big());
         }
-        xlsx::table::sheets(bytes).map_err(|e| AppError::BadRequest(e.to_string()))
+        xlsx::table::sheets(bytes).map_err(unread)
     }
 
     /// Imports what `import_preview` judges importable: each such row's times become the day's
@@ -2132,7 +2269,7 @@ impl AppCore {
             let remind = self.config.read().await.notify_remote;
             let mut dates = self.remote_dates().await;
             dates.extend(&new_remote);
-            self.set_remote(weekdays, dates, remind).await?;
+            self.set_remote(weekdays, Some(dates), remind).await?;
         }
         self.store.set_noted_days(&days).await?;
         tracing::info!(
@@ -2151,11 +2288,7 @@ impl AppCore {
     /// A noted departure is kept while it is still after the arrival.
     pub async fn set_typed_arrival(&self, at: Option<Minutes>) -> Result<TodayDto> {
         let (date, _) = self.now();
-        let out = self
-            .noted_on(date, PunchKind::Out)
-            .await?
-            .filter(|out| at.is_some_and(|at| *out > at));
-        self.note(date, at, out).await?;
+        self.change_side(date, PunchKind::In, at, None).await?;
         self.today().await
     }
 
@@ -2163,31 +2296,49 @@ impl AppCore {
     /// arrival; a new arrival drops a departure before it.
     pub async fn note_now(&self, kind: PunchKind) -> Result<TodayDto> {
         let (date, now) = self.now();
-        let (arrival, departure) = match kind {
-            PunchKind::In => (
-                Some(now),
-                self.noted_on(date, PunchKind::Out)
-                    .await?
-                    .filter(|out| *out > now),
-            ),
-            PunchKind::Out => (self.noted_on(date, PunchKind::In).await?, Some(now)),
-        };
-        self.note(date, arrival, departure).await?;
+        self.change_side(date, kind, Some(now), None).await?;
         self.today().await
     }
 
-    async fn noted_on(&self, date: Date, kind: PunchKind) -> Result<Option<Minutes>> {
+    /// One noted time of `date` alone, `None` to forget it: the other stays as it is kept, whatever the screen
+    /// that asks last read (the other device may have brought it since). A new arrival drops only a departure
+    /// before it, forgetting the arrival forgets both, and a departure takes the system's arrival when none is noted.
+    pub async fn note_side(
+        &self,
+        date: Date,
+        kind: PunchKind,
+        at: Option<Minutes>,
+    ) -> Result<DayDetailDto> {
         let one = DateRange {
             start: date,
             end: date,
         };
-        Ok(self
-            .store
-            .noted(one)
-            .await?
-            .into_iter()
-            .find(|p| p.kind == kind)
-            .map(|p| p.at))
+        let system = self.with_inputs(one, |i| i.system_arrival(date)).await?;
+        self.change_side(date, kind, at, system).await?;
+        self.day(date).await
+    }
+
+    async fn change_side(
+        &self,
+        date: Date,
+        kind: PunchKind,
+        at: Option<Minutes>,
+        system: Option<Minutes>,
+    ) -> Result<()> {
+        let now = self.now();
+        self.store
+            .change_noted(date, |[arrived, left]| {
+                let (arrival, departure) = match (kind, at) {
+                    (PunchKind::In, None) => (None, None),
+                    (PunchKind::In, Some(at)) => (Some(at), left.filter(|l| *l > at)),
+                    (PunchKind::Out, None) => (arrived, None),
+                    (PunchKind::Out, Some(at)) => (arrived.or(system), Some(at)),
+                };
+                check_times(date, now, arrival, departure).map(|()| [arrival, departure])
+            })
+            .await??;
+        tracing::info!(%date, ?kind, noted = at.is_some(), "a time noted");
+        Ok(())
     }
 
     /// The arrival and departure the user notes for `date` (both `None` forgets them): any day
@@ -2199,46 +2350,66 @@ impl AppCore {
         arrival: Option<Minutes>,
         departure: Option<Minutes>,
     ) -> Result<DayDetailDto> {
-        let (today, now) = self.now();
+        let times = self.check_note(date, arrival, departure)?;
+        self.store.set_noted(date, &times).await?;
+        tracing::info!(%date, noted = times.len(), "times noted");
+        self.day(date).await
+    }
+
+    /// What `date` would say with these times noted, before they are (the window that asks for a
+    /// time): refused for the same reasons as [`Self::note`]. Nothing is kept or sent.
+    pub async fn preview_note(
+        &self,
+        date: Date,
+        arrival: Option<Minutes>,
+        departure: Option<Minutes>,
+    ) -> Result<dto::NotePreviewDto> {
+        let times = self.check_note(date, arrival, departure)?;
         let one = DateRange {
             start: date,
             end: date,
         };
-        // Forgetting is always allowed (e.g. a remote weekday the user since turned off).
-        if arrival.is_some() && !self.with_inputs(one, |i| i.can_note(date)).await? {
-            return Err(AppError::BadRequest(format!(
-                "{date}: times can be noted only for a day up to today"
-            )));
-        }
-        for at in arrival.iter().chain(departure.iter()) {
-            if !(Minutes::ZERO..Minutes::hm(24, 0)).contains(at) {
-                return Err(AppError::BadRequest(format!("time {} out of range", at.0)));
+        let (today, _) = self.now();
+        let noted: Vec<domain::Punch> = times
+            .into_iter()
+            .map(|(at, kind)| domain::Punch {
+                date,
+                at,
+                kind,
+                status: domain::ApprovalStatus::Pending,
+                source: domain::PunchSource::Manual,
+            })
+            .collect();
+        self.with_noted(one, noted, |i| {
+            let state = build::day_detail(i, date, None).day.state;
+            dto::NotePreviewDto {
+                version: dto::DTO_VERSION,
+                leave_at: match (date == today).then(|| build::today(i).exit) {
+                    Some(dto::ExitState::LeaveAt { at, .. }) => Some(at),
+                    _ => None,
+                },
+                result: match state {
+                    dto::DayState::Complete { breakdown, .. } => Some(breakdown.result),
+                    _ => None,
+                },
             }
-        }
-        match (arrival, departure) {
-            (None, Some(_)) => {
-                return Err(AppError::BadRequest("a departure needs an arrival".into()));
-            }
-            (Some(a), Some(d)) if d <= a => {
-                return Err(AppError::BadRequest(
-                    "the departure must be after the arrival".into(),
-                ));
-            }
-            (_, Some(d)) if date == today && d > now => {
-                return Err(AppError::BadRequest(
-                    "today's departure can't be later than now".into(),
-                ));
-            }
-            _ => {}
-        }
-        let times: Vec<(Minutes, PunchKind)> = arrival
+        })
+        .await
+    }
+
+    /// The times to keep for `date`, or why they can't be.
+    fn check_note(
+        &self,
+        date: Date,
+        arrival: Option<Minutes>,
+        departure: Option<Minutes>,
+    ) -> Result<Vec<(Minutes, PunchKind)>> {
+        check_times(date, self.now(), arrival, departure)?;
+        Ok(arrival
             .map(|a| (a, PunchKind::In))
             .into_iter()
             .chain(departure.map(|d| (d, PunchKind::Out)))
-            .collect();
-        self.store.set_noted(date, &times).await?;
-        tracing::info!(%date, noted = times.len(), "times noted");
-        self.day(date).await
+            .collect())
     }
 
     /// Period `month` of `year`: the Jalali month, or the period ending in it.
@@ -2250,6 +2421,115 @@ impl AppCore {
     }
 
     pub async fn day(&self, date: Date) -> Result<DayDetailDto> {
+        let mut day = self.day_figures(date).await?;
+        day.note = self.store.day_note(date).await?;
+        if day.day.skipped {
+            let start = self.config.read().await.period_start_day;
+            let (year, month) = date.period(start.clamp(1, domain::MAX_PERIOD_START));
+            let month = self.month(year, month).await?;
+            let own = match day.day.state {
+                dto::DayState::Complete { breakdown, counted } => {
+                    counted.unwrap_or(breakdown).result
+                }
+                dto::DayState::Incomplete {
+                    counted: Some(b), ..
+                } => b.result,
+                _ => domain::Minutes::ZERO,
+            };
+            let without = month.totals.balance;
+            day.left_out = Some(dto::LeftOutDto {
+                month: month.month,
+                with: without + own,
+                without,
+            });
+        }
+        Ok(day)
+    }
+
+    /// Keeps the user's own note on `date` (any day, a future one too), or forgets it when the text
+    /// is blank. On this machine only: no request, log or problem report has it.
+    pub async fn set_day_note(&self, date: Date, text: &str) -> Result<DayDetailDto> {
+        let text = text.trim();
+        if text.chars().count() > dto::DAY_NOTE_MAX {
+            return Err(AppError::BadRequest(format!(
+                "a note holds {} characters",
+                dto::DAY_NOTE_MAX
+            )));
+        }
+        self.store
+            .set_day_note(date, (!text.is_empty()).then_some(text))
+            .await?;
+        tracing::info!(%date, kept = !text.is_empty(), "day note");
+        self.day(date).await
+    }
+
+    /// Leaves these days out of the balance, or puts them back. Shenavar's own figures only: the
+    /// system isn't told, and a problem on such a day stays one.
+    pub async fn set_skipped(&self, dates: &[Date], skipped: bool) -> Result<()> {
+        self.store.set_skipped(dates, skipped).await?;
+        tracing::info!(days = dates.len(), skipped, "days left out of the balance");
+        Ok(())
+    }
+
+    /// Keeps a notification in the bell's list, whether or not the system shows it.
+    pub async fn add_notice(
+        &self,
+        kind: dto::NoticeKind,
+        title: &str,
+        text: &str,
+        about: Option<Date>,
+    ) -> Result<()> {
+        let (day, minute) = self.now();
+        let kind = serde_json::to_value(kind).ok();
+        self.store
+            .add_notice(&store::NewNotice {
+                day,
+                minute,
+                kind: kind
+                    .as_ref()
+                    .and_then(|k| k.as_str())
+                    .unwrap_or("unknown")
+                    .to_owned(),
+                title: title.to_owned(),
+                text: text.to_owned(),
+                about,
+            })
+            .await?;
+        Ok(())
+    }
+
+    /// The notifications given, newest first.
+    pub async fn notices(&self) -> Result<dto::NoticesDto> {
+        let items = self.store.notices().await?;
+        Ok(dto::NoticesDto {
+            version: dto::DTO_VERSION,
+            today: self.now().0,
+            items: items
+                .into_iter()
+                .map(|n| dto::NoticeDto {
+                    id: n.id,
+                    kind: serde_json::from_value(n.is.kind.into())
+                        .unwrap_or(dto::NoticeKind::Unknown),
+                    title: n.is.title,
+                    text: n.is.text,
+                    date: n.is.day,
+                    jalali: n.is.day.jalali(),
+                    at: n.is.minute,
+                    about: n.is.about,
+                    read: n.read,
+                })
+                .collect(),
+        })
+    }
+
+    /// Marks one notification read, or all of them; the list as it is then.
+    pub async fn read_notices(&self, id: Option<i64>) -> Result<dto::NoticesDto> {
+        self.store.read_notices(id).await?;
+        self.notices().await
+    }
+
+    /// [`Self::day`] without the user's own note (for the problem report).
+    pub(crate) async fn day_figures(&self, date: Date) -> Result<DayDetailDto> {
         let one = DateRange {
             start: date,
             end: date,
@@ -2485,17 +2765,20 @@ pub fn range_file(range: DateRange) -> String {
     )
 }
 
-/// `1405/06/21 تا 1405/07/20`.
-fn range_title(r: DateRange) -> String {
-    let day = |d: Date| {
-        let j = d.jalali();
-        format!("{}/{:02}/{:02}", j.year, j.month, j.day)
-    };
-    text::excel::period::Range {
-        from: day(r.start),
-        until: day(r.end),
-    }
-    .to_string()
+fn too_big() -> AppError {
+    AppError::BadRequest(text::files::problem::EXCEL_TOO_BIG.into())
+}
+
+/// Why a picked workbook can't be read, in words for its user; the log has the reader's own.
+fn unread(e: xlsx::IoError) -> AppError {
+    tracing::warn!(error = %e, "the workbook wasn't read");
+    AppError::BadRequest(
+        match e {
+            xlsx::IoError::Locked => text::files::problem::EXCEL_LOCKED,
+            _ => text::files::problem::EXCEL_UNREAD,
+        }
+        .into(),
+    )
 }
 
 /// ISO `2026-10-04`, or Jalali `1405/07/12`. An ISO year before 1900 is refused: `1405-07-12`
@@ -2543,6 +2826,78 @@ fn machine_secret() -> String {
         .or_else(|_| std::env::var("USERNAME"))
         .unwrap_or_default();
     format!("{}:{user}", id.trim())
+}
+
+/// Whether a day's noted times can stand, `now` being today and its clock time. Forgetting always can (e.g. a
+/// remote weekday the user since turned off).
+fn check_times(
+    date: Date,
+    (today, now): (Date, Minutes),
+    arrival: Option<Minutes>,
+    departure: Option<Minutes>,
+) -> Result<()> {
+    let bad = |why: String| Err(AppError::BadRequest(why));
+    if arrival.is_some() && date > today {
+        return bad(format!(
+            "{date}: times can be noted only for a day up to today"
+        ));
+    }
+    for at in arrival.iter().chain(departure.iter()) {
+        if !(Minutes::ZERO..Minutes::hm(24, 0)).contains(at) {
+            return bad(format!("time {} out of range", at.0));
+        }
+    }
+    match (arrival, departure) {
+        (None, Some(_)) => bad("a departure needs an arrival".into()),
+        (Some(a), Some(d)) if d <= a => bad("the departure must be after the arrival".into()),
+        (_, Some(d)) if date == today && d > now => {
+            bad("today's departure can't be later than now".into())
+        }
+        _ => Ok(()),
+    }
+}
+
+/// A date as the config writes it.
+/// The days the user marked one by one: remote, or at the office on a weekday that is remote.
+pub(crate) fn remote_marks(config: &Config) -> std::collections::BTreeMap<Date, bool> {
+    let of = |dates: &[String], remote| config_dates(dates).into_iter().map(move |d| (d, remote));
+    of(&config.office_dates, false)
+        .chain(of(&config.remote_dates, true))
+        .collect()
+}
+
+pub(crate) fn set_remote_marks(
+    config: &mut Config,
+    marks: &std::collections::BTreeMap<Date, bool>,
+) {
+    let of = |remote| {
+        let days = marks.iter().filter(move |(_, r)| **r == remote);
+        days.map(|(d, _)| config_date(*d)).collect()
+    };
+    config.remote_dates = of(true);
+    config.office_dates = of(false);
+}
+
+fn config_date(d: Date) -> String {
+    let j = d.jalali();
+    format!("{}/{:02}/{:02}", j.year, j.month, j.day)
+}
+
+/// Dates from the config, in order; a malformed one is logged and skipped.
+fn config_dates(written: &[String]) -> Vec<Date> {
+    let mut out: Vec<Date> = written
+        .iter()
+        .filter_map(|s| {
+            let d = parse_jalali(s);
+            if d.is_none() {
+                tracing::warn!(date = s, "a date in the config is not YYYY/MM/DD");
+            }
+            d
+        })
+        .collect();
+    out.sort();
+    out.dedup();
+    out
 }
 
 #[cfg(test)]

@@ -111,9 +111,10 @@ checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
 
 [[package]]
 name = "app-core"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "axum",
+ "base64 0.22.1",
  "chrono",
  "directories",
  "domain",
@@ -1094,7 +1095,7 @@ dependencies = [
 
 [[package]]
 name = "dev-api"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "anyhow",
  "app-core",
@@ -1173,7 +1174,7 @@ dependencies = [
 
 [[package]]
 name = "domain"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "icu_calendar",
  "serde",
@@ -1188,7 +1189,7 @@ checksum = "1aaf95b3e5c8f23aa320147307562d361db0ae0d51242340f558153b4eb2439b"
 
 [[package]]
 name = "dto"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "domain",
  "serde",
@@ -2044,6 +2045,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "if-addrs"
+version = "0.16.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "66e27d2dfde140aa27f47efd755d684f7149e8144084b1ccca0c09870b1fca05"
+dependencies = [
+ "libc",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
 name = "image"
 version = "0.25.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2093,7 +2104,7 @@ dependencies = [
 
 [[package]]
 name = "io"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "calamine",
  "domain",
@@ -2417,7 +2428,7 @@ dependencies = [
 
 [[package]]
 name = "mobile-ffi"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "app-core",
  "axum",
@@ -2436,7 +2447,7 @@ dependencies = [
 
 [[package]]
 name = "mock-elmosanat"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "anyhow",
  "axum",
@@ -2669,11 +2680,12 @@ dependencies = [
 
 [[package]]
 name = "pair"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "base64 0.22.1",
  "chacha20poly1305",
  "getrandom 0.3.4",
+ "if-addrs",
  "image",
  "local-ip-address",
  "qrcode",
@@ -2974,7 +2986,7 @@ dependencies = [
 
 [[package]]
 name = "provider"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "async-trait",
  "domain",
@@ -2986,7 +2998,7 @@ dependencies = [
 
 [[package]]
 name = "provider-elmosanat"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "async-trait",
  "axum",
@@ -3008,7 +3020,7 @@ dependencies = [
 
 [[package]]
 name = "provider-es"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "async-trait",
  "axum",
@@ -3367,7 +3379,7 @@ dependencies = [
 
 [[package]]
 name = "rules"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "domain",
  "proptest",
@@ -3571,7 +3583,7 @@ dependencies = [
 
 [[package]]
 name = "secrets"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "argon2",
  "chacha20poly1305",
@@ -4068,7 +4080,7 @@ checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
 
 [[package]]
 name = "store"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "directories",
  "domain",
@@ -4179,7 +4191,7 @@ dependencies = [
 
 [[package]]
 name = "sync"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "domain",
  "provider",
@@ -4235,14 +4247,14 @@ dependencies = [
 
 [[package]]
 name = "text"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "text-gen",
 ]
 
 [[package]]
 name = "text-gen"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "thiserror",
  "toml",

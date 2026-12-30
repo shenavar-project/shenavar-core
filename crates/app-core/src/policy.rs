@@ -166,14 +166,14 @@ mod tests {
             core_double: false,
             gap_free: Minutes(10),
             hourly_leave_max: Minutes::hm(3, 0),
-            late_entry_absent: false,
+            late_entry_absent: true,
             gap_needs_leave: false,
             ..base.clone()
         };
         let o = overrides(&base, &wanted);
         assert_eq!(o.gap_free, Some(10));
         assert_eq!(o.hourly_leave_max, Some(180));
-        assert_eq!(o.late_entry_absent, Some(false));
+        assert_eq!(o.late_entry_absent, Some(true));
         assert_eq!(o.gap_needs_leave, Some(false));
         assert!(!apply(&base, &o).gap_needs_leave);
         assert_eq!(

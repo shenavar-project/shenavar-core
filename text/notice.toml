@@ -29,7 +29,7 @@ accept_first = "اول متن شناور را بخوان و بپذیر"
 [remote.desktop]
 title = "دورکاری را در سامانه ثبت کن"
 more = "و {n} روز دیگر"
-how = "در شناور، صفحه همان روز را باز کن و «ثبت در سامانه…» را بزن."
+how = "در شناور، صفحه‌ی همان روز را باز کن و «ثبت در سامانه…» را بزن."
 
 # Requests the system answered: a title, then a line each
 [decided.desktop]
@@ -38,23 +38,29 @@ mixed = "درخواست‌ها بررسی شدند"
 punch = "{side} دستی {day} ساعت {time}"
 hourly_leave = "مرخصی ساعتی {day} از {from} تا {until}"
 sick_leave = "استعلاجی {day}"
-mission = "ماموریت دورکاری {day} از {from} تا {until}"
+mission = "مأموریت دورکاری {day} از {from} تا {until}"
 overtime = "مجوز اضافه‌کار {day} از {from} تا {until}"
 more = "\nو {n} مورد دیگر"
+
+# The device's punches came for a day your own noted times had counted, with other times
+[differs.desktop]
+title = "تردد {day} رسید"
+entry = "ورود {system}، نه {noted}"
+exit = "خروج {system}، نه {noted}"
 
 # A sync that failed
 [sync.desktop]
 title = "همگام‌سازی ناموفق بود"
-network = "سامانه در دسترس نیست؛ فقط از شبکه اداره وصل می‌شود."
+network = "سامانه در دسترس نیست؛ فقط از شبکه‌ی اداره وصل می‌شود."
 password = "سامانه رمز را نپذیرفت. از تنظیمات دوباره وارد شو."
 server = "سامانه خطا داد. داده‌های آخرین همگام‌سازی سر جایشان است."
 
 # Time to go, and before it
 [exit.desktop]
-before = "{minutes} دقیقه تا ساعت رفتن"
-before_text = "ساعت {time} بدون کسری هستی."
-now = "وقت رفتن است"
-now_text = "از ساعت {time} بدون کسری هستی."
+before = "{minutes} دقیقه مانده"
+before_text = "ساعت {time} می‌توانی بروی."
+now = "حالا می‌توانی بروی"
+now_text = "بدون کسری، از ساعت {time}"
 
 [birthday.desktop]
 title_one = "تولد همکار"
@@ -70,8 +76,8 @@ own_age = "{age} ساله شدی. روز خوبی داشته باشی!"
 own = "روز خوبی داشته باشی!"
 
 [women_day.desktop]
-title = "استعلاجی خانم‌های این دوره مانده"
-text = "{when} و هنوز ثبتش نکرده‌ای. از صفحه «درخواست‌ها» در شناور بفرستش."
+title = "استعلاجی بانوان این دوره مانده"
+text = "{when} و هنوز ثبتش نکرده‌ای. از صفحه‌ی «درخواست‌ها» در شناور بفرستش."
 
 # Closing the window left it in the tray
 [still_open.desktop]
@@ -79,5 +85,26 @@ title = "شناور هنوز باز است"
 text = "در نوار سیستم ماند تا یادآوری‌ها ادامه پیدا کند. با کلیک روی آیکونش باز می‌شود و «خروج از برنامه» در منوی آن، شناور را می‌بندد."
 
 [new_version.desktop]
-title = "نسخه تازه شناور آمده"
-text = "نسخه {version} آماده نصب است؛ شناور را باز کن."
+title = "نسخه‌ی تازه‌ی شناور آمده"
+text = "نسخه‌ی {version} آماده نصب است؛ شناور را باز کن."
+
+# The bell on Today and its list
+[list.desktop]
+title = "اعلان‌ها"
+# On the bell while some are unread
+title_with = "اعلان‌ها، {n} تازه"
+settings = "تنظیم اعلان‌ها"
+read_all = "همه خوانده شد"
+fresh = "تازه"
+earlier = "پیش‌تر"
+empty = "بدون اعلان تازه"
+# A row: what was decided, then the day it was for
+row = "{what} · {day}"
+sync_failed = "همگام‌سازی ناموفق"
+women_left = "{n} روز مانده"
+women_today = "امروز، آخرین روز"
+women = "استعلاجی بانوان این دوره"
+remote = "ثبت‌نشده در سامانه"
+hourly_leave = "مرخصی ساعتی، {from} تا {until}"
+overtime = "مجوز اضافه‌کار، {from} تا {until}"
+new_version = "نسخه‌ی {version}"

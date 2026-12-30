@@ -4,5 +4,7 @@
   "hidden": false,
   "tray": true,
   "close_to_tray": true,
-  "own_title_bar": false
+  "own_title_bar": false,
+  "clear_window": false,
+  "clear_now": false
 }

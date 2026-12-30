@@ -15,12 +15,10 @@ warning = "فقط هشدارند؛ حساب را عوض نمی‌کنند"
 open = "{count} مورد نیاز به اقدام دارد"
 
 [header.desktop]
-none = "مشکلی نیست"
-# The line under it; {days} is «۱۲ مهر، ۱۳ مهر و ۱۴ مهر» (days_and)
-none_sub = "همه روزهای این دوره حساب شده‌اند."
-open_sub = "تا این‌ها حل نشوند، تراز دوره کامل نیست."
-open_days_sub = "تا این‌ها حل نشوند، تراز دوره کامل نیست؛ {days} هنوز حساب نشده."
-days_and = "{days} و {last}"
+# In the calendar's sheet, over the count
+over = "مشکلات دوره"
+count = "{n} مورد نیاز به اقدام"
+none = "بدون مشکل"
 
 [header.phone]
 none = "چیزی نیاز به اقدام ندارد"
@@ -29,6 +27,10 @@ none = "چیزی نیاز به اقدام ندارد"
 [group]
 punches = "ترددها"
 requests = "درخواست‌ها"
+
+[group.desktop]
+needs_action = "نیاز به اقدام"
+for_info = "فقط برای اطلاع"
 
 [group.phone]
 # Problems of one kind on one card: how many days
@@ -40,11 +42,12 @@ all = "همه"
 
 # Nothing to fix
 [empty.desktop]
-title = "همه‌چیز مرتب است"
-text = "این دوره تردد ناقص، مرخصی نامعتبر یا درخواست ردشده ندارد."
+text = "همه‌ی روزها حساب‌شده"
+# The filter's choice has none, the other one does
+filtered = "اینجا موردی نیست"
 
 [empty.phone]
-title = "همه چیز مرتب است"
+title = "همه‌چیز مرتب است"
 text = "روزی ناقص یا درخواست ردشده‌ای در این دوره نیست."
 
 # The buttons, one a problem
@@ -75,16 +78,15 @@ entries = "ورود {times} هست، خروج نیست"
 both = "خروج {exits} ورود ندارد و ورود {entries} خروج"
 
 [unpaired.desktop]
-# Two entries, two exits: one was likely recorded the wrong way round
-entries_text = "سامانه {time} را ورود ثبت کرده، نه خروج. اگر خروج بوده، اصلاحش را در سایت سامانه بخواه؛ خروجی که از شناور بفرستی این روز را کامل نمی‌کند. تا درست شود، فقط جفت‌های کامل این روز در تراز است."
-exits = "خروج {times} هست، ورود نیست"
-exits_text = "سامانه {time} را خروج ثبت کرده، نه ورود. اگر ورود بوده، اصلاحش را در سایت سامانه بخواه؛ ورودی که از شناور بفرستی این روز را کامل نمی‌کند. تا درست شود، فقط جفت‌های کامل این روز در تراز است."
-no_exit = "خروج {date} ثبت نشده"
-no_exit_text = "ورود {times} هست، خروجش نه. تا ثبت شود، فقط جفت‌های کامل این روز در تراز است."
-no_entry = "ورود {date} ثبت نشده"
-no_entry_text = "خروج {times} هست، ورودش نه. تا ثبت شود، فقط جفت‌های کامل این روز در تراز است."
-one = "یک تردد {date} جفت ندارد"
-both_text = "از {first} تا {last} ترددها جفت نمی‌شوند. در جزئیات روز ببین کدام کم است؛ تا درست شود، فقط جفت‌های کامل در تراز است."
+no_exit = "بدون خروج"
+no_exit_sub = "ورود {times} · فقط جفت‌های کامل در تراز"
+no_entry = "بدون ورود"
+no_entry_sub = "خروج {times} · فقط جفت‌های کامل در تراز"
+# Two entries, or two exits: one was likely recorded the wrong way round, and only the system's site can turn it
+wrong_side_entries = "ورود {times} · اصلاح فقط در سایت سامانه"
+wrong_side_exits = "خروج {times} · اصلاح فقط در سایت سامانه"
+# Both sides lack one
+no_pair = "تردد بدون جفت"
 
 [unpaired.phone]
 no_exit = "ورود {time} هست، خروجش نیست"
@@ -101,11 +103,7 @@ both_text = "تا درست شود، فقط جفت‌های کامل این رو�
 kind = "ورود بعد از {core_start}"
 
 [late.desktop]
-title = "ورود {date} {time} بود"
-# Its text: the first, then the others when they apply
-text = "این روز مرخصی می‌خواهد."
-over_cap = "مرخصی ساعتی از {from} تا ورود از سقفش ({max}) بلندتر است؛ مرخصی روزانه بگیر."
-counted = "تا بگیری، در تراز کل روز کسری است."
+title = "ورود {time}"
 
 [late.phone]
 title = "ورود {time}"
@@ -122,36 +120,43 @@ text = "بیرون رفتن بیش از {minutes} دقیقه در ساعت شن�
 over_cap = "این وقفه از سقف مرخصی ساعتی ({max}) بلندتر است."
 
 [gap.desktop]
-title_unknown = "وقفه‌ی {date} مرخصی ندارد"
+outside = "بیرون از {spans}"
 
 [gap.phone]
 title_unknown = "وقفه‌ی این روز مرخصی ندارد"
 
 # A work day with nothing punched
 [no_punches.desktop]
-title = "{date} هیچ ترددی ندارد"
-text = "نه ترددی دارد نه مرخصی، پس مثل سامانه کل روز کسری است. سر کار بودی تردد دستی بفرست؛ نبودی، مرخصی روزانه."
+sub = "{deficit} کسری · ورود و خروج دستی یا مرخصی"
 
 [no_punches.phone]
 title = "این روز ترددی ندارد"
-text = "روز کاری بی‌تردد {required} کسری حساب می‌شود. سر کار بودی؟ ورود و خروج بخواه؛ نبودی؟ مرخصی."
+text = "روز کاری بدون تردد، {required} کسری حساب می‌شود. سر کار بودی؟ درخواست ورود و خروج بده. نبودی؟ مرخصی بگیر."
 
 # A remote day noted here, not in the system
 [remote.desktop]
-text = "یادداشت کردی {entry} تا {exit}. تا در سامانه ثبت نشود، فقط شناور حسابش می‌کند."
+title = "دورکاری، ثبت‌نشده در سامانه"
+sub = "{entry} تا {exit} · فقط در شناور"
 
 [remote.phone]
 kind = "دورکاری در سامانه نیست"
 title = "یادداشتت: {entry} تا {exit}"
 title_unknown = "یادداشتت در سامانه نیست"
-text = "این روز فقط در شناور حساب است تا در سامانه ثبت شود."
+text = "تا این روز در سامانه ثبت نشود، فقط در شناور حساب می‌شود."
+
+# A time noted here that the system has no punch or request for
+[noted]
+kind = "یادداشت، ثبت‌نشده در سامانه"
+entry = "ورود {time} فقط در یادداشت"
+exit = "خروج {time} فقط در یادداشت"
+both = "{entry} تا {exit} فقط در یادداشت"
+text = "نه درخواستش را فرستاده‌ای، نه تردد دستگاه رسیده"
 
 [day_off]
 kind = "کار در روز تعطیل"
 
 [day_off.desktop]
-title = "{date} تعطیل است و تردد دارد"
-text = "سامانه این را اضافه‌کار حساب می‌کند؛ شناور هنوز آن را در تراز نمی‌آورد."
+sub = "{entry} تا {exit} · بیرون از تراز"
 
 [day_off.phone]
 title = "{entry} تا {exit}"
@@ -163,12 +168,8 @@ text = "بیرون از تراز حساب شده؛ سامانه آن را اضا
 kind = "مرخصی نامعتبر"
 
 [invalid_leave.desktop]
-title = "مرخصی ساعتی {start} تا {end} حساب نمی‌شود"
-title_unknown = "مرخصی ساعتی حساب نمی‌شود"
-text = "مرخصی صبح از {float_start} تا ورود ({entry}) حساب می‌شود و مرخصی عصر از خروج تا {float_end}. تا درست نشود، این روز بدون این مرخصی در تراز است."
-# In place of the two times, while they aren't known
-float_start = "شروع ساعت شناور"
-float_end = "پایان ساعت شناور"
+title = "مرخصی ساعتی نامعتبر"
+sub = "{start} تا {end} · بی‌اثر در تراز"
 
 [invalid_leave.phone]
 title = "مرخصی ساعتی {start} تا {end} حساب نشد"
@@ -177,8 +178,8 @@ text = "مرخصی صبح فقط از {float_start} تا ورود ({entry}) مع
 text_no_entry = "مرخصی صبح فقط از {float_start} تا ورود معتبر است. تا درست شود، این روز بدون این مرخصی در تراز است."
 
 [rejected.desktop]
-title = "درخواستی برای {date} رد شد"
-text = "در تراز نیامده. اگر هنوز لازم است، دوباره بفرست."
+title = "درخواست ردشده"
+sub = "در تراز نیامده"
 
 [rejected]
 kind = "درخواست رد شد"
@@ -190,19 +191,18 @@ text_result = "این روز بدون آن حساب شد: {result}."
 
 # One leave filed twice
 [duplicate.desktop]
-kind = "مرخصی تکراری"
-title = "مرخصی {date} دو بار در سامانه ثبت شده"
-text = "وقفه‌ی سامانه گاهی یک مرخصی را دو بار ثبت می‌کند. شناور یک بار حسابش کرده؛ در «درخواست‌های من» یکی را حذف کن تا سامانه هم یکی ببیند."
+title = "مرخصی تکراری"
+sub = "دو بار در سامانه، یک بار در تراز"
 
 [duplicate.phone]
 kind = "مرخصی دو بار ثبت شده"
 title = "یک مرخصی دو بار در سامانه است"
-text = "شناور یکی را حساب می‌کند؛ دومی را در سامانه پس بگیر."
+text = "شناور یکی را حساب می‌کند؛ دومی را در سامانه حذف کن."
 
 [pending.desktop]
-title = "درخواست {date} هنوز تأیید نشده"
-text = "شناور از همین حالا حسابش کرده؛ فقط تأیید سرپرست مانده."
+title = "در انتظار تأیید سرپرست"
+sub = "در تراز حساب شده"
 
 [pending.phone]
 title = "درخواست این روز هنوز تأیید نشده"
-text = "حساب شده، فقط تأیید مدیرت مانده."
+text = "حساب شده، فقط تأیید سرپرست مانده."

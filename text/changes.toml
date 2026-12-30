@@ -3,7 +3,7 @@
 done = "باشه"
 
 [desktop]
-lead = "آنچه در هر نسخه شناور تازه شده یا درست شده است."
+lead = "آنچه در هر نسخه‌ی شناور تازه یا درست شده است."
 see_news = "دیدن تازه‌ها"
 
 [phone]
@@ -11,3 +11,11 @@ see_news = "دیدن تازه‌ها"
 next_heading = "نسخه بعد"
 this_version = "این نسخه"
 title = "تازه‌های نسخه‌ی {version}"
+
+[page.desktop]
+# Over the pictures of what moved: the version before, and this one
+before = "قبل"
+now = "حالا"
+lead = "تازه‌ها و رفع اشکال‌ها"
+next = "نسخه‌ی بعد"
+more = "{count} مورد"

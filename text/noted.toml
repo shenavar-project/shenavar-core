@@ -2,6 +2,30 @@
 
 cancel = "انصراف"
 
+# The window that asks for one time (Today's buttons, the day's «نوشتن ساعت»)
+[ask.desktop]
+entry = "یادداشت ورود"
+exit = "یادداشت خروج"
+hour = "ساعت"
+minute = "دقیقه"
+# What the time brings, worked out before it is kept
+leave_with_entry = "ساعت رفتن با این ورود"
+this_day = "این روز"
+today = "امروز"
+local_only = "به سامانه نمی‌رود"
+exit_before_entry = "خروج باید بعد از ورود ({time}) باشد."
+entry_after_exit = "ورود باید قبل از خروج ({time}) باشد."
+not_yet = "این ساعت هنوز نرسیده."
+
+# A day's two times in its panel
+[rows.desktop]
+title = "یادداشت ساعت"
+write = "نوشتن ساعت"
+change = "تغییر ساعت {side}"
+forget = "پاک کردن ساعت {side}"
+device = "دستگاه"
+yours = "یادداشت خودت"
+
 [desktop]
 entry_example = "ساعت ورود را مثل ۰۸:۴۵ بنویس"
 exit_later = "این ساعت خروج هنوز نرسیده"
@@ -12,6 +36,6 @@ exit_note = "(اگر رفته‌ای)"
 entry = "ورود "
 yours = "(یادداشت خودت)"
 none = "یادداشت نشده"
-local_only = "فقط روی همین رایانه می‌ماند و به سامانه نمی‌رود."
+local_only = "به سامانه نمی‌رود."
 save = "حساب کن"
 change = "تغییر"

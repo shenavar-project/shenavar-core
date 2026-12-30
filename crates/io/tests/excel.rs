@@ -50,6 +50,34 @@ fn punches() -> Vec<Punch> {
     ]
 }
 
+/// Everything a workbook of `punches` is written from, for a test to change.
+fn all<'a>(summary: &'a rules::MonthSummary, punches: &'a [Punch]) -> io::Export<'a> {
+    io::Export {
+        title: "آزمایش",
+        summary,
+        counted: punches,
+        punches,
+        leaves: &[],
+        overtime: &[],
+        waiting: &[],
+        sheets: io::Sheets {
+            chart: true,
+            ..io::Sheets::default()
+        },
+        period_start_day: 21,
+        daily_leave: Minutes::hm(9, 0),
+    }
+}
+
+/// The cells of a sheet of the workbook at `path`.
+fn sheet(path: &std::path::Path, name: &str) -> calamine::Range<calamine::Data> {
+    use calamine::Reader;
+    calamine::open_workbook_auto(path)
+        .unwrap()
+        .worksheet_range(name)
+        .unwrap()
+}
+
 fn export(dir: &tempfile::TempDir) -> std::path::PathBuf {
     let path = dir.path().join("mehr.xlsx");
     let month = DateRange::jalali_month(1405, 7).unwrap();
@@ -171,7 +199,7 @@ fn stats_average_entry_and_exit_and_total_worked() {
     ];
     let month = DateRange::jalali_month(1405, 7).unwrap();
     let summary = evaluate_month(&Policy::default(), month, &punches, &[], mehr(19), &[], &[]);
-    let s = io::stats(&summary, &punches);
+    let s = io::stats(&summary, &punches, &[]);
     // The 6th is still a problem, and counts what it has: no whole pair, so the whole day.
     assert_eq!(s.counted_days, 3);
     assert_eq!(s.incomplete_days, 1, "the 6th");
@@ -228,6 +256,8 @@ fn export_every_sheet_with_a_period_title() {
             counted: &punches(),
             punches: &punches(),
             leaves: &leaves,
+            overtime: &[],
+            waiting: &[],
             sheets: io::Sheets {
                 days: true,
                 punches: true,
@@ -244,7 +274,7 @@ fn export_every_sheet_with_a_period_title() {
     let t = io::table::read(&bytes, None).unwrap();
     assert_eq!(
         t.sheets,
-        ["دوره مهر 1405", "خلاصه", "punches", "درخواست‌ها", "نمودار"]
+        ["دوره مهر 1405", "خلاصه", "ترددها", "درخواست‌ها", "نمودار"]
     );
 }
 
@@ -381,6 +411,8 @@ fn the_days_sheet_has_real_dates_times_and_leave() {
             counted: &punches,
             punches: &punches,
             leaves: &leaves,
+            overtime: &[],
+            waiting: &[],
             sheets: io::Sheets::default(),
             period_start_day: 1,
             daily_leave: Minutes::hm(9, 0),
@@ -552,4 +584,260 @@ fn a_stray_far_cell_is_not_read() {
     let rows = t.rows(io::table::suggest(&t.headers));
     assert_eq!(rows[0].row, 4, "numbered as in the sheet");
     assert_eq!(rows[0].arrival.value(), Some(Minutes::hm(8, 0)));
+}
+
+/// A period is one sheet whatever the app's own periods are: 21 Shahrivar to 20 Mehr came out as two, one
+/// a month, when they were Jalali months (1405/10/08). A longer range has a sheet a period.
+#[test]
+fn a_range_no_longer_than_a_period_is_one_sheet() {
+    let names = |from: (u8, u8), until: (u8, u8), start_day| {
+        let day = |(m, d)| Date::from_jalali(1405, m, d).unwrap();
+        let range = DateRange {
+            start: day(from),
+            end: day(until),
+        };
+        let s = evaluate_month(&Policy::default(), range, &[], &[], mehr(19), &[], &[]);
+        let sheets = io::period_sheets(&s, start_day);
+        let days: usize = sheets.iter().map(|(_, d)| d.len()).sum();
+        assert_eq!(days, s.days.len(), "every day once");
+        assert!(sheets.iter().all(|(n, _)| n.chars().count() <= 31));
+        sheets.into_iter().map(|(n, _)| n).collect::<Vec<_>>()
+    };
+    for start_day in [1, 21, 25] {
+        // The system's pay period, and a Jalali month.
+        assert_eq!(names((6, 21), (7, 20), start_day), ["دوره مهر 1405"]);
+        assert_eq!(names((7, 1), (7, 30), start_day), ["مهر 1405"]);
+        assert_eq!(names((3, 1), (3, 31), start_day), ["خرداد 1405"]);
+    }
+    assert_eq!(names((7, 1), (7, 19), 21), ["دوره مهر 1405"], "part of one");
+    assert_eq!(names((6, 25), (7, 5), 1), ["25 شهریور تا 5 مهر 1405"]);
+    assert_eq!(
+        names((6, 21), (8, 20), 1),
+        ["دوره مهر 1405", "دوره آبان 1405"]
+    );
+    assert_eq!(names((7, 1), (8, 30), 21), ["مهر 1405", "آبان 1405"]);
+    assert_eq!(names((1, 1), (12, 29), 21).len(), 12);
+    assert_eq!(
+        names((7, 5), (8, 25), 21).len(),
+        3,
+        "the user's own periods"
+    );
+}
+
+/// The chart ends where the balance does, problem days included; a day that owes the whole day, one still
+/// on its way and a time from the user's note all say so beside it.
+#[test]
+fn every_figure_has_its_reason_and_the_chart_ends_at_the_balance() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("reasons.xlsx");
+    let p = |day, h, m, kind| Punch {
+        date: mehr(day),
+        at: Minutes::hm(h, m),
+        kind,
+        status: ApprovalStatus::Approved,
+        source: PunchSource::Device,
+    };
+    let punches = vec![
+        p(1, 8, 0, PunchKind::In),
+        p(1, 18, 0, PunchKind::Out),
+        p(6, 8, 30, PunchKind::In), // no exit: a problem day that counts the whole day
+    ];
+    let mut counted = punches.clone();
+    counted.push(p(7, 8, 0, PunchKind::In));
+    counted.push(p(7, 17, 0, PunchKind::Out));
+    let known: Vec<Date> = (1..=15).map(mehr).collect();
+    let range = DateRange::period(1405, 7, 21).unwrap();
+    let summary = evaluate_month(
+        &Policy::default(),
+        range,
+        &counted,
+        &[],
+        mehr(19),
+        &[],
+        &known,
+    );
+    let waiting = [mehr(18)];
+    let e = io::Export {
+        counted: &counted,
+        waiting: &waiting,
+        ..all(&summary, &punches)
+    };
+    io::export(&path, &e).unwrap();
+
+    let days = sheet(&path, "دوره مهر 1405");
+    let note = |day: u8| {
+        let r = days
+            .rows()
+            .find(|r| r[1].to_string() == format!("1405/07/{day:02}"))
+            .unwrap();
+        r[11].to_string()
+    };
+    assert_eq!(note(1), "");
+    assert_eq!(note(4), "بدون ورود و خروج", "nine hours owed, and why");
+    assert!(note(6).starts_with("ناقص: خروج ثبت نشده"));
+    assert_eq!(note(7), "از یادداشت خودت: ورود 08:00، خروج 17:00");
+    assert_eq!(note(18), "تردد در راه (هنوز در تراز نیست)");
+
+    let chart = sheet(&path, "نمودار");
+    let last = chart.rows().next_back().unwrap()[2].to_string();
+    let hours: f64 = last.parse().unwrap();
+    assert!((hours + f64::from(summary.balance.0) / 60.0).abs() < 1e-6);
+    assert!(hours < 0.0, "a deficit is negative, as the app shows it");
+
+    let total = sheet(&path, "خلاصه");
+    let line = |name: &str| {
+        let r = total.rows().find(|r| r[0] == name).unwrap();
+        (r[1].to_string(), r[2].to_string())
+    };
+    assert_eq!(line("تراز").1, (-summary.balance.0).to_string());
+    assert_eq!(line("روزهای در راه").0, "1");
+    assert_eq!(line("روزهای ناقص").0, "1");
+}
+
+/// The requests' sheet has every kind: leaves, manual punches, a mission as one line, overtime.
+#[test]
+fn the_requests_sheet_has_missions_and_overtime() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("requests.xlsx");
+    let p = |h, kind, source| Punch {
+        date: mehr(7),
+        at: Minutes::hm(h, 0),
+        kind,
+        status: ApprovalStatus::Approved,
+        source,
+    };
+    let punches = vec![
+        p(8, PunchKind::In, PunchSource::Mission),
+        p(17, PunchKind::Out, PunchSource::Mission),
+        p(18, PunchKind::In, PunchSource::Unlisted),
+    ];
+    let range = DateRange::jalali_month(1405, 7).unwrap();
+    let summary = evaluate_month(&Policy::default(), range, &punches, &[], mehr(19), &[], &[]);
+    let overtime = [io::Overtime {
+        date: mehr(6),
+        start: Minutes::hm(17, 0),
+        end: Minutes::hm(19, 0),
+        status: ApprovalStatus::Rejected,
+    }];
+    let e = io::Export {
+        overtime: &overtime,
+        ..all(&summary, &punches)
+    };
+    io::export(&path, &e).unwrap();
+    let rows: Vec<Vec<String>> = sheet(&path, "درخواست‌ها")
+        .rows()
+        .skip(1)
+        .map(|r| r[1..].iter().map(|c| c.to_string()).collect())
+        .collect();
+    assert_eq!(
+        rows,
+        [
+            [
+                "1405/07/06",
+                "دوشنبه",
+                "مجوز اضافه‌کار",
+                "17:00 تا 19:00",
+                "ردشده"
+            ],
+            [
+                "1405/07/07",
+                "سه‌شنبه",
+                "مأموریت دورکاری",
+                "08:00 تا 17:00",
+                "تأییدشده"
+            ],
+            ["1405/07/07", "سه‌شنبه", "ورود دستی", "18:00", "تأییدشده"],
+        ]
+    );
+    // Every source reads back.
+    assert_eq!(import_punches(&path).unwrap(), punches);
+}
+
+/// A workbook of the first format (1.1.1 and before) still gives its punches back.
+#[test]
+fn the_first_format_still_reads() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("old.xlsx");
+    let mut wb = rust_xlsxwriter::Workbook::new();
+    let meta = wb.add_worksheet().set_name("_meta").unwrap();
+    meta.write_string(0, 0, "format_version").unwrap();
+    meta.write_number(0, 1, 1.0).unwrap();
+    let s = wb.add_worksheet().set_name("punches").unwrap();
+    for (r, row) in [
+        ["jalali", "date", "time", "kind", "status", "source"],
+        [
+            "1405/07/01",
+            "2026-09-23",
+            "09:30",
+            "In",
+            "Approved",
+            "Device",
+        ],
+    ]
+    .iter()
+    .enumerate()
+    {
+        for (c, v) in row.iter().enumerate() {
+            s.write_string(r as u32, c as u16, *v).unwrap();
+        }
+    }
+    wb.save(&path).unwrap();
+    assert_eq!(import_punches(&path).unwrap(), punches()[..1]);
+}
+
+/// The header is where the sheet has it: under a title and an empty row, or in two rows; and the lines
+/// under the days that add them up are no days. Our own export's three are such lines.
+#[test]
+fn a_header_is_found_and_total_lines_are_left() {
+    let read = |rows: &[&[&str]]| {
+        let mut wb = rust_xlsxwriter::Workbook::new();
+        let s = wb.add_worksheet();
+        for (r, row) in rows.iter().enumerate() {
+            for (c, v) in row.iter().enumerate().filter(|(_, v)| !v.is_empty()) {
+                s.write_string(r as u32, c as u16, *v).unwrap();
+            }
+        }
+        let t = io::table::read(&wb.save_to_buffer().unwrap(), None).unwrap();
+        t.rows(io::table::suggest(&t.headers))
+            .into_iter()
+            .map(|r| {
+                (
+                    r.row,
+                    r.date.value(),
+                    r.arrival.value(),
+                    r.departure.value(),
+                )
+            })
+            .collect::<Vec<_>>()
+    };
+    let day = |row| {
+        (
+            row,
+            Some(mehr(12)),
+            Some(Minutes::hm(8, 0)),
+            Some(Minutes::hm(17, 0)),
+        )
+    };
+    let titled: &[&[&str]] = &[
+        &["گزارش تاریخ و ساعت ورود و خروج مهر"],
+        &["نام:", "کاربر"],
+        &[],
+        &["تاریخ", "ورود", "خروج"],
+        &["1405/07/12", "8:00", "17:00"],
+        &["جمع کل", "", "9:00"],
+        &["میانگین", "8:00", "17:00"],
+    ];
+    assert_eq!(read(titled), [day(5)]);
+    let two_rows: &[&[&str]] = &[
+        &["تاريخ", "تردد"],
+        &["", "ورود", "خروج"],
+        &["1405/07/12", "8:00", "17:00"],
+    ];
+    assert_eq!(read(two_rows), [day(3)]);
+
+    let dir = tempfile::tempdir().unwrap();
+    let t = io::table::read(&std::fs::read(export(&dir)).unwrap(), None).unwrap();
+    let rows = t.rows(io::table::suggest(&t.headers));
+    assert_eq!(rows.len(), 30, "the days of Mehr and nothing else");
+    assert!(rows.iter().all(|r| r.unread().is_none()));
 }

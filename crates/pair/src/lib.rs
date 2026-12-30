@@ -11,6 +11,7 @@
 //! The wire is one line of JSON each way over TCP: `{"v":1,"n":<nonce>,"c":<sealed>}`, or
 //! `{"v":1,"e":<reason>}` when the desktop refuses.
 
+pub mod link;
 mod qr;
 
 pub use qr::svg as qr_svg;
@@ -178,6 +179,17 @@ pub struct Credentials {
     pub password: String,
     #[serde(default)]
     pub settings: serde_json::Value,
+    /// The key the phone and the desktop go on sharing (`link`), for a phone that says it knows of it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub link: Option<LinkOffer>,
+}
+
+/// A key of the phone's own, and the port the desktop listens on.
+#[derive(Clone, Serialize, Deserialize)]
+pub struct LinkOffer {
+    /// Base64, as the code's own key.
+    pub key: String,
+    pub port: u16,
 }
 
 impl fmt::Debug for Credentials {
@@ -193,6 +205,9 @@ impl fmt::Debug for Credentials {
 #[derive(Serialize, Deserialize)]
 struct Hello {
     device: String,
+    /// It keeps a link; a phone from before them doesn't say.
+    #[serde(default)]
+    link: bool,
 }
 
 #[derive(Serialize, Deserialize, Default)]
@@ -204,6 +219,16 @@ struct Wire {
     c: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     e: Option<String>,
+}
+
+impl Wire {
+    fn refusal(why: &str) -> Wire {
+        Wire {
+            v: VERSION,
+            e: Some(why.into()),
+            ..Wire::default()
+        }
+    }
 }
 
 fn random<const N: usize>() -> [u8; N] {
@@ -236,9 +261,13 @@ fn open(key: &[u8; KEY_LEN], aad: &[u8], w: &Wire) -> Option<Vec<u8>> {
         .ok()
 }
 
-async fn read_line(stream: &mut BufReader<TcpStream>) -> Result<Wire> {
+async fn read_line(
+    stream: &mut BufReader<TcpStream>,
+    longest: usize,
+    wait: Duration,
+) -> Result<Wire> {
     let mut buf = Vec::new();
-    let read = tokio::time::timeout(LINE_TIMEOUT, async {
+    let read = tokio::time::timeout(wait, async {
         loop {
             let chunk = stream.fill_buf().await?;
             if chunk.is_empty() {
@@ -252,7 +281,7 @@ async fn read_line(stream: &mut BufReader<TcpStream>) -> Result<Wire> {
             let n = chunk.len();
             buf.extend_from_slice(chunk);
             stream.consume(n);
-            if buf.len() > MAX_LINE {
+            if buf.len() > longest {
                 return Err(std::io::Error::other("line too long"));
             }
         }
@@ -277,6 +306,8 @@ async fn write_line(stream: &mut BufReader<TcpStream>, w: &Wire) -> Result<()> {
 pub struct Joined {
     pub device: String,
     pub from: SocketAddr,
+    /// It got the credentials' link too.
+    pub linked: bool,
 }
 
 /// The desktop's side: a listener on every interface and the offer's key.
@@ -325,7 +356,6 @@ impl Host {
     /// Waits for the phone until `deadline`, hands it `creds` once, and closes. A hello that
     /// doesn't open is answered with a refusal and counted; the offer ends after [`MAX_ATTEMPTS`].
     pub async fn serve(self, creds: &Credentials, deadline: Instant) -> Result<Joined> {
-        let body = serde_json::to_vec(creds).map_err(|_| PairError::Protocol)?;
         let mut failures = 0;
         loop {
             let (stream, from) =
@@ -334,29 +364,25 @@ impl Host {
                     Ok(r) => r?,
                 };
             let mut stream = BufReader::new(stream);
-            let hello = match read_line(&mut stream).await {
+            let hello = match read_line(&mut stream, MAX_LINE, LINE_TIMEOUT).await {
                 Ok(w) => w,
                 Err(_) => continue,
             };
-            let Some(device) = open(&self.key, AAD_HELLO, &hello)
+            let Some(hello) = open(&self.key, AAD_HELLO, &hello)
                 .and_then(|b| serde_json::from_slice::<Hello>(&b).ok())
-                .map(|h| h.device)
             else {
                 failures += 1;
-                let _ = write_line(
-                    &mut stream,
-                    &Wire {
-                        v: VERSION,
-                        e: Some("key".into()),
-                        ..Wire::default()
-                    },
-                )
-                .await;
+                let _ = write_line(&mut stream, &Wire::refusal("key")).await;
                 if failures >= MAX_ATTEMPTS {
                     return Err(PairError::TooManyAttempts);
                 }
                 continue;
             };
+            let creds = Credentials {
+                link: creds.link.clone().filter(|_| hello.link),
+                ..creds.clone()
+            };
+            let body = serde_json::to_vec(&creds).map_err(|_| PairError::Protocol)?;
             if write_line(&mut stream, &seal(&self.key, AAD_CREDS, &body))
                 .await
                 .is_err()
@@ -364,12 +390,17 @@ impl Host {
                 // The phone left before it heard: the offer still stands for another try.
                 continue;
             }
-            let device: String = device
+            let device: String = hello
+                .device
                 .chars()
                 .filter(|c| !c.is_control())
                 .take(60)
                 .collect();
-            return Ok(Joined { device, from });
+            return Ok(Joined {
+                device,
+                from,
+                linked: creds.link.is_some(),
+            });
         }
     }
 }
@@ -378,6 +409,7 @@ impl Host {
 pub async fn join(offer: &Offer, device: &str, timeout: Duration) -> Result<Credentials> {
     let hello = serde_json::to_vec(&Hello {
         device: device.into(),
+        link: true,
     })
     .map_err(|_| PairError::Protocol)?;
     let mut tries = tokio::task::JoinSet::new();
@@ -423,7 +455,7 @@ async fn join_one(
     };
     let mut stream = BufReader::new(stream);
     write_line(&mut stream, &seal(key, AAD_HELLO, hello)).await?;
-    let answer = read_line(&mut stream)
+    let answer = read_line(&mut stream, MAX_LINE, LINE_TIMEOUT)
         .await
         .map_err(|_| PairError::Expired)?;
     if answer.e.is_some() {
@@ -532,6 +564,16 @@ mod tests {
     }
 
     #[test]
+    fn an_older_phone_asks_for_no_link() {
+        let h: Hello = serde_json::from_str(r#"{"device":"Pixel 9"}"#).unwrap();
+        assert!(!h.link);
+        // And an older desktop sends none.
+        let c: Credentials =
+            serde_json::from_str(r#"{"base_url":"a","username":"b","password":"c"}"#).unwrap();
+        assert!(c.link.is_none());
+    }
+
+    #[test]
     fn debug_hides_the_secrets() {
         let o = format!("{:?}", offer());
         assert!(!o.contains("[7, 7"), "{o}");
@@ -540,8 +582,12 @@ mod tests {
             username: "u".into(),
             password: "hunter2".into(),
             settings: serde_json::Value::Null,
+            link: Some(LinkOffer {
+                key: "hunter3".into(),
+                port: 1,
+            }),
         };
-        assert!(!format!("{c:?}").contains("hunter2"));
+        assert!(!format!("{c:?}").contains("hunter"));
     }
 
     #[test]

@@ -22,5 +22,8 @@ fn texts_and_templates() {
 #[test]
 fn the_desktop_gets_its_own_wording() {
     // `[headline.desktop]` joins `headline` here; `[headline.phone]` is the phone's alone.
-    assert!(text::today::headline::NO_PUNCH_YET_SUB.contains("منوی نوار سیستم"));
+    assert_eq!(
+        text::today::headline::NO_PUNCH_YET_SUB,
+        "تردد دستگاه: معمولاً یک روز بعد"
+    );
 }

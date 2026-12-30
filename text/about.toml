@@ -1,8 +1,8 @@
 # The desktop's «درباره»
 
 [desktop]
-subtitle = "همراه سامانه حضور و غیاب"
-version = "نسخه {version} · {system}"
+subtitle = "همراه سامانه‌ی حضور و غیاب"
+version = "نسخه‌ی {version} · {system}"
 
 [system.desktop]
 windows = "ویندوز"
@@ -10,25 +10,40 @@ mac = "مک"
 linux = "لینوکس"
 
 [what.desktop]
-title = "شناور چه می‌کند"
-leave = "امروز کی بی‌کسری می‌توانم بروم؟"
-balance = "تراز این دوره چقدر است و هر عدد از کجا آمده؟"
+title = "شناور چه کار می‌کند"
+leave = "امروز کی می‌توانم بروم؟"
+balance = "تراز این دوره چقدر است؟"
 fix = "چه چیزی باید درست شود؟ (تردد ناقص، مرخصی نامعتبر)"
-note = "خودش هیچ‌وقت تردد ثبت نمی‌کند؛ هر درخواست فقط با تأیید تو می‌رود. رمز فقط در مخزن کلید سیستم می‌ماند."
+note = "شناور فقط با تأیید تو تردد ثبت می‌کند. داده‌هایت روی رایانه و گوشی خودت می‌ماند و رمزت در مخزن کلید سیستم."
 
 [links]
 open = "باز کردن"
 
 [links.desktop]
-maker = "سازنده"
+maker = "توسعه‌دهنده"
 trouble = "مشکلی دیدی؟"
-all_changes = "همه تغییرات"
+all_changes = "همه‌ی تغییرات"
 
 [files.desktop]
-title = "فایل‌ها روی این رایانه"
+title = "فایل‌ها روی این سیستم"
 data = "داده‌ها"
 logs = "لاگ‌ها"
 
 [made.desktop]
-title = "ساخته شده با"
+title = "ساخته‌شده با ❤️"
 text = "Tauri، Leptos و Rust؛ قلم وزیرمتن (Vazirmatn، مجوز OFL)."
+
+# «درباره», as the board has it
+[page.desktop]
+version = "نسخه‌ی {version} برای {system}"
+work = "کار شناور"
+work_leave = "ساعت رفتن امروز"
+work_balance = "تراز دوره"
+work_problems = "مشکلات و راه رفعشان"
+privacy = "داده‌ها روی رایانه و گوشی خودت، رمز در مخزن کلید سیستم"
+points = "متن کامل، هر پنج بند"
+points_close = "بستن متن کامل"
+links = "توسعه‌دهنده و پیوندها"
+made = "ساخته‌شده با Tauri، Leptos و Rust"
+font = "قلم وزیرمتن، مجوز OFL"
+not_opened = "پوشه باز نشد؛ نشانی‌اش: {path}"

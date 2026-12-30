@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "today": "2026-10-11",
+  "items": [
+    {
+      "id": 7,
+      "kind": "rejected",
+      "title": "درخواست رد شد",
+      "text": "مرخصی روزانه",
+      "date": "2026-10-11",
+      "jalali": {
+        "year": 1405,
+        "month": 7,
+        "day": 19
+      },
+      "at": 630,
+      "about": "2026-10-03",
+      "read": false
+    }
+  ]
+}

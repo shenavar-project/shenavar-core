@@ -14,6 +14,10 @@ fn creds() -> Credentials {
         username: "12345".into(),
         password: "s3cret".into(),
         settings: serde_json::json!({"period_start_day": 21}),
+        link: Some(pair::LinkOffer {
+            key: "a-key".into(),
+            port: 48732,
+        }),
     }
 }
 
@@ -40,7 +44,9 @@ async fn the_phone_gets_the_credentials_once() {
     assert_eq!(got.password, "s3cret");
     assert_eq!(got.username, "12345");
     assert_eq!(got.settings["period_start_day"], 21);
+    assert_eq!(got.link.unwrap().port, 48732);
     let joined = serving.await.unwrap().unwrap();
+    assert!(joined.linked);
     assert_eq!(joined.device, "Pixel 9");
     // The listener is gone: the same code can't be used again.
     assert!(matches!(

@@ -29,6 +29,7 @@ regex = "1"
 directories = "6"
 zip = { version = "9", default-features = false, features = ["deflate"] }
 pair = { path = "../pair" }
+base64 = "0.22"
 gethostname = "1"
 
 [dev-dependencies]

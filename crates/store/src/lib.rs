@@ -1,6 +1,7 @@
 //! Local cache (SQLite) and settings (`config.toml`).
 
 mod config;
+mod kept;
 
 use std::path::{Path, PathBuf};
 
@@ -15,6 +16,33 @@ pub use config::{
     CONFIG_SCHEMA_VERSION, Config, ConfigError, DEFAULT_REQUEST_REASON, MAX_REQUEST_REASON,
     PolicyOverrides, SystemKind, Theme, TitleBar,
 };
+
+pub use kept::{Kept, KeptDay, Ties, kept_from_json, theirs_wins};
+
+/// How many notifications the list keeps.
+const NOTICES_KEPT: i64 = 60;
+
+/// A notification as it was given (the bell's list).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NewNotice {
+    /// When it was given.
+    pub day: Date,
+    pub minute: Minutes,
+    /// `dto::NoticeKind`, as it serializes.
+    pub kind: String,
+    pub title: String,
+    pub text: String,
+    /// The day it is about.
+    pub about: Option<Date>,
+}
+
+/// A kept notification.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Notice {
+    pub id: i64,
+    pub read: bool,
+    pub is: NewNotice,
+}
 
 static MIGRATOR: Migrator = sqlx::migrate!("./migrations");
 
@@ -185,9 +213,9 @@ impl Store {
         self.pool.close().await;
     }
 
-    /// Makes `range` hold exactly these rows: the server's view is authoritative.
     /// Forgets everything cached: punches, leaves, the server's calendar and daily figures,
-    /// the leave balance, the last-sync time and the noted times. For a full logout: the cache isn't kept per
+    /// the leave balance, the last-sync time, the noted times, the day notes, the days left out of
+    /// the balance and the notifications. For a full logout: the cache isn't kept per
     /// user, so the next account must not see this one's data.
     pub async fn clear(&self) -> Result<()> {
         let mut tx = self.pool.begin().await?;
@@ -199,6 +227,10 @@ impl Store {
             "system_days",
             "noted_punches",
             "overtime_permits",
+            "day_notes",
+            "skipped_days",
+            "notices",
+            "day_changes",
         ] {
             sqlx::query(&format!("DELETE FROM {table}"))
                 .execute(&mut *tx)
@@ -208,6 +240,7 @@ impl Store {
         Ok(())
     }
 
+    /// Makes `range` hold exactly these rows: the server's view is authoritative.
     pub async fn replace_range(
         &self,
         range: DateRange,
@@ -393,6 +426,15 @@ impl Store {
         self.set_state("synced", &v).await
     }
 
+    /// What is known of the linked devices besides their keys, as `app-core` wrote it.
+    pub async fn links(&self) -> Result<Option<String>> {
+        self.state("links").await
+    }
+
+    pub async fn set_links(&self, text: &str) -> Result<()> {
+        self.set_state("links", text).await
+    }
+
     async fn state(&self, key: &str) -> Result<Option<String>> {
         Ok(sqlx::query("SELECT value FROM sync_state WHERE key = ?")
             .bind(key)
@@ -512,45 +554,108 @@ impl Store {
             .collect()
     }
 
-    /// `set_noted` for several days at once: all of them, or none.
-    pub async fn set_noted_days(&self, days: &[(Date, Vec<(Minutes, PunchKind)>)]) -> Result<()> {
+    /// The days in `range` with a note of the user's.
+    pub async fn day_note_dates(&self, range: DateRange) -> Result<Vec<Date>> {
+        self.dates(
+            "SELECT date FROM day_notes WHERE date BETWEEN ? AND ? ORDER BY date",
+            range,
+        )
+        .await
+    }
+
+    /// The days in `range` the user left out of the balance.
+    pub async fn skipped_days(&self, range: DateRange) -> Result<Vec<Date>> {
+        self.dates(
+            "SELECT date FROM skipped_days WHERE date BETWEEN ? AND ? ORDER BY date",
+            range,
+        )
+        .await
+    }
+
+    async fn dates(&self, query: &'static str, range: DateRange) -> Result<Vec<Date>> {
+        let rows = sqlx::query(query)
+            .bind(range.start.to_string())
+            .bind(range.end.to_string())
+            .fetch_all(&self.pool)
+            .await?;
+        rows.iter().map(|r| parse_date(r.get("date"))).collect()
+    }
+
+    /// The user's note on `date`.
+    pub async fn day_note(&self, date: Date) -> Result<Option<String>> {
+        let row = sqlx::query("SELECT text FROM day_notes WHERE date = ?")
+            .bind(date.to_string())
+            .fetch_optional(&self.pool)
+            .await?;
+        Ok(row.map(|r| r.get("text")))
+    }
+
+    /// Adds a notification to the list, which keeps its newest `NOTICES_KEPT`. One that says the
+    /// same as an older one takes its place (a remote day still to be entered, another failed sync).
+    pub async fn add_notice(&self, n: &NewNotice) -> Result<()> {
         let mut tx = self.pool.begin().await?;
-        for (date, times) in days {
-            sqlx::query("DELETE FROM noted_punches WHERE date = ?")
-                .bind(date.to_string())
-                .execute(&mut *tx)
-                .await?;
-            for (at, kind) in times {
-                sqlx::query(
-                    "INSERT OR REPLACE INTO noted_punches (date, at, kind) VALUES (?, ?, ?)",
-                )
-                .bind(date.to_string())
-                .bind(at.0)
-                .bind(kind_str(*kind))
-                .execute(&mut *tx)
-                .await?;
-            }
-        }
+        sqlx::query("DELETE FROM notices WHERE kind = ? AND title = ? AND text = ? AND about IS ?")
+            .bind(&n.kind)
+            .bind(&n.title)
+            .bind(&n.text)
+            .bind(n.about.map(|d| d.to_string()))
+            .execute(&mut *tx)
+            .await?;
+        sqlx::query(
+            "INSERT INTO notices (day, minute, kind, title, text, about) VALUES (?, ?, ?, ?, ?, ?)",
+        )
+        .bind(n.day.to_string())
+        .bind(n.minute.0)
+        .bind(&n.kind)
+        .bind(&n.title)
+        .bind(&n.text)
+        .bind(n.about.map(|d| d.to_string()))
+        .execute(&mut *tx)
+        .await?;
+        sqlx::query(
+            "DELETE FROM notices WHERE id NOT IN (SELECT id FROM notices ORDER BY id DESC LIMIT ?)",
+        )
+        .bind(NOTICES_KEPT)
+        .execute(&mut *tx)
+        .await?;
         tx.commit().await?;
         Ok(())
     }
 
-    /// Replaces the times noted for `date` (an empty slice forgets them).
-    pub async fn set_noted(&self, date: Date, times: &[(Minutes, PunchKind)]) -> Result<()> {
-        let mut tx = self.pool.begin().await?;
-        sqlx::query("DELETE FROM noted_punches WHERE date = ?")
-            .bind(date.to_string())
-            .execute(&mut *tx)
+    /// The notifications given, newest first.
+    pub async fn notices(&self) -> Result<Vec<Notice>> {
+        let rows = sqlx::query(
+            "SELECT id, day, minute, kind, title, text, about, read FROM notices ORDER BY id DESC",
+        )
+        .fetch_all(&self.pool)
+        .await?;
+        rows.iter()
+            .map(|r| {
+                Ok(Notice {
+                    id: r.get("id"),
+                    read: r.get::<i64, _>("read") != 0,
+                    is: NewNotice {
+                        day: parse_date(r.get("day"))?,
+                        minute: Minutes(r.get("minute")),
+                        kind: r.get("kind"),
+                        title: r.get("title"),
+                        text: r.get("text"),
+                        about: r
+                            .get::<Option<String>, _>("about")
+                            .map(|d| parse_date(&d))
+                            .transpose()?,
+                    },
+                })
+            })
+            .collect()
+    }
+
+    /// Marks one notification read, or all of them.
+    pub async fn read_notices(&self, id: Option<i64>) -> Result<()> {
+        sqlx::query("UPDATE notices SET read = 1 WHERE read = 0 AND (?1 IS NULL OR id = ?1)")
+            .bind(id)
+            .execute(&self.pool)
             .await?;
-        for (at, kind) in times {
-            sqlx::query("INSERT OR REPLACE INTO noted_punches (date, at, kind) VALUES (?, ?, ?)")
-                .bind(date.to_string())
-                .bind(at.0)
-                .bind(kind_str(*kind))
-                .execute(&mut *tx)
-                .await?;
-        }
-        tx.commit().await?;
         Ok(())
     }
 

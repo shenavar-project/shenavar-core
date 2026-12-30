@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "links": [
+    {
+      "id": "AbCdEfGhIjk",
+      "name": "Pixel 9",
+      "last": 1791800000,
+      "problem": null
+    },
+    {
+      "id": "LmNoPqRsTuv",
+      "name": null,
+      "last": null,
+      "problem": "unreachable"
+    }
+  ],
+  "changed": [
+    "2026-09-26"
+  ]
+}

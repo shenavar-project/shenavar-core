@@ -4,8 +4,8 @@ save = "ذخیره"
 
 [desktop]
 pick_date = "انتخاب از تقویم"
-previous_period = "دوره قبل"
-next_period = "دوره بعد"
+previous_period = "دوره‌ی قبل"
+next_period = "دوره‌ی بعد"
 
 [phone]
 back = "برگشت"

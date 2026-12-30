@@ -193,10 +193,11 @@ async fn work_calendar_and_leave_balance_are_cached() {
     assert!(!leaves.leaves.is_empty());
 }
 
-/// `missing` has nothing at all on 15 Mehr: once synced, the day costs 9:00 like in the system,
-/// and is still an issue. Before any sync, and after logout, nothing is known, so nothing is charged.
+/// `missing` has nothing at all on 15 Mehr, one work day ago: its punches may still be on their way,
+/// so it costs nothing and is no problem yet. (What such a day costs later: `build`'s
+/// `an_empty_office_day_waits_two_work_days_for_its_punches`.)
 #[tokio::test]
-async fn a_synced_workday_with_no_punches_costs_the_day() {
+async fn a_synced_workday_with_no_punches_waits_for_them() {
     let dir = tempfile::tempdir().unwrap();
     let app = core(&dir, &spawn_mock().await).await;
     let day_15 = |m: &dto::MonthDto| m.days.iter().find(|d| d.date == mehr(15)).unwrap().clone();
@@ -206,13 +207,13 @@ async fn a_synced_workday_with_no_punches_costs_the_day() {
     app.login("missing", "demo").await.unwrap();
     let month = app.month(1405, 7).await.unwrap();
     let d = day_15(&month);
-    let dto::DayState::Complete { breakdown, .. } = d.state else {
-        panic!("{d:?}")
-    };
-    assert_eq!(breakdown.worked, Minutes::ZERO);
-    assert_eq!(breakdown.result, Minutes::hm(9, 0));
-    assert!(d.issues.contains(&dto::IssueKind::NoPunches));
-    // The system's own figure for the day agrees.
+    assert!(d.waiting);
+    assert!(
+        matches!(d.state, dto::DayState::Incomplete { counted: None, .. }),
+        "{d:?}"
+    );
+    assert!(!d.issues.contains(&dto::IssueKind::NoPunches));
+    // The system charges it from the first day.
     let system = app.day(mehr(15)).await.unwrap().system.unwrap();
     assert_eq!(system.deficit - system.overtime, Minutes::hm(9, 0));
 
@@ -320,6 +321,11 @@ async fn diagnostics_zip_has_attendance_and_no_password() {
     let dir = tempfile::tempdir().unwrap();
     let app = core(&dir, &spawn_mock().await).await;
     app.login("late", "demo").await.unwrap();
+    // A note of the user's own on a day the report has the figures of.
+    let (today, _) = app.now();
+    let noted = today.add_days(-1);
+    let kept = app.set_day_note(noted, "ناهار با سارا").await.unwrap();
+    assert_eq!(kept.note.as_deref(), Some("ناهار با سارا"));
 
     let logs = dir.path().join("logs");
     std::fs::create_dir_all(&logs).unwrap();
@@ -372,6 +378,11 @@ async fn diagnostics_zip_has_attendance_and_no_password() {
     assert!(all.contains("diagnostics_email"), "config in the zip");
     assert!(!all.contains("demo"), "password leaked");
     assert!(!all.contains("xyz"), "session id leaked");
+    assert!(all.contains(&noted.to_string()), "the noted day is in it");
+    assert!(
+        !all.contains("سارا") && !report.body.contains("سارا"),
+        "the user's own note leaked"
+    );
     assert!(!names.iter().any(|n| n == "screenshot.png"));
 }
 
@@ -527,7 +538,7 @@ async fn remote_days_are_noted_and_listed_until_entered() {
     let status = app
         .set_remote(
             vec![Weekday::Monday, Weekday::Tuesday],
-            vec![mehr(18), mehr(18)],
+            Some(vec![mehr(18), mehr(18)]),
             false,
         )
         .await
@@ -544,8 +555,21 @@ async fn remote_days_are_noted_and_listed_until_entered() {
         app.month(1405, 7).await.unwrap().days[17].kind,
         dto::DayKind::Telework
     );
+    // One day's own switch: a Tuesday at the office, a Wednesday away, and both back.
+    let kind = async |d: u8| app.day(mehr(d)).await.unwrap().day.kind;
+    let status = app.set_remote_day(mehr(21), false).await.unwrap();
+    assert_eq!(status.office_dates, vec![mehr(21)]);
+    assert_eq!(kind(21).await, dto::DayKind::Work);
+    let status = app.set_remote_day(mehr(22), true).await.unwrap();
+    assert_eq!(status.remote_dates, vec![mehr(18), mehr(22)]);
+    assert_eq!(kind(22).await, dto::DayKind::Telework);
+    app.set_remote_day(mehr(21), true).await.unwrap();
+    let status = app.set_remote_day(mehr(22), false).await.unwrap();
+    assert_eq!(status.office_dates, vec![]);
+    assert_eq!(status.remote_dates, vec![mehr(18)]);
+    assert!(app.set_remote_day(mehr(17), true).await.is_err(), "Friday");
     // Back to the policy's days: the config follows the policy again.
-    app.set_remote(vec![Weekday::Tuesday], vec![], true)
+    app.set_remote(vec![Weekday::Tuesday], Some(vec![]), true)
         .await
         .unwrap();
     let saved = store::Config::load_or_default(&app.paths().config).unwrap();
@@ -612,6 +636,43 @@ async fn remote_days_are_noted_and_listed_until_entered() {
 
     // Forgetting works on any day.
     app.note(mehr(14), None, None).await.unwrap();
+    // The window that asks for a time shows what it brings before keeping it.
+    let p = app
+        .preview_note(mehr(14), Some(hm(8, 30)), Some(hm(17, 0)))
+        .await
+        .unwrap();
+    assert_eq!((p.leave_at, p.result), (None, Some(Minutes(30))));
+    let p = app
+        .preview_note(mehr(14), Some(hm(8, 30)), None)
+        .await
+        .unwrap();
+    assert_eq!(
+        (p.leave_at, p.result),
+        (None, None),
+        "half a day says nothing"
+    );
+    let today = DateRange {
+        start: mehr(19),
+        end: mehr(19),
+    };
+    app.store().replace_range(today, &[], &[]).await.unwrap();
+    let p = app
+        .preview_note(mehr(19), Some(hm(8, 12)), None)
+        .await
+        .unwrap();
+    assert_eq!((p.leave_at, p.result), (Some(hm(17, 12)), None), "today");
+    assert_eq!(
+        app.preview_note(mehr(19), Some(hm(9, 0)), Some(hm(15, 0)))
+            .await
+            .unwrap_err()
+            .code(),
+        ErrorCode::BadRequest,
+        "after now"
+    );
+    assert!(
+        app.day(mehr(14)).await.unwrap().noted.is_empty(),
+        "a preview keeps nothing"
+    );
     assert!(app.remote_not_entered().await.unwrap().is_empty());
 }
 
@@ -1052,6 +1113,40 @@ async fn requests_are_sent_listed_and_never_doubled() {
     );
 }
 
+/// The device's punches come late, with other times than the user's own note: the day is told once.
+#[tokio::test]
+async fn punches_that_differ_from_the_note_are_reported_once() {
+    let dir = tempfile::tempdir().unwrap();
+    let base = spawn_mock().await;
+    let http = reqwest::Client::new();
+    let clock = |day: domain::Date, time: &'static str| {
+        http.post(format!("{base}/__admin/clock"))
+            .json(&serde_json::json!({ "date": day, "time": time }))
+            .send()
+    };
+    // The system is behind: nothing from the 15th on.
+    clock(mehr(15), "06:00").await.unwrap();
+    let app = core(&dir, &base).await;
+    app.login("punctual", "demo").await.unwrap();
+    app.note(mehr(15), Some(Minutes::hm(5, 1)), Some(Minutes::hm(17, 0)))
+        .await
+        .unwrap();
+    app.sync().await.unwrap();
+    assert!(app.take_note_differs().is_empty(), "nothing came yet");
+    // Then they come.
+    clock(mehr(19), "14:12").await.unwrap();
+    app.sync().await.unwrap();
+    let told = app.take_note_differs();
+    assert_eq!(told.len(), 1, "{told:?}");
+    assert_eq!(told[0].date, mehr(15));
+    let (kind, noted, system) = told[0].sides[0];
+    assert_eq!((kind, noted), (domain::PunchKind::In, Minutes::hm(5, 1)));
+    assert_ne!(system, noted);
+    assert!(told[0].result.is_some());
+    app.sync().await.unwrap();
+    assert!(app.take_note_differs().is_empty(), "told once");
+}
+
 /// After the system decides on a request, the next sync reports it once.
 #[tokio::test]
 async fn decisions_are_reported_once_after_a_sync() {
@@ -1450,5 +1545,165 @@ async fn reachable_follows_the_last_call_and_do_not_disturb_is_kept() {
         app.status().await.unwrap().reachable,
         None,
         "forgotten at logout"
+    );
+}
+
+/// A day left out of the balance: its deficit goes from the total, its figures and its problem
+/// stay, and putting it back restores the total. The day's own note is kept beside it, and never
+/// in a problem report's figures.
+#[tokio::test]
+async fn a_day_left_out_of_the_balance() {
+    let dir = tempfile::tempdir().unwrap();
+    let app = core(&dir, &spawn_mock().await).await;
+    app.login("punctual", "demo").await.unwrap();
+    app.sync().await.unwrap();
+    let before = app.month(1405, 7).await.unwrap();
+    let result = |d: &dto::DaySummary| match d.state {
+        dto::DayState::Complete { breakdown, counted } => Some(counted.unwrap_or(breakdown).result),
+        dto::DayState::Incomplete { counted, .. } => counted.map(|b| b.result),
+        _ => None,
+    };
+    let day = before
+        .days
+        .iter()
+        .find(|d| result(d).is_some_and(|r| r != Minutes::ZERO))
+        .expect("a day with a result")
+        .clone();
+
+    app.set_skipped(&[day.date], true).await.unwrap();
+    let after = app.month(1405, 7).await.unwrap();
+    let there = after.days.iter().find(|d| d.date == day.date).unwrap();
+    assert!(there.skipped);
+    assert_eq!((there.state, &there.issues), (day.state, &day.issues));
+    assert_eq!(
+        after.totals.balance,
+        before.totals.balance - result(&day).unwrap()
+    );
+    assert_eq!(after.totals.counted_days, before.totals.counted_days - 1);
+    assert_eq!(after.totals.leave_used, before.totals.leave_used);
+    let either = app.day(day.date).await.unwrap().left_out.unwrap();
+    assert_eq!(
+        (either.with, either.without),
+        (before.totals.balance, after.totals.balance)
+    );
+    app.set_skipped(&[day.date], false).await.unwrap();
+    assert_eq!(app.day(day.date).await.unwrap().left_out, None);
+    assert_eq!(app.month(1405, 7).await.unwrap(), before);
+
+    // A note on a day still ahead.
+    let ahead = before.days.last().unwrap().date;
+    assert!(ahead > before.today);
+    let marked = async || {
+        app.month(1405, 7)
+            .await
+            .unwrap()
+            .days
+            .last()
+            .unwrap()
+            .has_note
+    };
+    let noted = app
+        .set_day_note(ahead, "  جلسه‌ی فصل، ساعت ۱۰ ")
+        .await
+        .unwrap();
+    assert_eq!(noted.note.as_deref(), Some("جلسه‌ی فصل، ساعت ۱۰"));
+    assert!(noted.day.has_note);
+    assert!(marked().await);
+    assert!(
+        app.set_day_note(ahead, &"x".repeat(dto::DAY_NOTE_MAX + 1))
+            .await
+            .is_err()
+    );
+    assert_eq!(app.set_day_note(ahead, " ").await.unwrap().note, None);
+    assert!(!marked().await);
+}
+
+/// The bell's list: what was given, when, and whether it was read.
+#[tokio::test]
+async fn notices_are_listed_and_read() {
+    use dto::NoticeKind;
+    let dir = tempfile::tempdir().unwrap();
+    let app = core(&dir, &spawn_mock().await).await;
+    app.login("punctual", "demo").await.unwrap();
+    app.add_notice(NoticeKind::SyncFailed, "a", "", None)
+        .await
+        .unwrap();
+    app.add_notice(NoticeKind::Rejected, "b", "c", Some(mehr(11)))
+        .await
+        .unwrap();
+    let list = app.notices().await.unwrap();
+    let got: Vec<_> = list
+        .items
+        .iter()
+        .map(|n| (n.kind, n.about, n.read))
+        .collect();
+    assert_eq!(
+        got,
+        [
+            (NoticeKind::Rejected, Some(mehr(11)), false),
+            (NoticeKind::SyncFailed, None, false)
+        ]
+    );
+    assert_eq!(list.items[0].date, list.today);
+    let list = app.read_notices(Some(list.items[0].id)).await.unwrap();
+    assert_eq!((list.items[0].read, list.items[1].read), (true, false));
+    assert!(app.read_notices(None).await.unwrap().items[1].read);
+    app.logout().await.unwrap();
+    assert!(app.notices().await.unwrap().items.is_empty());
+}
+
+/// One time noted alone: the other stays as it is kept.
+#[tokio::test]
+async fn one_side_is_noted_without_the_other() {
+    use domain::PunchKind::{In, Out};
+    let dir = tempfile::tempdir().unwrap();
+    let app = core(&dir, &spawn_mock().await).await;
+    app.login("punctual", "demo").await.unwrap();
+    let date = mehr(14);
+    let day = DateRange {
+        start: date,
+        end: date,
+    };
+    let hm = |h, m| Some(Minutes::hm(h, m));
+    app.store().replace_range(day, &[], &[]).await.unwrap();
+    let side = async |kind, at| {
+        app.note_side(date, kind, at).await.map(|d| {
+            let of = |k| d.noted.iter().find(|p| p.kind == k).map(|p| p.at);
+            (of(dto::PunchKind::In), of(dto::PunchKind::Out))
+        })
+    };
+    let why = |r: Result<_, app_core::AppError>| r.map(|_: (_, _)| ()).unwrap_err().to_string();
+    // The phone tells these refusals apart by their words (`noteRefusal`).
+    assert!(why(side(Out, hm(17, 0)).await).contains("a departure needs an arrival"));
+    assert_eq!(side(In, hm(8, 0)).await.unwrap(), (hm(8, 0), None));
+    assert_eq!(side(Out, hm(17, 0)).await.unwrap(), (hm(8, 0), hm(17, 0)));
+    assert_eq!(side(In, hm(9, 0)).await.unwrap(), (hm(9, 0), hm(17, 0)));
+    assert!(why(side(Out, hm(8, 0)).await).contains("must be after the arrival"));
+    assert_eq!(side(Out, None).await.unwrap(), (hm(9, 0), None));
+    assert_eq!(side(Out, hm(17, 0)).await.unwrap(), (hm(9, 0), hm(17, 0)));
+    // A new arrival drops only a departure before it; without its arrival a departure can't stay.
+    assert_eq!(side(In, hm(18, 0)).await.unwrap(), (hm(18, 0), None));
+    side(Out, hm(19, 0)).await.unwrap();
+    assert_eq!(side(In, None).await.unwrap(), (None, None));
+
+    // Only the system has the arrival: the departure goes with that one.
+    let arrival = domain::Punch {
+        date,
+        at: Minutes::hm(8, 47),
+        kind: In,
+        status: domain::ApprovalStatus::Approved,
+        source: domain::PunchSource::Device,
+    };
+    app.store()
+        .replace_range(day, &[arrival], &[])
+        .await
+        .unwrap();
+    assert_eq!(side(Out, hm(17, 0)).await.unwrap(), (hm(8, 47), hm(17, 0)));
+    assert!(
+        why(app
+            .note_side(mehr(21), In, hm(9, 0))
+            .await
+            .map(|_| (None::<Minutes>, None::<Minutes>)))
+        .contains("only for a day up to today")
     );
 }

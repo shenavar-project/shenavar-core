@@ -64,7 +64,7 @@ two_exits = "سامانه {time} را خروج ثبت کرده، نه ورود. 
 # A problem in a line: Problems, the day panel
 [issue]
 unpaired_punch = "تردد ناقص"
-late_entry = "ورود بعد از ساعت ثابت؛ مرخصی بگیر"
+late_entry = "ورود بعد از شروع ساعت ثابت؛ مرخصی بگیر"
 long_gap = "وقفه‌ی بلند بی‌مرخصی؛ مرخصی ساعتی بگیر"
 no_punches = "روز کاری بدون تردد"
 invalid_leave = "مرخصی ساعتی با ترددها جور نیست"
@@ -72,20 +72,24 @@ work_on_day_off = "کار در روز تعطیل، بیرون از تراز"
 pending_request = "درخواست در انتظار تأیید"
 rejected_request = "درخواست ردشده"
 remote_not_entered = "دورکاری در سامانه ثبت نشده"
+# A time noted here that was neither sent nor punched by the device yet
+noted_not_entered = "ساعت یادداشت‌شده هنوز در سامانه نیست"
 duplicate_leave = "مرخصی در سامانه دو بار ثبت شده"
 unknown = "مورد نامشخص"
 
 [issue.desktop]
 # An incomplete day's problem with the side it lacks: «تردد ناقص: خروج ثبت نشده»
 unpaired_punch_side = "تردد ناقص: {side}"
+late_entry_at = "ورود {time} · نیاز به اقدام"
+gap_act = "وقفه‌ی بلند · نیاز به اقدام"
 
 # A whole-day leave's name, after «مرخصی»
 [whole_day]
 daily = "روزانه"
 sick = "استعلاجی"
 # The women's day off on the old system, and on the new one
-women = "استعلاجی خانم‌ها"
-women_es = "بانوان"
+women = "استعلاجی بانوان"
+women_es = "استعلاجی بانوان"
 unpaid = "بدون حقوق"
 
 # A leave's time, under its name in a list (Today's punches)
@@ -117,20 +121,20 @@ manual_exit = "خروج دستی {day} · ساعت {time}"
 hourly_leave = "مرخصی ساعتی {day} · {start} تا {end}"
 daily_leave = "مرخصی روزانه {days}"
 sick_leave = "مرخصی استعلاجی {days}"
-women_leave = "استعلاجی خانم‌ها {days}"
+women_leave = "استعلاجی بانوان {days}"
 unpaid_sick_leave = "مرخصی استعلاجی بدون حقوق {days}"
 unpaid_leave = "مرخصی بدون حقوق {days}"
 overtime_permit = "مجوز اضافه‌کار {day} · {start} تا {end}"
-mission = "ماموریت دورکاری {day} · {start} تا {end}"
+mission = "مأموریت دورکاری {day} · {start} تا {end}"
 withdraw_entry = "حذف درخواست ورود دستی {day} · ساعت {time}"
 withdraw_exit = "حذف درخواست خروج دستی {day} · ساعت {time}"
 # A leave of several days is withdrawn whole: {id} is its sheet's number
-withdraw_leave_range = "حذف مرخصی برگه {id} ({from} تا {until}، همه روزها)"
-withdraw_leave = "حذف مرخصی برگه {id} (از {day}، همه روزها)"
-withdraw_mission = "حذف ماموریت دورکاری {day} · {start} تا {end}"
+withdraw_leave_range = "حذف مرخصی برگه‌ی {id} ({from} تا {until}، همه‌ی روزها)"
+withdraw_leave = "حذف مرخصی برگه‌ی {id} (از {day}، همه‌ی روزها)"
+withdraw_mission = "حذف مأموریت دورکاری {day} · {start} تا {end}"
 # An edit: the request it replaces, then the new one
 edit = "ویرایش {before} ← {after}"
-leave_sheet = "مرخصی برگه {id} (از {day})"
+leave_sheet = "مرخصی برگه‌ی {id} (از {day})"
 previous = "درخواست قبلی"
 unknown = "درخواست نامشخص"
 
@@ -140,9 +144,9 @@ never = "هنوز همگام نشده"
 
 [sync.phone]
 syncing = "در حال همگام‌سازی…"
-demo = "نسخه نمایشی · داده‌های {month} {year}"
-offline = "بیرون از شبکه دفتر · {error}"
-synced = "همگام‌شده {time} · در شبکه دفتر"
+demo = "نسخه‌ی نمایشی · داده‌های {month} {year}"
+offline = "بیرون از شبکه‌ی اداره · {error}"
+synced = "همگام‌شده {time} · در شبکه‌ی اداره"
 
 # A result: a day's, or a period's balance («۲:۴۰ کسری»). The desktop's narrow calendar cells
 # keep the figure and show + or − for the word.
@@ -153,19 +157,20 @@ even = "بدون کسری"
 
 # A period: a month, or one that starts mid-month, «دوره مهر ۱۴۰۵» ({month} is «مهر ۱۴۰۵»)
 [period]
-title = "دوره {month}"
+title = "دوره‌ی {month}"
 word_period = "دوره"
 
 [period.desktop]
 # For «تراز این …»: a whole month, or a period that starts mid-month
 word_month = "ماه"
 
-# A leave balance in days and the rest (desktop): «۱۴ روز و ۳:۱۵», «۲ روز»
+# A leave balance in days and the rest (desktop): «۱۴ روز و ۳:۱۵», «۲۱ روز و ۵ ساعت», «۲ روز»
 [duration]
 days = "{days} روز"
 
 [duration.desktop]
 days_and = "{days} روز و {span}"
+hours = "{hours} ساعت"
 
 # A length of time for screen readers (phone): «۵ ساعت و ۵۲ دقیقه»
 [duration.phone]
@@ -181,11 +186,14 @@ range = "{from} تا {until}"
 # The next birthday: «امروز», «فردا», «۲۵ روز دیگر», then the age it brings
 today = "امروز"
 tomorrow = "فردا"
+yesterday = "دیروز"
+# A day and a time in it: «شنبه ۱۸ مهر، ۱۷:۴۰»
+day_time = "{day}، {time}"
 in_days = "{days} روز دیگر"
 birthday = "{when}، {age} سالگی"
 
-# How long ago (desktop): «همین الان», «۲ دقیقه پیش»
-[ago.desktop]
+# How long ago: «همین الان», «۲ دقیقه پیش»
+[ago]
 now = "همین الان"
 minutes = "{n} دقیقه پیش"
 hours = "{n} ساعت پیش"

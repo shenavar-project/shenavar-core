@@ -74,6 +74,28 @@
       "leave_start": 900,
       "leave_end": 1020,
       "critical": true
+    },
+    {
+      "date": "2026-10-04",
+      "jalali": {
+        "year": 1405,
+        "month": 7,
+        "day": 12
+      },
+      "kind": "noted_not_entered",
+      "first_in": 480,
+      "last_out": 1030,
+      "leave_start": null,
+      "leave_end": null,
+      "noted": [
+        {
+          "at": 1030,
+          "kind": "out",
+          "status": "pending",
+          "source": "manual"
+        }
+      ],
+      "critical": false
     }
   ],
   "policy": {
